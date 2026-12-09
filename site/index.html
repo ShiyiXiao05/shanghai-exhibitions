@@ -6,13 +6,14 @@
     <meta name="theme-color" content="#f7f6ee" />
     <meta
       name="description"
-      content="沪上看展收录上海的美术馆、博物馆和画廊展览，可以按日期、行政区和展览类型查询，收藏想看的展览。"
+      content="上海展览与戏剧演出指南。按场馆、日期和类型查询美术馆展览、画廊展览、话剧、音乐剧和歌剧，收藏想去的活动。"
     />
-    <title>沪上看展 · 上海展览索引</title>
+    <title>沪上看展 · 上海展览与戏剧演出</title>
     <link rel="icon" href="assets/icon.png" />
     <link rel="stylesheet" href="assets/style.css" />
     <script defer src="data/editorial.js"></script>
     <script defer src="data/collection.js"></script>
+    <script defer src="data/venues.js"></script>
     <script defer src="assets/app.js"></script>
   </head>
   <body>
@@ -21,11 +22,13 @@
       <div class="wrap mast-inner">
         <a class="brand" href="./" aria-label="沪上看展首页"
           ><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span
-          ><span><b>沪上看展</b><small>SHANGHAI EXHIBITION INDEX</small></span></a
+          ><span><b>沪上看展</b><small>SHANGHAI ARTS INDEX</small></span></a
         >
         <nav aria-label="主导航">
           <a href="#directory" data-view="index">展览索引</a
-          ><a href="#calendar" data-view="calendar">展期日历</a
+          ><a href="#stage" data-view="stage">戏剧演出</a
+          ><a href="#calendar" data-view="calendar">活动日历</a
+          ><a href="#venues" data-view="venues">场馆名录</a
           ><a href="#saved" data-view="saved">我的收藏<span id="saved-count"></span></a>
         </nav>
         <div id="today" class="mast-date"></div>
@@ -50,7 +53,25 @@
               aria-label="搜索展览、场馆或地址"
           /></label>
         </div>
-        <section id="month-panel" hidden aria-label="展期日历">
+        <section id="venue-directory" hidden aria-label="场馆名录">
+          <p class="venue-intro">
+            按公众辨识度、机构影响力和馆藏或节目覆盖面综合分档，档内按编辑判断排序。上博的两座馆舍分别列出。
+          </p>
+          <div class="venue-tools">
+            <label
+              ><span class="sr">场馆类型</span
+              ><select id="venue-type">
+                <option value="">全部场馆类型</option>
+                <option>博物馆</option>
+                <option>美术馆与艺术中心</option>
+                <option>演出场馆</option>
+                <option>画廊</option>
+              </select></label
+            ><span id="venue-total" aria-live="polite"></span>
+          </div>
+          <div id="venue-groups"></div>
+        </section>
+        <section id="month-panel" hidden aria-label="活动日历">
           <div class="month-bar">
             <h2 id="month-title"></h2>
             <div class="month-controls">
@@ -65,14 +86,23 @@
           </div>
           <div id="month-grid"></div>
           <div class="legend">
-            <span><i></i>开幕</span><span><i></i>截止</span
-            ><span>按公布展期筛选，开放时间请查阅场馆公告。</span>
+            <span><i></i>开展</span><span><i></i>闭展</span
+            ><span><i class="performance-dot"></i>演出</span
+            ><span>展览按展期展示；演出仅显示当天已公布的场次。</span>
           </div>
         </section>
         <div class="filters">
           <div class="selects">
+            <label id="kind-wrap" hidden
+              ><span class="sr">活动栏目</span
+              ><select id="kind">
+                <option value="">全部活动</option>
+                <option value="exhibition">展览</option>
+                <option value="stage">戏剧演出</option>
+              </select></label
+            >
             <label
-              ><span class="sr">展览类型</span
+              ><span class="sr">活动类型</span
               ><select id="category">
                 <option value="">全部类型</option>
               </select></label
@@ -83,7 +113,12 @@
                 <option value="">全部区域</option>
               </select></label
             >
-            <label id="status-wrap"
+            <label
+              ><span class="sr">场馆</span
+              ><select id="venue-filter">
+                <option value="">全部场馆</option>
+              </select></label
+            ><label id="status-wrap"
               ><span class="sr">展期状态</span
               ><select id="status">
                 <option value="available">在展与预告</option>
@@ -100,16 +135,16 @@
         </div>
         <div id="cards" class="cards"></div>
         <div class="more-wrap">
-          <button id="more" class="outline" hidden>查看更多展览 <span>↓</span></button>
+          <button id="more" class="outline" hidden>查看更多 <span>↓</span></button>
         </div>
-        <noscript>请启用 JavaScript 来查看和筛选展览。</noscript>
+        <noscript>请启用 JavaScript 来查看和筛选活动。</noscript>
       </section>
     </main>
     <footer>
       <div class="wrap foot">
         <div>
           <strong>沪上看展</strong>
-          <p>上海美术馆、博物馆与画廊展览索引</p>
+          <p>上海展览、话剧、音乐剧与歌剧指南</p>
         </div>
         <div>
           <span>友情链接</span

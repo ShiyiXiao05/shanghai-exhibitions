@@ -14,13 +14,41 @@
       day: "2-digit",
     }).format(new Date());
   let today = currentDay();
+  const isStage = (e) => e.kind === "stage";
+  const playTitle = (e) => e.title.match(/《([^》]+)》/)?.[1] || e.title;
+  const officialShows = ["culture-square", "grand-stage", "oriental-arts"].flatMap(
+    (key) => window.COLLECTION[key]?.items || [],
+  );
+  // Retain the official venue's listing and curtain times when the presenter lists the same run.
   const events = [
     ...window.EDITORIAL,
     ...Object.values(window.COLLECTION).flatMap((feed) => feed.items),
-  ];
-  const frontPage = ["glazes", "moon", "hong-kong"];
+  ].filter(
+    (e) =>
+      !(
+        e.id.startsWith("smg-") &&
+        officialShows.some(
+          (other) =>
+            other.venue === e.venue &&
+            playTitle(other) === playTitle(e) &&
+            e.start <= other.end &&
+            other.start <= e.end,
+        )
+      ),
+  );
+  const frontPage = ["E00004238", "moon", "long-decade"];
+  const venueOrder = window.VENUE_GROUPS.flatMap((group) => group.venues.map(([name]) => name));
   const rank = (e) => (frontPage.includes(e.id) ? frontPage.indexOf(e.id) : frontPage.length);
-  events.sort((a, b) => rank(a) - rank(b));
+  const venueRank = (e) => {
+    const i = venueOrder.indexOf(e.venue);
+    return i < 0 ? venueOrder.length : i;
+  };
+  events.sort(
+    (a, b) =>
+      rank(a) - rank(b) ||
+      Number(Boolean(a.permanent)) - Number(Boolean(b.permanent)) ||
+      venueRank(a) - venueRank(b),
+  );
   const byId = new Map(events.map((item) => [item.id, item]));
   const storageKey = "shanghai-exhibition-index:saved:v1";
   function readSaved() {
@@ -38,7 +66,7 @@
     selectedDay = today;
   let visibleMonth = new Date(selectedDay + "T12:00:00Z");
   const states = { live: "正在展出", soon: "即将开幕", past: "已结束", permanent: "常设展览" };
-  const categories = ["当代艺术", "文物考古", "建筑设计", "摄影视像", "绘画书法"];
+
   const displayDate = (d) => d.replaceAll("-", ".");
   const safeSource = (url) => {
     try {
@@ -57,6 +85,9 @@
     "ink",
     "studio",
     "sound",
+    "musical",
+    "opera",
+    "drama",
   ]);
   const art = (e) => "assets/" + (plates.has(e.art) ? e.art : "studio") + ".webp";
   function state(e) {
@@ -66,31 +97,75 @@
   }
   function dates(e) {
     if (e.permanent) return "常设陈列";
+    if (e.start === e.end && e.start) return displayDate(e.start);
     return e.start ? displayDate(e.start) + " — " + displayDate(e.end) : "展至 " + displayDate(e.end);
   }
   function covers(e, day) {
+    if (isStage(e)) return (e.sessions || []).some((t) => t.slice(0, 10) === day);
     return e.permanent || ((e.start || e.knownFrom) <= day && day <= e.end);
   }
   const venue = (e) => e.venue + (e.hall && !e.hall.includes(e.venue) ? " · " + e.hall : "");
   function tag(e) {
     const s = state(e);
-    return '<span class="tag ' + s + '">' + states[s] + "</span>";
+    const stageStatus = {
+      live: covers(e, today) ? "今日演出" : "演期中",
+      soon: "即将上演",
+      past: "已结束",
+    };
+    return '<span class="tag ' + s + '">' + (isStage(e) ? stageStatus[s] : states[s]) + "</span>";
   }
   function addOptions(id, items) {
     for (const text of items) $(id).add(new Option(text, text));
   }
-  addOptions("category", categories);
-  addOptions(
-    "district",
-    [...new Set(events.map((e) => e.district))].sort((a, b) => a.localeCompare(b, "zh-CN")),
-  );
+  function inSection(e) {
+    if (view === "stage") return isStage(e);
+    if (view === "index") return !isStage(e);
+    return !$("kind").value || ($("kind").value === "stage") === isStage(e);
+  }
+  function setChoices(id, first, choices) {
+    const old = $(id).value;
+    $(id).replaceChildren(new Option(first, ""));
+    addOptions(
+      id,
+      [...new Set(choices)].sort((a, b) => a.localeCompare(b, "zh-CN")),
+    );
+    if ([...$(id).options].some((o) => o.value === old)) $(id).value = old;
+  }
+  function updateChoices() {
+    const items = events.filter(inSection);
+    setChoices(
+      "category",
+      "全部类型",
+      items.map((e) => e.category),
+    );
+    setChoices(
+      "district",
+      "全部区域",
+      items.map((e) => e.district),
+    );
+    const venues = items.filter((e) => !$("district").value || e.district === $("district").value);
+    setChoices(
+      "venue-filter",
+      "全部场馆",
+      venues.map((e) => e.venue),
+    );
+  }
   function featureList() {
+    if (view === "stage") {
+      const picks = events.filter((e) => isStage(e) && state(e) !== "past");
+      const spotlight = [
+        picks.find((e) => e.title.includes("剧院魅影")),
+        picks.find((e) => e.category === "话剧" && e.sessions.length),
+        picks.find((e) => e.category === "歌剧"),
+      ].filter(Boolean);
+      return spotlight.length ? spotlight : picks.slice(0, 3);
+    }
     const preferred = ["1615-event-computer-worlds", "E00004238", "moon"]
       .map((id) => byId.get(id))
       .filter((e) => e && state(e) === "live");
     return preferred.length
       ? preferred
-      : events.filter((e) => ["live", "permanent"].includes(state(e))).slice(0, 3);
+      : events.filter((e) => !isStage(e) && ["live", "permanent"].includes(state(e))).slice(0, 3);
   }
   function drawFeature() {
     const picks = featureList();
@@ -98,14 +173,17 @@
     if (!picks.length) return;
     slide = (slide + picks.length) % picks.length;
     const e = picks[slide];
+    const stage = isStage(e);
     const plateName =
       { "1615-event-computer-worlds": "COMPUTER WORLDS", E00004238: "古代文明", moon: "建筑研究" }[
         e.id
       ] || e.category;
     $("feature").innerHTML =
-      '<div class="feature-copy"><div class="feature-kicker"><b>精选展览</b> FIELD NOTES</div>' +
+      (stage
+        ? '<div class="feature-copy"><div class="feature-kicker"><b>剧场精选</b> ON STAGE</div>'
+        : '<div class="feature-copy"><div class="feature-kicker"><b>精选展览</b> FIELD NOTES</div>') +
       '<h2 class="feature-title">' +
-      esc(e.title.split(/[：:]/)[0]) +
+      esc(stage ? playTitle(e) : e.title.split(/[：:]/)[0]) +
       '</h2><p class="feature-venue">' +
       esc(venue(e)) +
       '</p><div class="feature-date">' +
@@ -114,18 +192,20 @@
       (e.summary ? '<p class="feature-desc">' + esc(e.summary) + "</p>" : "") +
       '<a class="dark-button" href="#exhibit/' +
       encodeURIComponent(e.id) +
-      '">查看展览 <span aria-hidden="true">↗</span></a></div>' +
+      '">' +
+      (stage ? "查看演出" : "查看展览") +
+      ' <span aria-hidden="true">↗</span></a></div>' +
       '<figure class="feature-art"><img src="' +
       art(e) +
       '" alt=""><figcaption class="plate-caption">' +
       esc(plateName) +
       " / 主题图形</figcaption>" +
       (picks.length > 1
-        ? '<div class="feature-controls"><button data-step="-1" aria-label="上一项精选展览">‹</button><span>' +
+        ? '<div class="feature-controls"><button data-step="-1" aria-label="上一项精选活动">‹</button><span>' +
           String(slide + 1).padStart(2, "0") +
           " / " +
           String(picks.length).padStart(2, "0") +
-          '</span><button data-step="1" aria-label="下一项精选展览">›</button></div>'
+          '</span><button data-step="1" aria-label="下一项精选活动">›</button></div>'
         : "") +
       "</figure>";
   }
@@ -148,7 +228,7 @@
       " · " +
       esc(e.district) +
       '</p><p class="card-date">' +
-      dates(e) +
+      (isStage(e) && view === "calendar" ? esc(sessionLabel(e, selectedDay)) : dates(e)) +
       "</p></a>" +
       '<button class="save-card" aria-pressed="' +
       saved.has(e.id) +
@@ -166,7 +246,9 @@
     const category = $("category").value,
       district = $("district").value,
       status = $("status").value;
-    return events.filter((e) => {
+    const filtered = events.filter((e) => {
+      if (!inSection(e) || ($("venue-filter").value && $("venue-filter").value !== e.venue))
+        return false;
       if (view === "saved" && !saved.has(e.id)) return false;
       if (view === "calendar" && !covers(e, selectedDay)) return false;
       if (
@@ -178,16 +260,28 @@
       if ((category && e.category !== category) || (district && e.district !== district)) return false;
       return (
         !term ||
-        [e.title, e.venue, e.address, e.district, e.category, e.hall]
+        [e.title, e.venue, e.address, e.district, e.category, e.hall, ...(e.aliases || [])]
           .filter(Boolean)
           .join(" ")
           .toLocaleLowerCase()
           .includes(term)
       );
     });
+    if (view === "stage") {
+      const nextDate = (e) =>
+        (e.sessions || []).find((t) => t.slice(0, 10) >= today) || (e.start < today ? today : e.start);
+      return filtered.sort(
+        (a, b) => nextDate(a).localeCompare(nextDate(b)) || a.title.localeCompare(b.title, "zh-CN"),
+      );
+    }
+    if (view === "calendar") return filtered.sort((a, b) => Number(isStage(b)) - Number(isStage(a)));
+    return filtered;
   }
   function resetFilters() {
     $("query").value = "";
+    $("venue-type").value = "";
+    $("kind").value = "";
+    $("venue-filter").value = "";
     $("category").value = "";
     $("district").value = "";
     $("status").value = view === "saved" ? "all" : "available";
@@ -200,8 +294,11 @@
       (view === "calendar" ? esc(selectedDay.slice(5).replace("-", "/")) + " · " : "") +
       "共 <b>" +
       list.length +
-      "</b> 项展览";
+      "</b> " +
+      (view === "stage" ? "部剧目" : view === "index" ? "项展览" : "项活动");
     const filtered =
+      $("kind").value ||
+      $("venue-filter").value ||
       $("query").value ||
       $("category").value ||
       $("district").value ||
@@ -209,12 +306,12 @@
     $("reset").hidden = !filtered;
     const emptyMessage =
       view === "saved" && !filtered
-        ? "点击展览卡片右上角的书签，保存想去的展览。"
+        ? "点击卡片右上角的书签，保存想去的活动。"
         : "试试其他区域、日期或关键词。";
     $("cards").innerHTML = list.length
       ? list.slice(0, limit).map(card).join("")
       : '<div class="empty"><h2>' +
-        (view === "saved" && !filtered ? "还没有收藏展览" : "没有符合条件的展览") +
+        (view === "saved" && !filtered ? "还没有收藏活动" : "没有符合条件的活动") +
         "</h2>" +
         emptyMessage +
         "</div>";
@@ -231,7 +328,7 @@
     drawCards();
     const current = $("detail-body").querySelector("[data-save]");
     if (current?.dataset.save === id) {
-      current.textContent = saved.has(id) ? "已收藏 · 取消" : "收藏展览";
+      current.textContent = saved.has(id) ? "已收藏 · 取消" : "收藏活动";
       current.setAttribute("aria-pressed", saved.has(id));
     }
   }
@@ -245,8 +342,9 @@
     let cells = '<span aria-hidden="true"></span>'.repeat((monthStart.getUTCDay() + 6) % 7);
     for (let day = 1; day <= last; day++) {
       const d = dayString(new Date(Date.UTC(y, m, day)));
-      const starts = events.filter((e) => e.start === d).length,
-        ends = events.filter((e) => e.end === d).length;
+      const starts = events.filter((e) => !isStage(e) && e.start === d).length,
+        ends = events.filter((e) => !isStage(e) && e.end === d).length;
+      const performances = events.filter((e) => isStage(e) && covers(e, d)).length;
       cells +=
         '<button class="month-day ' +
         (d === today ? "is-today" : "") +
@@ -256,6 +354,7 @@
         d +
         (starts ? "，" + starts + " 项开幕" : "") +
         (ends ? "，" + ends + " 项截止" : "") +
+        (performances ? "，" + performances + " 部剧目演出" : "") +
         '" aria-pressed="' +
         (selectedDay === d) +
         '">' +
@@ -263,6 +362,7 @@
         '<span class="dots">' +
         (starts ? "<i></i>" : "") +
         (ends ? '<i class="end"></i>' : "") +
+        (performances ? '<i class="performance-dot"></i>' : "") +
         "</span></button>";
     }
     $("month-grid").innerHTML = cells;
@@ -277,18 +377,102 @@
     drawCalendar();
     drawCards();
   }
+  function drawVenues() {
+    const places = new Map();
+    for (const event of events) {
+      if (!places.has(event.venue)) places.set(event.venue, []);
+      places.get(event.venue).push(event);
+    }
+    const known = new Set(window.VENUE_GROUPS.flatMap((group) => group.venues.map(([name]) => name)));
+    const extra = [...places]
+      .filter(([name]) => !known.has(name))
+      .map(([name, items]) => [
+        name,
+        items.some(isStage)
+          ? "演出场馆"
+          : name.includes("博物馆")
+            ? "博物馆"
+            : name.includes("画廊")
+              ? "画廊"
+              : "美术馆与艺术中心",
+      ]);
+    const groups = [...window.VENUE_GROUPS, { title: "新收录场馆", venues: extra }];
+    const query = $("query").value.trim().toLowerCase();
+    let count = 0;
+    $("venue-groups").innerHTML = groups
+      .map((group) => {
+        const links = group.venues.flatMap(([name, type]) => {
+          const shows = places.get(name);
+          if (!shows || ($("venue-type").value && $("venue-type").value !== type)) return [];
+          const district = shows[0].district;
+          if (query && ![name, type, district].join(" ").toLowerCase().includes(query)) return [];
+          count++;
+          return (
+            '<a class="venue-entry" href="#venue/' +
+            encodeURIComponent(name) +
+            '"><div><small>' +
+            esc(type) +
+            " · " +
+            esc(district) +
+            "</small><strong>" +
+            esc(name) +
+            "</strong></div><span>" +
+            shows.length +
+            " 项 ↗</span></a>"
+          );
+        });
+        return links.length
+          ? '<section class="venue-group"><h2>' +
+              esc(group.title) +
+              '</h2><div class="venue-entries">' +
+              links.join("") +
+              "</div></section>"
+          : "";
+      })
+      .join("");
+    $("venue-total").textContent = count + " 处场馆";
+    if (!count)
+      $("venue-groups").innerHTML = '<p class="empty">没有匹配的场馆，试试其他名称或类型。</p>';
+  }
   function setView(next, scroll) {
     if (view !== next) {
       view = next;
+      slide = 0;
       resetFilters();
     }
-    $("home").hidden = view !== "index";
+    const directory = view === "venues";
+    $("venue-directory").hidden = !directory;
+    document.querySelector(".filters").hidden = directory;
+    $("cards").hidden = directory;
+    document.querySelector(".more-wrap").hidden = directory;
+    $("home").hidden = view !== "index" && view !== "stage";
+    $("feature").classList.toggle("stage-feature", view === "stage");
+    $("kind-wrap").hidden = view === "stage" || view === "index";
+    const stage = view === "stage";
+    for (const [value, label] of Object.entries({
+      available: stage ? "在演与预告" : view === "index" ? "在展与预告" : "当前与预告",
+      live: stage ? "演期中" : view === "index" ? "正在展出" : "正在进行",
+      soon: stage ? "即将上演" : view === "index" ? "即将开幕" : "即将开始",
+    }))
+      $("status").querySelector('[value="' + value + '"]').textContent = label;
+    $("status").querySelector('[value="permanent"]').hidden = stage;
+    $("query").placeholder = stage
+      ? "搜索剧名、场馆或地址"
+      : view === "index"
+        ? "搜索展览、场馆或地址"
+        : "搜索活动、场馆或地址";
+    if (directory) $("query").placeholder = "搜索场馆名称或区域";
+    $("query").setAttribute("aria-label", $("query").placeholder);
+    updateChoices();
+    if (!$("home").hidden) drawFeature();
     $("month-panel").hidden = view !== "calendar";
     $("status-wrap").hidden = view === "calendar";
     const labels = {
       index: ["展览索引", "EXHIBITION INDEX"],
-      calendar: ["展期日历", "EXHIBITION CALENDAR"],
-      saved: ["我的收藏", "SAVED EXHIBITIONS"],
+      stage: ["戏剧演出", "THEATRE PROGRAMME"],
+      venues: ["场馆名录", "VENUE DIRECTORY"],
+      calendar: ["活动日历", "ARTS CALENDAR"],
+      saved: ["我的收藏", "SAVED EVENTS"],
     };
     $("section-title").textContent = labels[view][0];
     $("section-kicker").textContent = labels[view][1];
@@ -297,17 +481,40 @@
       else a.removeAttribute("aria-current");
     });
     if (view === "calendar") drawCalendar();
-    drawCards();
+    if (directory) drawVenues();
+    else drawCards();
     if (scroll)
       requestAnimationFrame(() =>
         view === "index" ? $("directory").scrollIntoView() : window.scrollTo(0, 0),
       );
   }
+  function sessionLabel(e, day) {
+    const times = e.sessions
+      .filter((t) => t.startsWith(day))
+      .map((t) => t.slice(11))
+      .filter(Boolean);
+    return displayDate(day) + (times.length ? " · " + times.join(" / ") : " · 时间见演出公告");
+  }
+  function schedule(e) {
+    if (!isStage(e)) return "";
+    const days = [...new Set(e.sessions.map((t) => t.slice(0, 10)))];
+    if (!days.length)
+      return '<p class="schedule-note">来源公布了演期，具体场次请查看原始演出信息。</p>';
+    return (
+      '<details class="schedule"' +
+      (days.length <= 5 ? " open" : "") +
+      "><summary>已公布场次（" +
+      days.length +
+      " 天）</summary><ul>" +
+      days.map((day) => "<li>" + esc(sessionLabel(e, day)) + "</li>").join("") +
+      "</ul></details>"
+    );
+  }
   function showDetails(e) {
     $("detail-body").innerHTML =
       '<img class="detail-img" src="' +
       art(e) +
-      '" alt="展览主题图形"><div class="detail-text">' +
+      '" alt="活动主题图形"><div class="detail-text">' +
       '<div class="card-meta">' +
       tag(e) +
       " " +
@@ -316,26 +523,31 @@
       esc(e.title) +
       "</h2>" +
       (e.summary ? "<p>" + esc(e.summary) + "</p>" : "") +
-      "<dl><dt>展期</dt><dd>" +
+      "<dl><dt>" +
+      (isStage(e) ? "演期" : "展期") +
+      "</dt><dd>" +
       dates(e) +
       "</dd><dt>场馆</dt><dd>" +
       esc(e.venue) +
       "</dd>" +
-      (e.hall ? "<dt>展厅</dt><dd>" + esc(e.hall) + "</dd>" : "") +
+      (e.hall ? "<dt>" + (isStage(e) ? "演出厅" : "展厅") + "</dt><dd>" + esc(e.hall) + "</dd>" : "") +
       "<dt>地址</dt><dd>" +
       esc(e.address) +
       "</dd><dt>来源</dt><dd>" +
       esc(e.sourceName) +
       "</dd></dl>" +
+      schedule(e) +
       '<div class="detail-actions"><a class="dark-button" href="' +
       safeSource(e.source) +
-      '" target="_blank" rel="noopener noreferrer">查看原始展讯 ↗</a>' +
+      '" target="_blank" rel="noopener noreferrer">' +
+      (isStage(e) ? "查看演出信息" : "查看原始展讯") +
+      " ↗</a>" +
       '<button class="outline" data-save="' +
       esc(e.id) +
       '" aria-pressed="' +
       saved.has(e.id) +
       '">' +
-      (saved.has(e.id) ? "已收藏 · 取消" : "收藏展览") +
+      (saved.has(e.id) ? "已收藏 · 取消" : "收藏活动") +
       "</button></div></div>";
     $("detail").setAttribute("aria-labelledby", "dialog-title");
     if (!$("detail").open) $("detail").showModal();
@@ -343,6 +555,7 @@
   }
   function showSources() {
     const list = [
+      ["grand-stage", "上海大剧院 · 节目与场次", "https://www.shgtheatre.com/shtheatre/index.html"],
       [
         "shanghai-specials",
         "上海博物馆 · 特别展览",
@@ -354,6 +567,13 @@
         "https://www.shanghaimuseum.net/mu/frontend/pg/m/display/gallery-east",
       ],
       ["west-bund", "西岸美术馆 · 展览目录", "https://wbmshanghai.com/zh-hans/exhibition"],
+      [
+        "culture-square",
+        "上海文化广场 · 节目与场次",
+        "https://www.shcstheatre.com/Program/programList.aspx",
+      ],
+      ["oriental-arts", "上海东方艺术中心 · 演出日历", "https://www.shoac.com.cn/"],
+      ["smg-stage", "演际 · 上海文广演艺剧目", "https://smg.culture.cn/"],
       ["fotografiska", "Fotografiska 上海 · 展览目录", "https://shanghai.fotografiska.com/zh/current"],
     ];
     $("detail-body").innerHTML =
@@ -371,7 +591,7 @@
         )
         .join("") +
       "</ul><h3>编辑收录</h3>" +
-      "<p>其他展览根据上海市文旅推广网、市文化和旅游局及馆方展讯整理，首批资料于 2026.12.10 核对。每项展览在详情中列出来源。</p><p>日历展示公布的展期，休馆日、预约方式和临时调整请以场馆公告为准。配图为本站绘制的主题图形。</p></div>";
+      "<p>其他活动依据市文旅推广网、文旅局、场馆与演出方公告整理。每项活动的详情列有原始来源。</p><p>日历按公布展期和已确认的演出场次展示，休馆日、余票和临时调整请查阅场馆公告。配图为本站绘制的主题图形。</p></div>";
     $("detail").setAttribute("aria-labelledby", "dialog-title");
     $("detail").showModal();
   }
@@ -398,14 +618,40 @@
       }
       const e = byId.get(id);
       if (e) {
+        if (!detailOpenedHere && !returnHash && isStage(e)) {
+          returnHash = "#stage";
+          setView("stage", false);
+        }
         showDetails(e);
         return;
       }
     }
     if ($("detail").open) $("detail").close();
     detailOpenedHere = false;
+    const leavingVenue = returnHash.startsWith("#venue/") && !hash.startsWith("#venue/");
     returnHash = hash.startsWith("#exhibit/") ? "" : hash;
-    setView(hash === "#saved" ? "saved" : hash === "#calendar" ? "calendar" : "index", scroll);
+    if (hash.startsWith("#venue/")) {
+      let name = "";
+      try {
+        name = decodeURIComponent(hash.slice(7));
+      } catch {}
+      const event = events.find((e) => e.venue === name);
+      if (event) {
+        setView(isStage(event) ? "stage" : "index", false);
+        resetFilters();
+        updateChoices();
+        $("venue-filter").value = name;
+        $("status").value = "all";
+        drawCards();
+        if (scroll) requestAnimationFrame(() => $("directory").scrollIntoView());
+        return;
+      }
+    }
+    const listing =
+      { "#stage": "stage", "#venues": "venues", "#saved": "saved", "#calendar": "calendar" }[hash] ||
+      "index";
+    if (leavingVenue && view === listing) resetFilters();
+    setView(listing, scroll);
   }
   document.addEventListener("click", (ev) => {
     const saver = ev.target.closest("[data-save]");
@@ -441,17 +687,24 @@
         .focus({ preventScroll: true });
     }
   });
+  $("venue-type").onchange = drawVenues;
   $("query").addEventListener("input", () => {
+    if (view === "venues") {
+      drawVenues();
+      return;
+    }
     limit = 9;
     drawCards();
   });
-  for (const id of ["category", "district", "status"])
+  for (const id of ["kind", "venue-filter", "category", "district", "status"])
     $(id).addEventListener("change", () => {
+      if (id === "kind" || id === "district") updateChoices();
       limit = 9;
       drawCards();
     });
   $("reset").onclick = () => {
     resetFilters();
+    updateChoices();
     drawCards();
   };
   $("more").onclick = () => {

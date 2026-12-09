@@ -1005,3 +1005,124 @@ body:has(dialog[open]) {
     scroll-behavior: auto !important;
   }
 }
+#feature.stage-feature {
+  background: #f3dfcc;
+}
+.selects select {
+  max-width: 17em;
+}
+.dots i.performance-dot,
+.legend i.performance-dot {
+  background: #8c4b73;
+  border-radius: 1px;
+}
+.schedule {
+  border: 1px solid var(--line);
+  margin: 16px 0;
+  padding: 10px 13px;
+}
+.schedule summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.schedule ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 9px 0 0;
+}
+.schedule li {
+  background: #eaedde;
+  padding: 4px 7px;
+  font: 12px/1.5 var(--mono);
+}
+.schedule-note {
+  font-size: 13px;
+}
+@media (max-width: 640px) {
+  .mast-inner {
+    flex-wrap: wrap;
+    gap: 0;
+    padding-top: 10px;
+  }
+  .mast nav {
+    width: 100%;
+    justify-content: space-between;
+    margin: 1px 0 0;
+  }
+  .mast nav a {
+    padding: 7px 0;
+    min-height: 35px;
+    font-size: 13px;
+  }
+  #venue-filter {
+    max-width: 12em;
+  }
+}
+.venue-intro {
+  color: var(--muted);
+  max-width: 55em;
+  margin: 0 0 15px;
+}
+.venue-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-block: 1px solid var(--line);
+  padding: 10px 0;
+}
+#venue-total,
+.venue-entry span,
+.venue-entry small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.venue-group {
+  margin: 28px 0;
+}
+.venue-group h2 {
+  font: 750 23px var(--serif);
+  margin: 0 0 10px;
+}
+.venue-entries {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 25px;
+}
+.venue-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.venue-entry strong,
+.venue-entry small {
+  display: block;
+}
+.venue-entry span {
+  white-space: nowrap;
+}
+.venue-entry:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 850px) {
+  .venue-entries {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mast nav {
+    gap: 14px;
+  }
+}
+@media (max-width: 560px) {
+  .venue-entries {
+    grid-template-columns: 1fr;
+  }
+  .mast nav {
+    gap: 4px;
+  }
+}

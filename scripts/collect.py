@@ -12,6 +12,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 from lxml import html
+from stage import culture_square, oriental_arts, presenter_list, grand_theatre
 
 SHM = 'https://www.shanghaimuseum.net/mu/'
 WBM = 'https://wbmshanghai.com'
@@ -132,7 +133,9 @@ def main():
     prefix = 'window.COLLECTION = '
     old = json.loads(dest.read_text()[len(prefix):].rstrip(';\n')) if dest.exists() else {}
     snapshot = dict(old)
-    sources = {'shanghai-specials':specials, 'shanghai-east':galleries, 'west-bund':westbund, 'fotografiska':fotografiska}
+    sources = {'shanghai-specials':specials, 'shanghai-east':galleries, 'west-bund':westbund, 'fotografiska':fotografiska,
+               'grand-stage':grand_theatre, 'culture-square':culture_square, 'oriental-arts':oriental_arts,
+               'smg-stage':lambda: presenter_list(old.get('smg-stage', {}).get('items', []))}
     successful = 0
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         pending = {pool.submit(fn):key for key,fn in sources.items()}
@@ -141,6 +144,11 @@ def main():
             try:
                 rows = task.result()
                 # Keep previously recorded, dated exhibitions for the calendar archive.
+                previous = {r['id']:r for r in old.get(key, {}).get('items', [])}
+                for row in rows:
+                    if row.get('kind') == 'stage' and row['id'] in previous:
+                        archived = [t for t in previous[row['id']].get('sessions', []) if t[:10] < TODAY.isoformat()]
+                        row['sessions'] = sorted(set(row.get('sessions', []) + archived))
                 ids = {r['id'] for r in rows}
                 past = [r for r in old.get(key, {}).get('items', [])
                         if r['id'] not in ids and r.get('end', '9999') < TODAY.isoformat()]
