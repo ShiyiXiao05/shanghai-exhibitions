@@ -142,6 +142,10 @@ window.COLLECTION = {
         "district": "静安区",
         "end": "2027-02-21",
         "id": "foto-candida-hoefer",
+        "image": {
+          "credit": "Teatro Nacional D. Maria II Lisboa I 2005 © Candida Höfer/VG Bild-Kunst, Bonn 2026",
+          "url": "https://cdn.sanity.io/images/2xi539qp/production/b2b6317e4fb5261b56d9795b535c0af76d8fb7aa-2362x1807.jpg?w=1280&q=82&auto=format"
+        },
         "source": "https://shanghai.fotografiska.com/zh/exhibitions/candida-hoefer",
         "sourceName": "Fotografiska 上海",
         "start": "2026-10-30",
@@ -156,6 +160,10 @@ window.COLLECTION = {
         "district": "静安区",
         "end": "2027-02-21",
         "id": "hong-kong",
+        "image": {
+          "credit": "Afternoon Chat, 1959 © Fan Ho",
+          "url": "https://cdn.sanity.io/images/2xi539qp/production/415ac2ce00ecac2e66a134eb9679d9f9ac0f64db-2722x1997.jpg?w=1280&q=82&auto=format"
+        },
         "source": "https://shanghai.fotografiska.com/zh/exhibitions/group-exhibition-hk",
         "sourceName": "Fotografiska 上海",
         "start": "2026-10-30",
@@ -170,6 +178,10 @@ window.COLLECTION = {
         "district": "静安区",
         "end": "2027-01-10",
         "id": "foto-huang-jingyao",
+        "image": {
+          "credit": "混乱的数据栅栏，天地玄黄，和城市景观 #1.2，2026 © 黄静瑶",
+          "url": "https://cdn.sanity.io/images/2xi539qp/production/2e73e3b9f0825bfc1f7d9aeef8c342d1b6279b2c-2880x1920.jpg?w=1280&q=82&auto=format"
+        },
         "source": "https://shanghai.fotografiska.com/zh/exhibitions/huang-jingyao",
         "sourceName": "Fotografiska 上海",
         "start": "2026-09-18",
@@ -184,6 +196,10 @@ window.COLLECTION = {
         "district": "静安区",
         "end": "2027-01-10",
         "id": "foto-tan-yingjie",
+        "image": {
+          "credit": "《熄灯与闭眼的瞬间/地球之夜》灯箱，2026 © 谭英杰",
+          "url": "https://cdn.sanity.io/images/2xi539qp/production/fc1665d51dba19c73d94cef5aed5c830547cac18-2835x2835.jpg?w=1280&q=82&auto=format"
+        },
         "source": "https://shanghai.fotografiska.com/zh/exhibitions/tan-yingjie",
         "sourceName": "Fotografiska 上海",
         "start": "2026-09-18",
@@ -471,6 +487,10 @@ window.COLLECTION = {
         "end": "2027-11-14",
         "hall": "上海博物馆人民广场馆一至三楼展厅",
         "id": "E00004238",
+        "image": {
+          "credit": "上海博物馆",
+          "url": "https://www.shanghaimuseum.net/mu/upload/202606/bdbfa9e5-094b-401b-810e-0893d2cac5a1.jpg"
+        },
         "source": "https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/E00004238",
         "sourceName": "上海博物馆",
         "start": "2026-07-09",
@@ -792,6 +812,10 @@ window.COLLECTION = {
         "end": "2027-02-14",
         "hall": "展厅3",
         "id": "1615-event-computer-worlds",
+        "image": {
+          "credit": "西岸美术馆",
+          "url": "https://westbundmuseum-storage.event-lightning.com/OFFICIAL-WEBSITE/2026-08/%E4%B8%BB%E8%A7%86%E8%A7%89%E4%BD%9C%E5%93%81%E5%9B%BE-eObQTb-TYRc8n.jpg?x-oss-process=image/resize,m_fill,limit_0,w_600,h_400/quality,q_95&itok=jA8RKCPA"
+        },
         "source": "https://wbmshanghai.com/zh-hans/exhibition/1615-event-computer-worlds",
         "sourceName": "西岸美术馆",
         "start": "2026-09-24",

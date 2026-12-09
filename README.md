@@ -13,6 +13,6 @@ python3 -m pip install requests lxml
 python3 scripts/collect.py site/data/collection.js
 ```
 
-编辑收录的数据位于 `site/data/editorial.js`。只公布截止日的条目保留首次确认在展日期供日历筛选。展期筛选不计算每周闭馆日。演出按核实的场次进入日历，只公布起止日期的剧目可在演出栏目查阅。本站配图为原创主题图形。
+编辑收录的数据位于 `site/data/editorial.js`。只公布截止日的条目保留首次确认在展日期供日历筛选。展期筛选不计算每周闭馆日。演出按核实的场次进入日历，只公布起止日期的剧目可在演出栏目查阅。展览配图依次使用展览图片、同一馆舍的照片和自制主题图。照片来源及署名在详情页可见。每日任务更新馆方展图，并补齐已核实的 Wikimedia Commons 场馆照片。
 
 [场馆名录](https://shiyixiao05.github.io/shanghai-exhibitions/#venues)在一张总表中展示 27 处场馆，可按场馆类型、名称或行政区查询。目录顺序、类型和区域由 `site/data/venues.js` 维护。展讯、场次与每日更新使用同一份场馆名录。

@@ -88,6 +88,103 @@
     "drama",
   ]);
   const art = (e) => "assets/" + (plates.has(e.art) ? e.art : "studio") + ".webp";
+  // Record failures for this page so rebuilding cards does not retry a broken remote image.
+  const failedImages = new Set();
+  function choicesFor(e) {
+    const images = [];
+    if (!isStage(e)) {
+      if (e.image && safeSource(e.image.url) !== "#")
+        images.push({ ...e.image, kind: "exhibition", source: e.image.source || e.source });
+      const photo = window.VENUE_PHOTOS?.[e.venue];
+      if (photo && /^assets\/venues\/[a-z0-9-]+\.webp$/.test(photo.url))
+        images.push({ ...photo, kind: "venue" });
+    }
+    images.push({ url: art(e), kind: "default" });
+    return images;
+  }
+  function availableImage(e) {
+    const choices = choicesFor(e);
+    return choices.find((image) => !failedImages.has(image.url)) || choices[choices.length - 1];
+  }
+  function imageDescription(e, image) {
+    if (image.kind === "venue") return e.venue + "场馆照片";
+    if (image.kind === "exhibition") return e.title + "展览配图";
+    return "本站绘制的主题图形";
+  }
+  function activityImage(e, location) {
+    const image = availableImage(e);
+    return (
+      '<img class="' +
+      (location === "detail" ? "detail-img" : "activity-img") +
+      '" data-image-event="' +
+      esc(e.id) +
+      '" data-image-kind="' +
+      image.kind +
+      '" ' +
+      (location === "card" ? 'loading="lazy" ' : "") +
+      'decoding="async" src="' +
+      esc(image.url) +
+      '" alt="' +
+      (location === "card" ? "" : esc(imageDescription(e, image))) +
+      '">'
+    );
+  }
+  function imageLabel(e, image) {
+    return image.kind === "venue"
+      ? e.venue + " · 场馆照片"
+      : image.kind === "exhibition"
+        ? "展览配图"
+        : "主题图形";
+  }
+  function imageCredit(e, image) {
+    if (image.kind === "default") return "";
+    const source = safeSource(image.source);
+    const label = imageLabel(e, image);
+    const license =
+      image.license && safeSource(image.licenseUrl) !== "#"
+        ? ' · <a href="' +
+          safeSource(image.licenseUrl) +
+          '" target="_blank" rel="noopener noreferrer">' +
+          esc(image.license) +
+          "</a>"
+        : "";
+    return (
+      esc(label) +
+      ' · <a href="' +
+      source +
+      '" target="_blank" rel="noopener noreferrer">' +
+      esc(image.credit || e.sourceName) +
+      "</a>" +
+      license
+    );
+  }
+  document.addEventListener(
+    "error",
+    (ev) => {
+      const img = ev.target;
+      if (
+        !(img instanceof HTMLImageElement) ||
+        !img.dataset.imageEvent ||
+        img.dataset.imageKind === "default"
+      )
+        return;
+      const e = byId.get(img.dataset.imageEvent);
+      if (!e) return;
+      failedImages.add(img.getAttribute("src"));
+      const replacement = availableImage(e);
+      img.dataset.imageKind = replacement.kind;
+      if (img.hasAttribute("alt") && img.alt) img.alt = imageDescription(e, replacement);
+      const frame = img.closest(".feature-art");
+      if (frame) frame.querySelector("figcaption").textContent = imageLabel(e, replacement);
+      const detail = img.closest("#detail-body");
+      if (detail) {
+        const credit = detail.querySelector(".image-credit");
+        if (credit) credit.innerHTML = imageCredit(e, replacement);
+      }
+      img.src = replacement.url;
+    },
+    true,
+  );
   function state(e) {
     if (e.permanent) return "permanent";
     if (e.end < today) return "past";
@@ -172,10 +269,6 @@
     slide = (slide + picks.length) % picks.length;
     const e = picks[slide];
     const stage = isStage(e);
-    const plateName =
-      { "1615-event-computer-worlds": "COMPUTER WORLDS", E00004238: "古代文明", moon: "建筑研究" }[
-        e.id
-      ] || e.category;
     $("feature").innerHTML =
       (stage
         ? '<div class="feature-copy"><div class="feature-kicker"><b>剧场精选</b> ON STAGE</div>'
@@ -193,11 +286,11 @@
       '">' +
       (stage ? "查看演出" : "查看展览") +
       ' <span aria-hidden="true">↗</span></a></div>' +
-      '<figure class="feature-art"><img src="' +
-      art(e) +
-      '" alt=""><figcaption class="plate-caption">' +
-      esc(plateName) +
-      " / 主题图形</figcaption>" +
+      '<figure class="feature-art">' +
+      activityImage(e, "feature") +
+      '<figcaption class="plate-caption">' +
+      esc(imageLabel(e, availableImage(e))) +
+      "</figcaption>" +
       (picks.length > 1
         ? '<div class="feature-controls"><button data-step="-1" aria-label="上一项精选活动">‹</button><span>' +
           String(slide + 1).padStart(2, "0") +
@@ -212,9 +305,9 @@
       '<article class="card"><a class="card-link" href="#exhibit/' +
       encodeURIComponent(e.id) +
       '">' +
-      '<div class="thumb"><img loading="lazy" src="' +
-      art(e) +
-      '" alt=""></div><div class="card-meta">' +
+      '<div class="thumb">' +
+      activityImage(e, "card") +
+      '</div><div class="card-meta">' +
       tag(e) +
       "<span>" +
       esc(e.category) +
@@ -492,10 +585,10 @@
   }
   function showDetails(e) {
     $("detail-body").innerHTML =
-      '<img class="detail-img" src="' +
-      art(e) +
-      '" alt="活动主题图形"><div class="detail-text">' +
-      '<div class="card-meta">' +
+      activityImage(e, "detail") +
+      '<div class="image-credit">' +
+      imageCredit(e, availableImage(e)) +
+      '</div><div class="detail-text"><div class="card-meta">' +
       tag(e) +
       " " +
       esc(e.category) +
@@ -571,7 +664,7 @@
         )
         .join("") +
       "</ul><h3>编辑收录</h3>" +
-      "<p>其他活动依据市文旅推广网、文旅局、场馆与演出方公告整理。每项活动的详情列有原始来源。</p><p>日历按公布展期和已确认的演出场次展示，休馆日、余票和临时调整请查阅场馆公告。配图为本站绘制的主题图形。</p></div>";
+      "<p>其他活动依据市文旅推广网、文旅局、场馆与演出方公告整理。每项活动的详情列有原始来源。</p><p>日历按公布展期和已确认的演出场次展示，休馆日、余票和临时调整请查阅场馆公告。展览优先展示对应展讯里的图片，其次使用该馆舍的照片。图片来源和摄影署名可在详情中查看，缺图时显示本站绘制的主题图形。</p></div>";
     $("detail").setAttribute("aria-labelledby", "dialog-title");
     $("detail").showModal();
   }

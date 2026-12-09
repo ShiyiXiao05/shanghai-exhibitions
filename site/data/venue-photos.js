@@ -1,0 +1,1 @@
+window.VENUE_PHOTOS = {};

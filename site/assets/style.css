@@ -1119,3 +1119,23 @@ body:has(dialog[open]) {
     gap: 4px;
   }
 }
+
+.image-credit:not(:empty) {
+  padding: 7px clamp(18px, 5vw, 35px) 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.image-credit a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+.detail-img[data-image-kind="exhibition"] {
+  height: clamp(160px, 33vh, 285px);
+  object-fit: contain;
+  background: #e6e7de;
+}
+.detail-img[data-image-kind="venue"] {
+  height: clamp(155px, 29vh, 250px);
+}

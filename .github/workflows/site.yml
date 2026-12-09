@@ -28,15 +28,17 @@ jobs:
       - name: Collect official exhibitions
         if: github.event_name != 'push'
         run: |
-          python -m pip install requests lxml
+          python -m pip install requests lxml Pillow
           python scripts/collect.py site/data/collection.js
+          python scripts/exhibition_photos.py
       - name: Save updated listings
         if: github.event_name != 'push'
         run: |
-          if ! git diff --quiet -- site/data/collection.js; then
+          git add -- site/data/collection.js site/data/venue-photos.js
+          if [ -d site/assets/venues ]; then git add -- site/assets/venues; fi
+          if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add site/data/collection.js
             git commit -m "Refresh official exhibition listings"
             git push origin HEAD:main
           fi

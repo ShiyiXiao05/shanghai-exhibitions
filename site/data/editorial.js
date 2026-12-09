@@ -12,7 +12,12 @@ window.EDITORIAL = [
     "end": "2027-02-28",
     "knownFrom": null,
     "source": "https://whlyj.sh.gov.cn/yshd/20261030/3eb3ba2bda464a67a2ea1cd474813639.html",
-    "sourceName": "上海市文化和旅游局"
+    "sourceName": "上海市文化和旅游局",
+    "image": {
+      "url": "https://obj.shine.cn/files/2026/12/02/e7df8cbd-4a5a-498d-892f-88f337b63323_0.jpg",
+      "credit": "上海市文旅推广网 · 乐游上海",
+      "source": "https://www1.meet-in-shanghai.net/cn/news/new-arrival-the-last-big-exhibition-of-the-year-is-here-486457/"
+    }
   },
   {
     "id": "lim",
@@ -42,7 +47,12 @@ window.EDITORIAL = [
     "end": "2027-02-21",
     "knownFrom": "2026-12-02",
     "source": "https://www1.meet-in-shanghai.net/cn/news/new-arrival-the-last-big-exhibition-of-the-year-is-here-486457/",
-    "sourceName": "上海市文旅推广网"
+    "sourceName": "上海市文旅推广网",
+    "image": {
+      "url": "https://obj.shine.cn/files/2026/12/02/de777ffa-7b78-450e-a429-ea7e62f64da2_0.jpg",
+      "credit": "上海市文旅推广网 · 乐游上海",
+      "source": "https://www1.meet-in-shanghai.net/cn/news/new-arrival-the-last-big-exhibition-of-the-year-is-here-486457/"
+    }
   },
   {
     "id": "comics",
@@ -117,7 +127,12 @@ window.EDITORIAL = [
     "end": "2027-02-14",
     "knownFrom": null,
     "source": "https://www1.meet-in-shanghai.net/cn/news/new-arrival-the-last-big-exhibition-of-the-year-is-here-486457/",
-    "sourceName": "上海市文旅推广网"
+    "sourceName": "上海市文旅推广网",
+    "image": {
+      "url": "https://obj.shine.cn/files/2026/12/02/68caadce-83eb-418b-b2eb-2d2e7df386a2_0.png",
+      "credit": "上海市文旅推广网 · 乐游上海",
+      "source": "https://www1.meet-in-shanghai.net/cn/news/new-arrival-the-last-big-exhibition-of-the-year-is-here-486457/"
+    }
   },
   {
     "id": "new-ground",
@@ -132,7 +147,12 @@ window.EDITORIAL = [
     "end": "2027-01-27",
     "knownFrom": "2026-12-02",
     "source": "https://www1.meet-in-shanghai.net/cn/news/new-arrival-the-last-big-exhibition-of-the-year-is-here-486457/",
-    "sourceName": "上海市文旅推广网"
+    "sourceName": "上海市文旅推广网",
+    "image": {
+      "url": "https://obj.shine.cn/files/2026/12/02/5763a89f-a5d9-4e79-956b-d8ce808f1281_0.png",
+      "credit": "上海市文旅推广网 · 乐游上海",
+      "source": "https://www1.meet-in-shanghai.net/cn/news/new-arrival-the-last-big-exhibition-of-the-year-is-here-486457/"
+    }
   },
   {
     "id": "ancient-shanghai",

@@ -7,7 +7,8 @@ import re
 import sys
 from datetime import date, datetime
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
+from html import unescape
 from zoneinfo import ZoneInfo
 
 import requests
@@ -24,6 +25,14 @@ PIECES = {
     'E00004253': ('jewel', '纽约大都会艺术博物馆的珠宝藏品来到上海，串联不同地区的工艺、审美与身份表达。'),
     'E00004245': ('glaze', '从暂得楼捐赠的明清瓷器入手，观察釉色、器形与收藏趣味。'),
 }
+def exhibition_image(base, path, credit):
+    if not isinstance(path, str) or not path.strip():
+        return {}
+    url = urljoin(base, unescape(unescape(path.strip())))
+    if urlsplit(url).scheme != 'https':
+        return {}
+    return {'image': {'url': url, 'credit': credit}}
+
 def museum_rows(endpoint, params):
     response = requests.post(urljoin(SHM, 'frontend/pg/display/' + endpoint),
                              json={'params': params, 'page': 1, 'limit': 200}, timeout=25)
@@ -52,7 +61,8 @@ def specials():
         start, end = [date.fromisoformat(v).isoformat() for v in dates]
         art, summary = PIECES.get(row['code'], ('archaeology', ''))
         entry = museum_item(row, location, '文物考古', art, summary)
-        result.append(dict(entry, start=start, end=end, hall=place))
+        picture = exhibition_image(SHM, row.get('picPath') or row.get('bannerPath'), '上海博物馆')
+        result.append(dict(entry, start=start, end=end, hall=place, **picture))
     return result
 
 def galleries():
@@ -65,7 +75,8 @@ def galleries():
         category = '绘画书法' if painting else '文物考古'
         art = 'ink' if painting else 'glaze' if '陶瓷' in title else 'jewel' if '玉器' in title else 'archaeology'
         entry = museum_item(row, EAST, category, art, '')
-        result.append(dict(entry, permanent=True))
+        picture = exhibition_image(SHM, row.get('widePicPath') or row.get('picPath'), '上海博物馆')
+        result.append(dict(entry, permanent=True, **picture))
     return result
 
 def westbund():
@@ -93,7 +104,8 @@ def westbund():
                            address='徐汇区龙腾大道2600号', hall=hall, start=start.isoformat(), end=end.isoformat(),
                            category='当代艺术', art='computer' if is_computer else 'studio',
                            summary='从早期算法绘图到数字装置，近180件作品与档案串起艺术家和计算机共同创作的历史。' if is_computer else '',
-                           source=urljoin(WBM,path), sourceName='西岸美术馆'))
+                           source=urljoin(WBM,path), sourceName='西岸美术馆',
+                           **exhibition_image(WBM, card.xpath('string(.//img[1]/@src)'), '西岸美术馆')))
     return result
 
 def fotografiska():
@@ -101,11 +113,11 @@ def fotografiska():
     response = requests.get(base+'/zh/current', timeout=25)
     response.raise_for_status()
     doc = html.fromstring(response.content.decode('utf-8'))
-    links = {a.get('href') for a in doc.xpath('//main//a[starts-with(@href,"/zh/exhibitions/")]')}
-    if not links:
+    cards = {a.get('href'):a for a in doc.xpath('//main//a[starts-with(@href,"/zh/exhibitions/")]')}
+    if not cards:
         raise ValueError('No exhibition links on the Fotografiska listing')
     result = []
-    for path in sorted(links):
+    for path, card in sorted(cards.items()):
         url = urljoin(base, path)
         response = requests.get(url, timeout=20)
         response.raise_for_status()
@@ -120,10 +132,15 @@ def fotografiska():
             raise ValueError('Missing starting or ending date for '+url)
         start, end = [date.fromisoformat(s[:10]).isoformat() for s in dates[:2]]
         is_hk = path.endswith('group-exhibition-hk')
+        thumb = card.xpath('string(.//img[1]/@src)')
+        if thumb.startswith('https://cdn.sanity.io/'):
+            thumb = thumb.split('?')[0] + '?w=1280&q=82&auto=format'
+        credit = card.xpath('string(.//img[1]/@alt)') or 'Fotografiska 上海'
+        picture = exhibition_image(base, thumb, credit)
         result.append(dict(id='hong-kong' if is_hk else 'foto-'+path.rsplit('/',1)[-1], title=title,
                            venue='Fotografiska 影像艺术中心', district='静安区', address='静安区光复路127号',
                            category='摄影视像', art='light', start=start, end=end, source=url,
-                           sourceName='Fotografiska 上海', summary='从何藩与同代摄影师的镜头，看香港街巷的光影、构图和城市生活。' if is_hk else ''))
+                           sourceName='Fotografiska 上海', **picture, summary='从何藩与同代摄影师的镜头，看香港街巷的光影、构图和城市生活。' if is_hk else ''))
     return result
 
 def main():
@@ -151,6 +168,10 @@ def main():
                 # Keep previously recorded, dated exhibitions for the calendar archive.
                 previous = {r['id']:r for r in old.get(key, {}).get('items', [])}
                 for row in rows:
+                    prior = previous.get(row['id'], {})
+                    if (not row.get('image') and prior.get('image') and
+                            (row['venue'],row['title']) == (prior.get('venue'),prior.get('title'))):
+                        row['image'] = prior['image']
                     if row.get('kind') == 'stage' and row['id'] in previous:
                         archived = [t for t in previous[row['id']].get('sessions', []) if t[:10] < TODAY.isoformat()]
                         row['sessions'] = sorted(set(row.get('sessions', []) + archived))
