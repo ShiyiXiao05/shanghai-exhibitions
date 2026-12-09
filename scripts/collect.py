@@ -132,6 +132,11 @@ def main():
     dest = parser.parse_args().output
     prefix = 'window.COLLECTION = '
     old = json.loads(dest.read_text()[len(prefix):].rstrip(';\n')) if dest.exists() else {}
+    registry = Path(__file__).resolve().parents[1] / 'site/data/venues.js'
+    venues = json.loads(registry.read_text().removeprefix('window.VENUES = ').strip().removesuffix(';'))
+    allowed = {venue['name'] for venue in venues}
+    for feed in old.values():
+        feed['items'] = [row for row in feed['items'] if row['venue'] in allowed]
     snapshot = dict(old)
     sources = {'shanghai-specials':specials, 'shanghai-east':galleries, 'west-bund':westbund, 'fotografiska':fotografiska,
                'grand-stage':grand_theatre, 'culture-square':culture_square, 'oriental-arts':oriental_arts,
@@ -142,7 +147,7 @@ def main():
         for task in concurrent.futures.as_completed(pending):
             key = pending[task]
             try:
-                rows = task.result()
+                rows = [row for row in task.result() if row['venue'] in allowed]
                 # Keep previously recorded, dated exhibitions for the calendar archive.
                 previous = {r['id']:r for r in old.get(key, {}).get('items', [])}
                 for row in rows:

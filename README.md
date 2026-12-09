@@ -15,4 +15,4 @@ python3 scripts/collect.py site/data/collection.js
 
 编辑收录的数据位于 `site/data/editorial.js`。只公布截止日的条目保留首次确认在展日期供日历筛选。展期筛选不计算每周闭馆日。演出按核实的场次进入日历，只公布起止日期的剧目可在演出栏目查阅。本站配图为原创主题图形。
 
-[场馆名录](https://shiyixiao05.github.io/shanghai-exhibitions/#venues)列出实际收录的所有场馆。按公众辨识度、机构影响力和节目覆盖面综合分档，并可按场馆类别查询。编辑分档与排序位于 `site/data/venues.js`，新出现的场馆自动列入待归档的“新收录场馆”组。
+[场馆名录](https://shiyixiao05.github.io/shanghai-exhibitions/#venues)在一张总表中展示 27 处场馆，可按场馆类型、名称或行政区查询。目录顺序、类型和区域由 `site/data/venues.js` 维护。展讯、场次与每日更新使用同一份场馆名录。

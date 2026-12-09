@@ -16,6 +16,7 @@
   let today = currentDay();
   const isStage = (e) => e.kind === "stage";
   const playTitle = (e) => e.title.match(/《([^》]+)》/)?.[1] || e.title;
+  const venuePositions = new Map(window.VENUES.map((venue, index) => [venue.name, index]));
   const officialShows = ["culture-square", "grand-stage", "oriental-arts"].flatMap(
     (key) => window.COLLECTION[key]?.items || [],
   );
@@ -25,6 +26,7 @@
     ...Object.values(window.COLLECTION).flatMap((feed) => feed.items),
   ].filter(
     (e) =>
+      venuePositions.has(e.venue) &&
       !(
         e.id.startsWith("smg-") &&
         officialShows.some(
@@ -37,12 +39,8 @@
       ),
   );
   const frontPage = ["E00004238", "moon", "long-decade"];
-  const venueOrder = window.VENUE_GROUPS.flatMap((group) => group.venues.map(([name]) => name));
   const rank = (e) => (frontPage.includes(e.id) ? frontPage.indexOf(e.id) : frontPage.length);
-  const venueRank = (e) => {
-    const i = venueOrder.indexOf(e.venue);
-    return i < 0 ? venueOrder.length : i;
-  };
+  const venueRank = (e) => venuePositions.get(e.venue);
   events.sort(
     (a, b) =>
       rank(a) - rank(b) ||
@@ -377,62 +375,44 @@
     drawCalendar();
     drawCards();
   }
+  const activityCounts = new Map();
+  for (const event of events) {
+    activityCounts.set(event.venue, (activityCounts.get(event.venue) || 0) + 1);
+  }
+  addOptions("venue-type", new Set(window.VENUES.map((venue) => venue.type)));
   function drawVenues() {
-    const places = new Map();
-    for (const event of events) {
-      if (!places.has(event.venue)) places.set(event.venue, []);
-      places.get(event.venue).push(event);
-    }
-    const known = new Set(window.VENUE_GROUPS.flatMap((group) => group.venues.map(([name]) => name)));
-    const extra = [...places]
-      .filter(([name]) => !known.has(name))
-      .map(([name, items]) => [
-        name,
-        items.some(isStage)
-          ? "演出场馆"
-          : name.includes("博物馆")
-            ? "博物馆"
-            : name.includes("画廊")
-              ? "画廊"
-              : "美术馆与艺术中心",
-      ]);
-    const groups = [...window.VENUE_GROUPS, { title: "新收录场馆", venues: extra }];
+    const selectedType = $("venue-type").value;
     const query = $("query").value.trim().toLowerCase();
-    let count = 0;
-    $("venue-groups").innerHTML = groups
-      .map((group) => {
-        const links = group.venues.flatMap(([name, type]) => {
-          const shows = places.get(name);
-          if (!shows || ($("venue-type").value && $("venue-type").value !== type)) return [];
-          const district = shows[0].district;
-          if (query && ![name, type, district].join(" ").toLowerCase().includes(query)) return [];
-          count++;
-          return (
-            '<a class="venue-entry" href="#venue/' +
-            encodeURIComponent(name) +
-            '"><div><small>' +
+    const matches = window.VENUES.filter(
+      ({ name, type, district }) =>
+        (!selectedType || type === selectedType) &&
+        [name, type, district].join(" ").toLowerCase().includes(query),
+    );
+    $("venue-total").textContent = matches.length + " 处场馆";
+    $("venue-list").innerHTML =
+      matches
+        .map(({ name, type, district }) => {
+          const count = activityCounts.get(name) || 0;
+          const info =
+            "<div><small>" +
             esc(type) +
             " · " +
             esc(district) +
             "</small><strong>" +
             esc(name) +
-            "</strong></div><span>" +
-            shows.length +
+            "</strong></div>";
+          if (!count) return '<div class="venue-entry">' + info + "<span>暂无活动</span></div>";
+          return (
+            '<a class="venue-entry" href="#venue/' +
+            encodeURIComponent(name) +
+            '">' +
+            info +
+            "<span>" +
+            count +
             " 项 ↗</span></a>"
           );
-        });
-        return links.length
-          ? '<section class="venue-group"><h2>' +
-              esc(group.title) +
-              '</h2><div class="venue-entries">' +
-              links.join("") +
-              "</div></section>"
-          : "";
-      })
-      .join("");
-    $("venue-total").textContent = count + " 处场馆";
-    if (!count)
-      $("venue-groups").innerHTML = '<p class="empty">没有匹配的场馆，试试其他名称或类型。</p>';
+        })
+        .join("") || '<p class="empty">没有匹配的场馆，试试其他名称或类型。</p>';
   }
   function setView(next, scroll) {
     if (view !== next) {

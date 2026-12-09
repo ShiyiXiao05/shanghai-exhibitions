@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f7f6ee" />
     <meta
       name="description"
-      content="上海展览与戏剧演出指南。按场馆、日期和类型查询美术馆展览、画廊展览、话剧、音乐剧和歌剧，收藏想去的活动。"
+      content="上海展览与戏剧演出指南。按场馆、日期和类型查询博物馆与美术馆展览、话剧、音乐剧和歌剧，收藏想去的活动。"
     />
     <title>沪上看展 · 上海展览与戏剧演出</title>
     <link rel="icon" href="assets/icon.png" />
@@ -55,21 +55,17 @@
         </div>
         <section id="venue-directory" hidden aria-label="场馆名录">
           <p class="venue-intro">
-            按公众辨识度、机构影响力和馆藏或节目覆盖面综合分档，档内按编辑判断排序。上博的两座馆舍分别列出。
+            按公众辨识度、机构影响力与馆藏或节目覆盖面综合排序。上海博物馆两座馆舍分别列出。
           </p>
           <div class="venue-tools">
             <label
               ><span class="sr">场馆类型</span
               ><select id="venue-type">
                 <option value="">全部场馆类型</option>
-                <option>博物馆</option>
-                <option>美术馆与艺术中心</option>
-                <option>演出场馆</option>
-                <option>画廊</option>
               </select></label
             ><span id="venue-total" aria-live="polite"></span>
           </div>
-          <div id="venue-groups"></div>
+          <div id="venue-list" class="venue-entries"></div>
         </section>
         <section id="month-panel" hidden aria-label="活动日历">
           <div class="month-bar">

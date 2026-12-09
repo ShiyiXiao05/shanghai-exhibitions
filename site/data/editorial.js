@@ -1,20 +1,5 @@
 window.EDITORIAL = [
   {
-    "id": "glazes",
-    "title": "一瓷一色一世界——上海博物馆藏明清颜色釉瓷器特展",
-    "category": "文物考古",
-    "art": "glaze",
-    "summary": "同一种器形换上不同釉色，会呈现怎样的质感？在外滩看上海博物馆收藏的明清颜色釉瓷器。",
-    "venue": "上海久事美术馆",
-    "district": "黄浦区",
-    "address": "黄浦区中山东一路1号3层",
-    "start": null,
-    "end": "2027-02-14",
-    "knownFrom": "2026-12-02",
-    "source": "https://www1.meet-in-shanghai.net/cn/news/new-arrival-the-last-big-exhibition-of-the-year-is-here-486457/",
-    "sourceName": "上海市文旅推广网"
-  },
-  {
     "id": "moon",
     "title": "刘家琨：明月构想",
     "category": "建筑设计",
@@ -150,51 +135,6 @@ window.EDITORIAL = [
     "sourceName": "上海市文旅推广网"
   },
   {
-    "id": "writing",
-    "title": "千年书写——从甲骨文到石鼓文的当代化演绎",
-    "category": "绘画书法",
-    "art": "ink",
-    "summary": "从甲骨文与石鼓文出发，观看古老文字在当代创作中的形态。",
-    "venue": "上海吴昌硕纪念馆",
-    "district": "浦东新区",
-    "address": "浦东新区陆家嘴东路15号",
-    "start": null,
-    "end": "2027-01-03",
-    "knownFrom": "2026-12-02",
-    "source": "https://www1.meet-in-shanghai.net/cn/news/new-arrival-the-last-big-exhibition-of-the-year-is-here-486457/",
-    "sourceName": "上海市文旅推广网"
-  },
-  {
-    "id": "new-ink",
-    "title": "水墨新制——约翰莫尔绘画奖获奖艺术家联展",
-    "category": "绘画书法",
-    "art": "ink",
-    "summary": "约翰莫尔绘画奖获奖艺术家以不同创作方式回应水墨。",
-    "venue": "上海久事美术馆",
-    "district": "黄浦区",
-    "address": "黄浦区中山东一路1号2层",
-    "start": null,
-    "end": "2027-02-21",
-    "knownFrom": "2026-12-02",
-    "source": "https://www1.meet-in-shanghai.net/cn/news/new-arrival-the-last-big-exhibition-of-the-year-is-here-486457/",
-    "sourceName": "上海市文旅推广网"
-  },
-  {
-    "id": "wuxi",
-    "title": "百川之海——梁溪汇海：无锡绘画之与海派艺术",
-    "category": "绘画书法",
-    "art": "ink",
-    "summary": "从无锡绘画与海派艺术的往来中，寻找两地艺术家的创作联系。",
-    "venue": "上海海派艺术馆",
-    "district": "闵行区",
-    "address": "闵行区新镇路1536号",
-    "start": null,
-    "end": "2027-06-16",
-    "knownFrom": "2026-12-02",
-    "source": "https://www1.meet-in-shanghai.net/cn/news/new-arrival-the-last-big-exhibition-of-the-year-is-here-486457/",
-    "sourceName": "上海市文旅推广网"
-  },
-  {
     "id": "ancient-shanghai",
     "title": "古代上海",
     "category": "文物考古",
@@ -219,32 +159,6 @@ window.EDITORIAL = [
     "permanent": true,
     "source": "https://whlyj.sh.gov.cn/zsdw/20151007/0022-30547.html",
     "sourceName": "上海市文化和旅游局"
-  },
-  {
-    "id": "gallery-57627fd7a8",
-    "title": "张鼎：4季",
-    "category": "画廊展览",
-    "art": "ink",
-    "venue": "香格纳苏河",
-    "district": "静安区",
-    "address": "静安区文安路30号二层204",
-    "knownFrom": "2026-12-02",
-    "end": "2027-01-09",
-    "source": "https://www1.meet-in-shanghai.net/cn/news/new-arrival-the-last-big-exhibition-of-the-year-is-here-486457/",
-    "sourceName": "上海市文旅推广网"
-  },
-  {
-    "id": "gallery-b414dfc649",
-    "title": "肖恩·斯库利：陆线",
-    "category": "画廊展览",
-    "art": "studio",
-    "venue": "里森画廊",
-    "district": "黄浦区",
-    "address": "黄浦区虎丘路27号2楼",
-    "knownFrom": "2026-12-02",
-    "end": "2027-01-30",
-    "source": "https://www1.meet-in-shanghai.net/cn/news/new-arrival-the-last-big-exhibition-of-the-year-is-here-486457/",
-    "sourceName": "上海市文旅推广网"
   },
   {
     "id": "operetta-merry-widow",

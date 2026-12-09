@@ -1079,13 +1079,6 @@ body:has(dialog[open]) {
   color: var(--muted);
   font-size: 12px;
 }
-.venue-group {
-  margin: 28px 0;
-}
-.venue-group h2 {
-  font: 750 23px var(--serif);
-  margin: 0 0 10px;
-}
 .venue-entries {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
