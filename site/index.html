@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f7f6ee" />
+    <meta
+      name="description"
+      content="沪上看展收录上海的美术馆、博物馆和画廊展览，可以按日期、行政区和展览类型查询，收藏想看的展览。"
+    />
+    <title>沪上看展 · 上海展览索引</title>
+    <link rel="icon" href="assets/icon.png" />
+    <link rel="stylesheet" href="assets/style.css" />
+    <script defer src="data/editorial.js"></script>
+    <script defer src="data/collection.js"></script>
+    <script defer src="assets/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#directory">跳到展览索引</a>
+    <header class="mast">
+      <div class="wrap mast-inner">
+        <a class="brand" href="./" aria-label="沪上看展首页"
+          ><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span
+          ><span><b>沪上看展</b><small>SHANGHAI EXHIBITION INDEX</small></span></a
+        >
+        <nav aria-label="主导航">
+          <a href="#directory" data-view="index">展览索引</a
+          ><a href="#calendar" data-view="calendar">展期日历</a
+          ><a href="#saved" data-view="saved">我的收藏<span id="saved-count"></span></a>
+        </nav>
+        <div id="today" class="mast-date"></div>
+      </div>
+    </header>
+    <main>
+      <div class="wrap" id="home">
+        <section id="feature" aria-label="精选展览"></section>
+      </div>
+      <section id="directory" class="wrap directory">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" id="section-kicker">EXHIBITION INDEX</p>
+            <h1 id="section-title">展览索引</h1>
+          </div>
+          <label class="search"
+            ><span class="search-icon" aria-hidden="true"></span
+            ><input
+              id="query"
+              type="search"
+              placeholder="搜索展览、场馆或地址"
+              aria-label="搜索展览、场馆或地址"
+          /></label>
+        </div>
+        <section id="month-panel" hidden aria-label="展期日历">
+          <div class="month-bar">
+            <h2 id="month-title"></h2>
+            <div class="month-controls">
+              <button id="month-prev" aria-label="上个月">‹</button
+              ><button id="month-today">今天</button
+              ><button id="month-next" aria-label="下个月">›</button>
+            </div>
+          </div>
+          <div id="weekdays" aria-hidden="true">
+            <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span
+            ><span>日</span>
+          </div>
+          <div id="month-grid"></div>
+          <div class="legend">
+            <span><i></i>开幕</span><span><i></i>截止</span
+            ><span>按公布展期筛选，开放时间请查阅场馆公告。</span>
+          </div>
+        </section>
+        <div class="filters">
+          <div class="selects">
+            <label
+              ><span class="sr">展览类型</span
+              ><select id="category">
+                <option value="">全部类型</option>
+              </select></label
+            >
+            <label
+              ><span class="sr">行政区</span
+              ><select id="district">
+                <option value="">全部区域</option>
+              </select></label
+            >
+            <label id="status-wrap"
+              ><span class="sr">展期状态</span
+              ><select id="status">
+                <option value="available">在展与预告</option>
+                <option value="live">正在展出</option>
+                <option value="soon">即将开幕</option>
+                <option value="permanent">常设展览</option>
+                <option value="past">已结束</option>
+                <option value="all">所有展期</option>
+              </select></label
+            >
+            <button id="reset" class="text-button" hidden>清除筛选</button>
+          </div>
+          <p id="result-count" class="count" aria-live="polite"></p>
+        </div>
+        <div id="cards" class="cards"></div>
+        <div class="more-wrap">
+          <button id="more" class="outline" hidden>查看更多展览 <span>↓</span></button>
+        </div>
+        <noscript>请启用 JavaScript 来查看和筛选展览。</noscript>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <div>
+          <strong>沪上看展</strong>
+          <p>上海美术馆、博物馆与画廊展览索引</p>
+        </div>
+        <div>
+          <span>友情链接</span
+          ><a href="https://inwt233.cn/Classic-Music/" target="_blank" rel="noopener noreferrer"
+            >古典乐演出日历 ↗</a
+          >
+        </div>
+        <div><button id="sources" class="text-button">数据来源与更新 ↗</button></div>
+      </div>
+    </footer>
+    <dialog id="detail">
+      <div class="dialog-inner">
+        <button class="close" aria-label="关闭详情" autofocus>×</button>
+        <div id="detail-body"></div>
+      </div>
+    </dialog>
+  </body>
+</html>
