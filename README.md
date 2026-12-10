@@ -9,8 +9,9 @@
 更新馆方数据可在 Actions 中手动运行 **Refresh exhibitions and publish**，也可以在本地运行以下命令。需要 Python 3.9 或更新版本。
 
 ```sh
-python3 -m pip install requests lxml
+python3 -m pip install requests lxml Pillow
 python3 scripts/collect.py site/data/collection.js
+python3 scripts/exhibition_photos.py
 ```
 
 编辑收录的数据位于 `site/data/editorial.js`。只公布截止日的条目保留首次确认在展日期供日历筛选。展期筛选不计算每周闭馆日。演出按核实的场次进入日历，只公布起止日期的剧目可在演出栏目查阅。展览配图依次使用展览图片、同一馆舍的照片和自制主题图。照片来源及署名在详情页可见。每日任务更新馆方展图，并补齐已核实的 Wikimedia Commons 场馆照片。

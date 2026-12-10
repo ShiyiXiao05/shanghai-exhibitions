@@ -309,6 +309,10 @@ window.COLLECTION = {
         "category": "文物考古",
         "district": "浦东新区",
         "id": "RI00004029",
+        "image": {
+          "credit": "上海博物馆",
+          "url": "https://www.shanghaimuseum.net/mu/upload/202311/722ba497-3547-4a6a-984e-c8bccab578dc.jpg"
+        },
         "permanent": true,
         "source": "https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/RI00004029",
         "sourceName": "上海博物馆",
@@ -322,6 +326,10 @@ window.COLLECTION = {
         "category": "文物考古",
         "district": "浦东新区",
         "id": "RI00004028",
+        "image": {
+          "credit": "上海博物馆",
+          "url": "https://www.shanghaimuseum.net/mu/upload/202401/f3ed186f-f331-464b-b585-be2b8faf9ee3.jpg"
+        },
         "permanent": true,
         "source": "https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/RI00004028",
         "sourceName": "上海博物馆",
@@ -335,6 +343,10 @@ window.COLLECTION = {
         "category": "绘画书法",
         "district": "浦东新区",
         "id": "RI00004030",
+        "image": {
+          "credit": "上海博物馆",
+          "url": "https://www.shanghaimuseum.net/mu/upload/202312/d3b8ffa3-2685-453f-a671-53d70f41fe34.jpg"
+        },
         "permanent": true,
         "source": "https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/RI00004030",
         "sourceName": "上海博物馆",
@@ -348,6 +360,10 @@ window.COLLECTION = {
         "category": "绘画书法",
         "district": "浦东新区",
         "id": "RI00004035",
+        "image": {
+          "credit": "上海博物馆",
+          "url": "https://www.shanghaimuseum.net/mu/upload/202311/3cbc2c0b-1dd0-4988-861d-1beba57a8e4a.jpg"
+        },
         "permanent": true,
         "source": "https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/RI00004035",
         "sourceName": "上海博物馆",
@@ -361,6 +377,10 @@ window.COLLECTION = {
         "category": "绘画书法",
         "district": "浦东新区",
         "id": "RI00004045",
+        "image": {
+          "credit": "上海博物馆",
+          "url": "https://www.shanghaimuseum.net/mu/upload/202610/cd02208b-964a-4a33-81dc-8e471b2d891d.jpg"
+        },
         "permanent": true,
         "source": "https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/RI00004045",
         "sourceName": "上海博物馆",
@@ -374,6 +394,10 @@ window.COLLECTION = {
         "category": "文物考古",
         "district": "浦东新区",
         "id": "RI00004032",
+        "image": {
+          "credit": "上海博物馆",
+          "url": "https://www.shanghaimuseum.net/mu/upload/202312/cf0a6751-57cc-4303-8c3f-df35749c6cd7.jpg"
+        },
         "permanent": true,
         "source": "https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/RI00004032",
         "sourceName": "上海博物馆",
@@ -387,6 +411,10 @@ window.COLLECTION = {
         "category": "文物考古",
         "district": "浦东新区",
         "id": "RI00004031",
+        "image": {
+          "credit": "上海博物馆",
+          "url": "https://www.shanghaimuseum.net/mu/upload/202406/4273ed3d-b5d2-4ad4-a108-4addd6380b8b.jpg"
+        },
         "permanent": true,
         "source": "https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/RI00004031",
         "sourceName": "上海博物馆",
@@ -400,6 +428,10 @@ window.COLLECTION = {
         "category": "文物考古",
         "district": "浦东新区",
         "id": "RI00004033",
+        "image": {
+          "credit": "上海博物馆",
+          "url": "https://www.shanghaimuseum.net/mu/upload/202411/a8baaeda-187b-4470-9545-f16cf68940ec.jpg"
+        },
         "permanent": true,
         "source": "https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/RI00004033",
         "sourceName": "上海博物馆",
@@ -413,6 +445,10 @@ window.COLLECTION = {
         "category": "文物考古",
         "district": "浦东新区",
         "id": "RI00004034",
+        "image": {
+          "credit": "上海博物馆",
+          "url": "https://www.shanghaimuseum.net/mu/upload/202401/a310d877-e888-4641-b95b-1318797536c6.jpg"
+        },
         "permanent": true,
         "source": "https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/RI00004034",
         "sourceName": "上海博物馆",
@@ -426,6 +462,10 @@ window.COLLECTION = {
         "category": "文物考古",
         "district": "浦东新区",
         "id": "RI00004036",
+        "image": {
+          "credit": "上海博物馆",
+          "url": "https://www.shanghaimuseum.net/mu/upload/202411/a45246fc-53bd-4678-8e5d-a944fdeb494b.jpg"
+        },
         "permanent": true,
         "source": "https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/RI00004036",
         "sourceName": "上海博物馆",
@@ -439,6 +479,10 @@ window.COLLECTION = {
         "category": "绘画书法",
         "district": "浦东新区",
         "id": "RI00004039",
+        "image": {
+          "credit": "上海博物馆",
+          "url": "https://www.shanghaimuseum.net/mu/upload/202312/c5ebc5de-8b8e-4bf5-80c2-fdcfdba92317.jpg"
+        },
         "permanent": true,
         "source": "https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/RI00004039",
         "sourceName": "上海博物馆",
@@ -452,6 +496,10 @@ window.COLLECTION = {
         "category": "文物考古",
         "district": "浦东新区",
         "id": "RI00004038",
+        "image": {
+          "credit": "上海博物馆",
+          "url": "https://www.shanghaimuseum.net/mu/upload/202312/9eacec58-6760-4161-aec3-7f4960c71e85.jpg"
+        },
         "permanent": true,
         "source": "https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/RI00004038",
         "sourceName": "上海博物馆",
@@ -472,6 +520,10 @@ window.COLLECTION = {
         "end": "2027-05-05",
         "hall": "上海博物馆东馆一楼光明乳业第一特展厅",
         "id": "E00004253",
+        "image": {
+          "credit": "上海博物馆",
+          "url": "https://www.shanghaimuseum.net/mu/upload/202611/3df97a04-f916-4923-917e-8af9cb6a7104.jpg"
+        },
         "source": "https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/E00004253",
         "sourceName": "上海博物馆",
         "start": "2026-11-18",
@@ -489,7 +541,7 @@ window.COLLECTION = {
         "id": "E00004238",
         "image": {
           "credit": "上海博物馆",
-          "url": "https://www.shanghaimuseum.net/mu/upload/202606/bdbfa9e5-094b-401b-810e-0893d2cac5a1.jpg"
+          "url": "https://www.shanghaimuseum.net/mu/upload/202606/638b3630-f376-4a73-9f2a-b20864b70700.jpg"
         },
         "source": "https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/E00004238",
         "sourceName": "上海博物馆",
@@ -506,6 +558,10 @@ window.COLLECTION = {
         "end": "2027-02-22",
         "hall": "上海博物馆东馆三楼中国古代陶瓷馆尾厅",
         "id": "E00004245",
+        "image": {
+          "credit": "上海博物馆",
+          "url": "https://www.shanghaimuseum.net/mu/upload/202606/01afa724-abf7-42d1-9e5c-abf1cf833c93.jpg"
+        },
         "source": "https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/E00004245",
         "sourceName": "上海博物馆",
         "start": "2026-06-17",

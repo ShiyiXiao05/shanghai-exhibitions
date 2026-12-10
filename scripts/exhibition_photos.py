@@ -94,7 +94,9 @@ def cache_photo(slug, info):
     if not license_url:
         raise ValueError("missing licence link")
     url = info.get("thumburl") or info["url"]
-    if urlsplit(url).hostname != "upload.wikimedia.org":
+    if urlsplit(url).scheme != "https" or urlsplit(url).hostname not in {
+        "thumb.wikimedia.org", "upload.wikimedia.org"
+    }:
         raise ValueError("unexpected image host")
     with requests.get(url, headers=HEADERS, timeout=25, stream=True) as response:
         response.raise_for_status()

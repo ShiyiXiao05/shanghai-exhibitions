@@ -32,7 +32,12 @@ window.EDITORIAL = [
     "end": "2027-04-07",
     "knownFrom": "2026-12-02",
     "source": "https://www1.meet-in-shanghai.net/cn/news/new-arrival-the-last-big-exhibition-of-the-year-is-here-486457/",
-    "sourceName": "上海市文旅推广网"
+    "sourceName": "上海市文旅推广网",
+    "image": {
+      "url": "https://new.artmuseumonline.org/art/upload/image/2026/11/05/9ce62b770acb438f8c74ec4ef866ca89.jpg",
+      "credit": "上海美术馆（中华艺术宫）",
+      "source": "https://new.artmuseumonline.org/art/upload/image/2026/11/05/9ce62b770acb438f8c74ec4ef866ca89.jpg"
+    }
   },
   {
     "id": "chen-haiwen",
@@ -82,7 +87,12 @@ window.EDITORIAL = [
     "end": "2027-01-24",
     "knownFrom": null,
     "source": "https://www1.meet-in-shanghai.net/cn/news/new-arrival-the-last-big-exhibition-of-the-year-is-here-486457/",
-    "sourceName": "上海市文旅推广网"
+    "sourceName": "上海市文旅推广网",
+    "image": {
+      "url": "https://sghimages.shobserver.cn/img/sgh/20261201/y8MchOJ9sz/e48f07f1d82145fbbb17cfe1f3b84df7.jpg",
+      "credit": "上海中国画院 · 上观新闻",
+      "source": "https://www.jfdaily.com/sgh/detail?id=4103819"
+    }
   },
   {
     "id": "liu-jianhua",
@@ -97,7 +107,12 @@ window.EDITORIAL = [
     "end": "2027-02-21",
     "knownFrom": "2026-12-02",
     "source": "https://www1.meet-in-shanghai.net/cn/news/new-arrival-the-last-big-exhibition-of-the-year-is-here-486457/",
-    "sourceName": "上海市文旅推广网"
+    "sourceName": "上海市文旅推广网",
+    "image": {
+      "url": "https://www.theartjournal.cn/wp-content/uploads/2026/11/image_19_93a5deb3-c1d7-4d4a-9dc9-87af5fd8240a.jpeg",
+      "credit": "刘建华《浪奔、浪流》展览现场 · 艺术新闻",
+      "source": "https://www.theartjournal.cn/exhibitions/144994"
+    }
   },
   {
     "id": "hirst",
@@ -112,7 +127,12 @@ window.EDITORIAL = [
     "end": "2027-08-15",
     "knownFrom": null,
     "source": "https://www1.meet-in-shanghai.net/cn/news/new-arrival-the-last-big-exhibition-of-the-year-is-here-486457/",
-    "sourceName": "上海市文旅推广网"
+    "sourceName": "上海市文旅推广网",
+    "image": {
+      "url": "https://www.museumofartpd.org.cn/Upload/Image/d053f5c4cd3c465186e126c28b164191.jpg",
+      "credit": "浦东美术馆",
+      "source": "https://www.museumofartpd.org.cn/exhibitiondetail?id=223"
+    }
   },
   {
     "id": "sound-theatre",
@@ -253,7 +273,11 @@ window.EDITORIAL = [
     "sourceName": "上海外滩美术馆",
     "summary": "艺术家把外滩的金融历史写进一间虚构的银行。",
     "start": "2026-10-31",
-    "end": "2027-02-21"
+    "end": "2027-02-21",
+    "image": {
+      "url": "https://cdn.sanity.io/images/fvrm4fsf/production/be5f448fc7362272782b9557b44f5b14dbae61f8-1920x1080.png?rect=0,60,1920,960&w=1200&h=600&auto=format",
+      "credit": "© Wong Kit Yi，艺术家供图 · 上海外滩美术馆"
+    }
   },
   {
     "id": "cheng-life",

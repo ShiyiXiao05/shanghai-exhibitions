@@ -447,6 +447,35 @@ select:hover,
   object-fit: cover;
   transition: transform 0.26s;
 }
+.venue-caption {
+  display: none;
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  padding: 2px 6px;
+  background: #17251ede;
+  color: white;
+  font-size: 11px;
+}
+.thumb img[data-image-kind="venue"] + .venue-caption {
+  display: block;
+}
+.thumb:has(.poster)::before,
+.feature-art:has(.poster)::before {
+  content: "";
+  position: absolute;
+  inset: -28px;
+  background: var(--poster-image) center / cover;
+  filter: blur(24px) brightness(.65);
+}
+.thumb img.poster,
+.feature-art img.poster {
+  position: relative;
+  object-fit: contain;
+}
+.feature-art img.poster {
+  position: absolute;
+}
 .card:hover .thumb img {
   transform: scale(1.025);
 }

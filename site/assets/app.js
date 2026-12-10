@@ -58,7 +58,7 @@
     }
   }
   let saved = readSaved(),
-    view = "index",
+    view = null,
     limit = 9,
     slide = 0,
     selectedDay = today;
@@ -121,7 +121,7 @@
       '" data-image-kind="' +
       image.kind +
       '" ' +
-      (location === "card" ? 'loading="lazy" ' : "") +
+      (location === "card" || image.kind === "exhibition" ? 'loading="lazy" ' : "") +
       'decoding="async" src="' +
       esc(image.url) +
       '" alt="' +
@@ -158,33 +158,59 @@
       license
     );
   }
-  document.addEventListener(
-    "error",
-    (ev) => {
-      const img = ev.target;
-      if (
-        !(img instanceof HTMLImageElement) ||
-        !img.dataset.imageEvent ||
-        img.dataset.imageKind === "default"
-      )
-        return;
-      const e = byId.get(img.dataset.imageEvent);
-      if (!e) return;
-      failedImages.add(img.getAttribute("src"));
-      const replacement = availableImage(e);
-      img.dataset.imageKind = replacement.kind;
-      if (img.hasAttribute("alt") && img.alt) img.alt = imageDescription(e, replacement);
-      const frame = img.closest(".feature-art");
-      if (frame) frame.querySelector("figcaption").textContent = imageLabel(e, replacement);
-      const detail = img.closest("#detail-body");
-      if (detail) {
-        const credit = detail.querySelector(".image-credit");
-        if (credit) credit.innerHTML = imageCredit(e, replacement);
+  function replaceFailedImage(img) {
+    if (
+      !(img instanceof HTMLImageElement) ||
+      !img.dataset.imageEvent ||
+      img.dataset.imageKind === "default"
+    )
+      return;
+    const e = byId.get(img.dataset.imageEvent);
+    if (!e) return;
+    failedImages.add(img.getAttribute("src"));
+    const replacement = availableImage(e);
+    img.dataset.imageKind = replacement.kind;
+    if (img.hasAttribute("alt") && img.alt) img.alt = imageDescription(e, replacement);
+    const frame = img.closest(".feature-art");
+    if (frame) frame.querySelector("figcaption").textContent = imageLabel(e, replacement);
+    const detail = img.closest("#detail-body");
+    if (detail) {
+      const credit = detail.querySelector(".image-credit");
+      if (credit) credit.innerHTML = imageCredit(e, replacement);
+    }
+    img.src = replacement.url;
+  }
+  document.addEventListener("error", (event) => replaceFailedImage(event.target), true);
+  document.addEventListener("load", (event) => {
+    const img = event.target;
+    if (!(img instanceof HTMLImageElement) || img.dataset.imageKind !== "exhibition") return;
+    if (img.naturalHeight > img.naturalWidth && img.classList.contains("activity-img")) {
+      img.classList.add("poster");
+      img.parentElement.style.setProperty("--poster-image", "url(" + JSON.stringify(img.src) + ")");
+    }
+  }, true);
+
+  const imageObservers = new WeakMap();
+  function watchRemoteImages(container) {
+    imageObservers.get(container)?.disconnect();
+    const images = container.querySelectorAll('img[data-image-kind="exhibition"]');
+    if (!images.length) return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target: img, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(img);
+        if (img.complete) continue;
+        const src = img.getAttribute("src");
+        // Only time an external image once it is visible, when native lazy loading has started.
+        setTimeout(() => {
+          if (img.isConnected && !img.complete && img.getAttribute("src") === src)
+            replaceFailedImage(img);
+        }, 10000);
       }
-      img.src = replacement.url;
-    },
-    true,
-  );
+    });
+    imageObservers.set(container, observer);
+    images.forEach((img) => observer.observe(img));
+  }
   function state(e) {
     if (e.permanent) return "permanent";
     if (e.end < today) return "past";
@@ -299,6 +325,7 @@
           '</span><button data-step="1" aria-label="下一项精选活动">›</button></div>'
         : "") +
       "</figure>";
+    watchRemoteImages($("feature"));
   }
   function card(e) {
     return (
@@ -307,6 +334,7 @@
       '">' +
       '<div class="thumb">' +
       activityImage(e, "card") +
+      (isStage(e) ? "" : '<span class="venue-caption">场馆照片</span>') +
       '</div><div class="card-meta">' +
       tag(e) +
       "<span>" +
@@ -407,6 +435,7 @@
         emptyMessage +
         "</div>";
     $("more").hidden = list.length <= limit;
+    watchRemoteImages($("cards"));
   }
   function toggleSaved(id) {
     if (!byId.has(id)) return;
@@ -624,6 +653,7 @@
       "</button></div></div>";
     $("detail").setAttribute("aria-labelledby", "dialog-title");
     if (!$("detail").open) $("detail").showModal();
+    watchRemoteImages($("detail-body"));
     $("detail").scrollTop = 0;
   }
   function showSources() {
@@ -694,7 +724,7 @@
         if (!detailOpenedHere && !returnHash && isStage(e)) {
           returnHash = "#stage";
           setView("stage", false);
-        }
+        } else if (!view) setView("index", false);
         showDetails(e);
         return;
       }
@@ -826,7 +856,6 @@
   }
   window.addEventListener("focus", refreshDate);
   refreshDate();
-  drawFeature();
-  setView("index", false);
+  $("saved-count").textContent = [...saved].filter((id) => byId.has(id)).length || "";
   route(Boolean(location.hash && !location.hash.startsWith("#exhibit/")));
 })();
