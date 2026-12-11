@@ -133,7 +133,7 @@ window.COLLECTION = {
     ]
   },
   "fotografiska": {
-    "checked": "2026-12-10",
+    "checked": "2026-12-11",
     "items": [
       {
         "address": "静安区光复路127号",
@@ -194,6 +194,24 @@ window.COLLECTION = {
         "art": "light",
         "category": "摄影视像",
         "district": "静安区",
+        "end": "2027-02-21",
+        "id": "foto-prixpictet",
+        "image": {
+          "credit": "《视界（夜光生物#2543X）》，2024年，选自系列“夜光生物⸺光影之间”©汤姆·费希特，致谢艺术家及Laffanour | Galerie Downtown (巴黎)",
+          "url": "https://cdn.sanity.io/images/2xi539qp/production/3b78803cbc61d339c5e48f6d8d56a866f6a03552-1772x1276.jpg?w=1280&q=82&auto=format"
+        },
+        "source": "https://shanghai.fotografiska.com/zh/exhibitions/prixpictet",
+        "sourceName": "Fotografiska 上海",
+        "start": "2026-12-11",
+        "summary": "",
+        "title": "百达摄影奖：“风暴”（Storm）主题展览",
+        "venue": "Fotografiska 影像艺术中心"
+      },
+      {
+        "address": "静安区光复路127号",
+        "art": "light",
+        "category": "摄影视像",
+        "district": "静安区",
         "end": "2027-01-10",
         "id": "foto-tan-yingjie",
         "image": {
@@ -210,7 +228,7 @@ window.COLLECTION = {
     ]
   },
   "grand-stage": {
-    "checked": "2026-12-10",
+    "checked": "2026-12-11",
     "items": [
       {
         "address": "黄浦区人民大道300号",
@@ -227,7 +245,6 @@ window.COLLECTION = {
         "kind": "stage",
         "sessions": [
           "2026-12-10 19:30",
-          "2026-12-11 19:30",
           "2026-12-12 14:00",
           "2026-12-12 19:30",
           "2026-12-13 14:00",
@@ -254,6 +271,45 @@ window.COLLECTION = {
         "start": "2026-09-29",
         "summary": "安德鲁·劳埃德·韦伯的音乐剧在上海大剧院上演。故事发生在巴黎歌剧院，年轻歌者克里斯汀与藏身剧院的魅影相遇。",
         "title": "原版音乐剧《剧院魅影》四十周年上海告别季",
+        "venue": "上海大剧院"
+      },
+      {
+        "address": "黄浦区人民大道300号",
+        "art": "opera",
+        "category": "歌剧",
+        "district": "黄浦区",
+        "end": "2027-02-27",
+        "hall": "大剧场",
+        "id": "grand-22870",
+        "kind": "stage",
+        "sessions": [
+          "2027-02-26 19:30",
+          "2027-02-27 19:30"
+        ],
+        "source": "https://www.shgtheatre.com/shtheatre/index.html#/ticket/detail/22870",
+        "sourceName": "上海大剧院",
+        "start": "2027-02-26",
+        "title": "大型原创歌剧《南迁》",
+        "venue": "上海大剧院"
+      },
+      {
+        "address": "黄浦区人民大道300号",
+        "art": "musical",
+        "category": "音乐剧",
+        "district": "黄浦区",
+        "end": "2027-03-07",
+        "hall": "大剧场",
+        "id": "grand-22869",
+        "kind": "stage",
+        "sessions": [
+          "2027-03-05 19:30",
+          "2027-03-06 19:30",
+          "2027-03-07 19:30"
+        ],
+        "source": "https://www.shgtheatre.com/shtheatre/index.html#/ticket/detail/22869",
+        "sourceName": "上海大剧院",
+        "start": "2027-03-05",
+        "title": "中文原创音乐剧《灵魂摆渡之永生》",
         "venue": "上海大剧院"
       }
     ]
@@ -572,7 +628,7 @@ window.COLLECTION = {
     ]
   },
   "smg-stage": {
-    "checked": "2026-12-10",
+    "checked": "2026-12-11",
     "items": [
       {
         "address": "上海市浦东新区高青西路777号",
@@ -606,7 +662,7 @@ window.COLLECTION = {
         "sessions": [],
         "source": "https://smg.culture.cn/content/69fd4fda8aa69e0001dd3328?showId=69fd4fda8aa69e0001dd3328",
         "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-10",
+        "start": "2026-12-11",
         "summary": "安德鲁·劳埃德·韦伯的音乐剧在上海大剧院上演。故事发生在巴黎歌剧院，年轻歌者克里斯汀与藏身剧院的魅影相遇。",
         "title": "原版音乐剧《剧院魅影》四十周年上海告别季",
         "venue": "上海大剧院"
@@ -858,7 +914,7 @@ window.COLLECTION = {
     ]
   },
   "west-bund": {
-    "checked": "2026-12-10",
+    "checked": "2026-12-11",
     "items": [
       {
         "address": "徐汇区龙腾大道2600号",
