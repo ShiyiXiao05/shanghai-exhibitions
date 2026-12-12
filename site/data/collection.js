@@ -133,7 +133,7 @@ window.COLLECTION = {
     ]
   },
   "fotografiska": {
-    "checked": "2026-12-11",
+    "checked": "2026-12-12",
     "items": [
       {
         "address": "静安区光复路127号",
@@ -228,7 +228,7 @@ window.COLLECTION = {
     ]
   },
   "grand-stage": {
-    "checked": "2026-12-11",
+    "checked": "2026-12-12",
     "items": [
       {
         "address": "黄浦区人民大道300号",
@@ -245,8 +245,6 @@ window.COLLECTION = {
         "kind": "stage",
         "sessions": [
           "2026-12-10 19:30",
-          "2026-12-12 14:00",
-          "2026-12-12 19:30",
           "2026-12-13 14:00",
           "2026-12-13 19:30",
           "2026-12-15 19:30",
@@ -315,7 +313,7 @@ window.COLLECTION = {
     ]
   },
   "oriental-arts": {
-    "checked": "2026-12-10",
+    "checked": "2026-12-12",
     "items": [
       {
         "address": "浦东新区丁香路425号",
@@ -357,7 +355,7 @@ window.COLLECTION = {
     ]
   },
   "shanghai-east": {
-    "checked": "2026-12-10",
+    "checked": "2026-12-12",
     "items": [
       {
         "address": "浦东新区世纪大道1952号",
@@ -566,7 +564,7 @@ window.COLLECTION = {
     ]
   },
   "shanghai-specials": {
-    "checked": "2026-12-10",
+    "checked": "2026-12-12",
     "items": [
       {
         "address": "浦东新区世纪大道1952号",
@@ -628,7 +626,7 @@ window.COLLECTION = {
     ]
   },
   "smg-stage": {
-    "checked": "2026-12-11",
+    "checked": "2026-12-12",
     "items": [
       {
         "address": "上海市浦东新区高青西路777号",
@@ -662,7 +660,7 @@ window.COLLECTION = {
         "sessions": [],
         "source": "https://smg.culture.cn/content/69fd4fda8aa69e0001dd3328?showId=69fd4fda8aa69e0001dd3328",
         "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-11",
+        "start": "2026-12-12",
         "summary": "安德鲁·劳埃德·韦伯的音乐剧在上海大剧院上演。故事发生在巴黎歌剧院，年轻歌者克里斯汀与藏身剧院的魅影相遇。",
         "title": "原版音乐剧《剧院魅影》四十周年上海告别季",
         "venue": "上海大剧院"
@@ -914,7 +912,7 @@ window.COLLECTION = {
     ]
   },
   "west-bund": {
-    "checked": "2026-12-11",
+    "checked": "2026-12-12",
     "items": [
       {
         "address": "徐汇区龙腾大道2600号",
