@@ -1,6 +1,6 @@
 window.COLLECTION = {
   "culture-square": {
-    "checked": "2026-12-10",
+    "checked": "2026-12-13",
     "items": [
       {
         "address": "黄浦区复兴中路597号",
@@ -10,6 +10,10 @@ window.COLLECTION = {
         "end": "2026-12-20",
         "hall": "主剧场",
         "id": "square-42032",
+        "image": {
+          "credit": "上海文化广场",
+          "url": "https://pic.shcstheatre.com/upload/program/1920x696/134297098718770897_70.jpg"
+        },
         "kind": "stage",
         "sessions": [
           "2026-12-12 19:30",
@@ -35,6 +39,10 @@ window.COLLECTION = {
         "end": "2027-01-10",
         "hall": "主剧场",
         "id": "square-42075",
+        "image": {
+          "credit": "上海文化广场",
+          "url": "https://pic.shcstheatre.com/upload/program/1920x696/134321276895531725_70.jpg"
+        },
         "kind": "stage",
         "sessions": [
           "2026-12-30 19:30",
@@ -66,6 +74,10 @@ window.COLLECTION = {
         "end": "2027-01-31",
         "hall": "主剧场",
         "id": "square-42150",
+        "image": {
+          "credit": "上海文化广场",
+          "url": "https://pic.shcstheatre.com/upload/program/1920x696/134346056419583057_70.jpg"
+        },
         "kind": "stage",
         "sessions": [
           "2027-01-21 19:30",
@@ -97,6 +109,10 @@ window.COLLECTION = {
         "end": "2026-12-26",
         "hall": "主剧场",
         "id": "square-42201",
+        "image": {
+          "credit": "上海文化广场",
+          "url": "https://pic.shcstheatre.com/upload/program/762x442/134370225846455412_70.jpg"
+        },
         "kind": "stage",
         "sessions": [
           "2026-12-24 19:30",
@@ -118,6 +134,10 @@ window.COLLECTION = {
         "end": "2027-01-17",
         "hall": "主剧场",
         "id": "square-42204",
+        "image": {
+          "credit": "上海文化广场",
+          "url": "https://pic.shcstheatre.com/upload/program/762x442/134370367441278863_70.jpg"
+        },
         "kind": "stage",
         "sessions": [
           "2027-01-16 14:00",
@@ -133,7 +153,7 @@ window.COLLECTION = {
     ]
   },
   "fotografiska": {
-    "checked": "2026-12-12",
+    "checked": "2026-12-13",
     "items": [
       {
         "address": "静安区光复路127号",
@@ -228,7 +248,7 @@ window.COLLECTION = {
     ]
   },
   "grand-stage": {
-    "checked": "2026-12-12",
+    "checked": "2026-12-13",
     "items": [
       {
         "address": "黄浦区人民大道300号",
@@ -242,6 +262,10 @@ window.COLLECTION = {
         "end": "2026-12-27",
         "hall": "大剧场",
         "id": "grand-22454",
+        "image": {
+          "credit": "上海大剧院",
+          "url": "https://img.shgtheatre.cn/pic/theatre/e02818db355af62e.jpg"
+        },
         "kind": "stage",
         "sessions": [
           "2026-12-10 19:30",
@@ -279,6 +303,10 @@ window.COLLECTION = {
         "end": "2027-02-27",
         "hall": "大剧场",
         "id": "grand-22870",
+        "image": {
+          "credit": "上海大剧院",
+          "url": "https://img.shgtheatre.cn/pic/theatre/fafb21af2e7b49ea.jpg"
+        },
         "kind": "stage",
         "sessions": [
           "2027-02-26 19:30",
@@ -298,6 +326,10 @@ window.COLLECTION = {
         "end": "2027-03-07",
         "hall": "大剧场",
         "id": "grand-22869",
+        "image": {
+          "credit": "上海大剧院",
+          "url": "https://img.shgtheatre.cn/pic/theatre/59733367cd5d0c8d.png"
+        },
         "kind": "stage",
         "sessions": [
           "2027-03-05 19:30",
@@ -313,7 +345,7 @@ window.COLLECTION = {
     ]
   },
   "oriental-arts": {
-    "checked": "2026-12-12",
+    "checked": "2026-12-13",
     "items": [
       {
         "address": "浦东新区丁香路425号",
@@ -323,6 +355,10 @@ window.COLLECTION = {
         "end": "2026-12-20",
         "hall": "上海东方艺术中心",
         "id": "shoac-10125700",
+        "image": {
+          "credit": "上海东方艺术中心",
+          "url": "https://cdn.polyt.cn/jpg/2026-11-17/64f66d6a2b8da75b58f5ad37a6e0811f.jpg"
+        },
         "kind": "stage",
         "sessions": [
           "2026-12-19 19:15",
@@ -342,6 +378,10 @@ window.COLLECTION = {
         "end": "2026-12-13",
         "hall": "上海东方艺术中心",
         "id": "shoac-9724700",
+        "image": {
+          "credit": "上海东方艺术中心",
+          "url": "https://cdn.polyt.cn/jpg/2026-07-06/7fba2aa19ccf8de6ed5f2273e74b575d.jpg"
+        },
         "kind": "stage",
         "sessions": [
           "2026-12-13 19:15"
@@ -355,7 +395,7 @@ window.COLLECTION = {
     ]
   },
   "shanghai-east": {
-    "checked": "2026-12-12",
+    "checked": "2026-12-13",
     "items": [
       {
         "address": "浦东新区世纪大道1952号",
@@ -564,7 +604,7 @@ window.COLLECTION = {
     ]
   },
   "shanghai-specials": {
-    "checked": "2026-12-12",
+    "checked": "2026-12-13",
     "items": [
       {
         "address": "浦东新区世纪大道1952号",
@@ -626,7 +666,7 @@ window.COLLECTION = {
     ]
   },
   "smg-stage": {
-    "checked": "2026-12-12",
+    "checked": "2026-12-13",
     "items": [
       {
         "address": "上海市浦东新区高青西路777号",
@@ -636,6 +676,10 @@ window.COLLECTION = {
         "end": "2027-01-03",
         "hall": "",
         "id": "smg-69eb3248ef262200014ec9c4",
+        "image": {
+          "credit": "演际 · 上海文广演艺",
+          "url": "https://static.caiyicloud.com/image/PROD/KZhElXEtRv89/20260625_44/17823692020737328.jpeg"
+        },
         "kind": "stage",
         "sessions": [],
         "source": "https://smg.culture.cn/content/69eb3248ef262200014ec9c4?showId=69eb3248ef262200014ec9c4",
@@ -656,11 +700,15 @@ window.COLLECTION = {
         "end": "2026-12-27",
         "hall": "大剧场",
         "id": "smg-69fd4fda8aa69e0001dd3328",
+        "image": {
+          "credit": "演际 · 上海文广演艺",
+          "url": "https://static.caiyicloud.com/image/PROD/wKsblyINVm71/20260821_84/17873001575682550.jpeg"
+        },
         "kind": "stage",
         "sessions": [],
         "source": "https://smg.culture.cn/content/69fd4fda8aa69e0001dd3328?showId=69fd4fda8aa69e0001dd3328",
         "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-12",
+        "start": "2026-12-13",
         "summary": "安德鲁·劳埃德·韦伯的音乐剧在上海大剧院上演。故事发生在巴黎歌剧院，年轻歌者克里斯汀与藏身剧院的魅影相遇。",
         "title": "原版音乐剧《剧院魅影》四十周年上海告别季",
         "venue": "上海大剧院"
@@ -673,6 +721,10 @@ window.COLLECTION = {
         "end": "2027-01-10",
         "hall": "",
         "id": "smg-6a8414abb0f9960001c4b528",
+        "image": {
+          "credit": "演际 · 上海文广演艺",
+          "url": "https://static.caiyicloud.com/image/PROD/LMx2shE6x454/20260826_47/17877209012827200.jpeg"
+        },
         "kind": "stage",
         "sessions": [],
         "source": "https://smg.culture.cn/content/6a8414abb0f9960001c4b528?showId=6a8414abb0f9960001c4b528",
@@ -689,6 +741,10 @@ window.COLLECTION = {
         "end": "2026-12-20",
         "hall": "含乐池",
         "id": "smg-6ac9d2ff4cc0c8000196ba67",
+        "image": {
+          "credit": "演际 · 上海文广演艺",
+          "url": "https://cdn.ticketmars.com/prod/external/img/20261010/6ac9cb31cab4fc000151f859.jpg"
+        },
         "kind": "stage",
         "sessions": [],
         "source": "https://smg.culture.cn/content/6ac9d2ff4cc0c8000196ba67?showId=6ac9d2ff4cc0c8000196ba67",
@@ -705,6 +761,10 @@ window.COLLECTION = {
         "end": "2026-12-20",
         "hall": "D6空间",
         "id": "smg-6acdd7e807f8d20001cdebe5",
+        "image": {
+          "credit": "演际 · 上海文广演艺",
+          "url": "https://cdn.ticketmars.com/prod/external/img/20261013/6acdd773d44702000136bdd4.jpg"
+        },
         "kind": "stage",
         "sessions": [],
         "source": "https://smg.culture.cn/content/6acdd7e807f8d20001cdebe5?showId=6acdd7e807f8d20001cdebe5",
@@ -721,6 +781,10 @@ window.COLLECTION = {
         "end": "2026-12-23",
         "hall": "",
         "id": "smg-6acf0f9f4d9b110001d90d7d",
+        "image": {
+          "credit": "演际 · 上海文广演艺",
+          "url": "https://cdn.ticketmars.com/prod/external/img/20261014/6acefc0f3d34000001e54b5c.jpg"
+        },
         "kind": "stage",
         "sessions": [
           "2026-12-23"
@@ -739,6 +803,10 @@ window.COLLECTION = {
         "end": "2027-01-17",
         "hall": "",
         "id": "smg-6ad5b920608ff10001a6cca1",
+        "image": {
+          "credit": "演际 · 上海文广演艺",
+          "url": "https://static.caiyicloud.com/image/PROD/NvotL2o5Eh34/20261022_77/17926459121243485.png"
+        },
         "kind": "stage",
         "sessions": [],
         "source": "https://smg.culture.cn/content/6ad5b920608ff10001a6cca1?showId=6ad5b920608ff10001a6cca1",
@@ -755,6 +823,10 @@ window.COLLECTION = {
         "end": "2027-01-03",
         "hall": "艺术剧院",
         "id": "smg-6ad835080ba9dd0001cd3974",
+        "image": {
+          "credit": "演际 · 上海文广演艺",
+          "url": "https://cdn.ticketmars.com/prod/external/img/20261021/6ad834977ada600001e670bf.jpg"
+        },
         "kind": "stage",
         "sessions": [],
         "source": "https://smg.culture.cn/content/6ad835080ba9dd0001cd3974?showId=6ad835080ba9dd0001cd3974",
@@ -771,6 +843,10 @@ window.COLLECTION = {
         "end": "2026-12-26",
         "hall": "",
         "id": "smg-6ad858921a0a87000144af90",
+        "image": {
+          "credit": "演际 · 上海文广演艺",
+          "url": "https://static.caiyicloud.com/image/PROD/x7naElKGor24/20261021_41/17925819986729766.png"
+        },
         "kind": "stage",
         "sessions": [],
         "source": "https://smg.culture.cn/content/6ad858921a0a87000144af90?showId=6ad858921a0a87000144af90",
@@ -787,6 +863,10 @@ window.COLLECTION = {
         "end": "2027-01-31",
         "hall": "",
         "id": "smg-6ae977031ad35900016f03a9",
+        "image": {
+          "credit": "演际 · 上海文广演艺",
+          "url": "https://static.caiyicloud.com/prod/external/img/20261103/6ae97713808d2800015ae5a0.jpg"
+        },
         "kind": "stage",
         "sessions": [],
         "source": "https://smg.culture.cn/content/6ae977031ad35900016f03a9?showId=6ae977031ad35900016f03a9",
@@ -803,6 +883,10 @@ window.COLLECTION = {
         "end": "2026-12-13",
         "hall": "",
         "id": "smg-6af6d02fd69ddf00010e1747",
+        "image": {
+          "credit": "演际 · 上海文广演艺",
+          "url": "https://cdn.ticketmars.com/prod/external/img/20261113/6af6cf4d3699b7000161b130.jpg"
+        },
         "kind": "stage",
         "sessions": [
           "2026-12-13"
@@ -821,6 +905,10 @@ window.COLLECTION = {
         "end": "2027-02-14",
         "hall": "艺术剧院",
         "id": "smg-6afabfff99218400012bcd8d",
+        "image": {
+          "credit": "演际 · 上海文广演艺",
+          "url": "https://static.caiyicloud.com/image/PROD/4oOdwItr883/20261117_14/17949009710159915.jpeg"
+        },
         "kind": "stage",
         "sessions": [],
         "source": "https://smg.culture.cn/content/6afabfff99218400012bcd8d?showId=6afabfff99218400012bcd8d",
@@ -837,6 +925,10 @@ window.COLLECTION = {
         "end": "2027-02-14",
         "hall": "D6空间",
         "id": "smg-6afeafd00b8b950001b377c5",
+        "image": {
+          "credit": "演际 · 上海文广演艺",
+          "url": "https://cdn.ticketmars.com/prod/external/img/20261119/6afeaf61818218000145d82e.jpg"
+        },
         "kind": "stage",
         "sessions": [],
         "source": "https://smg.culture.cn/content/6afeafd00b8b950001b377c5?showId=6afeafd00b8b950001b377c5",
@@ -853,6 +945,10 @@ window.COLLECTION = {
         "end": "2027-01-24",
         "hall": "申厅",
         "id": "smg-6b06a69046ac4700017fa292",
+        "image": {
+          "credit": "演际 · 上海文广演艺",
+          "url": "https://cdn.ticketmars.com/prod/external/img/20261125/6b06a4c84b5258000199b51e.jpg"
+        },
         "kind": "stage",
         "sessions": [],
         "source": "https://smg.culture.cn/content/6b06a69046ac4700017fa292?showId=6b06a69046ac4700017fa292",
@@ -869,6 +965,10 @@ window.COLLECTION = {
         "end": "2027-02-28",
         "hall": "艺术剧院",
         "id": "smg-6b0d11d899eae900011a8b48",
+        "image": {
+          "credit": "演际 · 上海文广演艺",
+          "url": "https://cdn.ticketmars.com/prod/external/img/20261130/6b0d116474960300017f4f08.jpg"
+        },
         "kind": "stage",
         "sessions": [],
         "source": "https://smg.culture.cn/content/6b0d11d899eae900011a8b48?showId=6b0d11d899eae900011a8b48",
@@ -885,6 +985,10 @@ window.COLLECTION = {
         "end": "2027-03-14",
         "hall": "艺术剧院",
         "id": "smg-6b0d11d899eae900011a8b49",
+        "image": {
+          "credit": "演际 · 上海文广演艺",
+          "url": "https://cdn.ticketmars.com/prod/external/img/20261130/6b0d11646c1d7d0001c80cb7.jpg"
+        },
         "kind": "stage",
         "sessions": [],
         "source": "https://smg.culture.cn/content/6b0d11d899eae900011a8b49?showId=6b0d11d899eae900011a8b49",
@@ -901,6 +1005,10 @@ window.COLLECTION = {
         "end": "2027-01-30",
         "hall": "含乐池",
         "id": "smg-6b1119172f1b630001e07380",
+        "image": {
+          "credit": "演际 · 上海文广演艺",
+          "url": "https://cdn.ticketmars.com/prod/external/img/20261202/6b0fdbe554c37c0001be0c48.jpg"
+        },
         "kind": "stage",
         "sessions": [],
         "source": "https://smg.culture.cn/content/6b1119172f1b630001e07380?showId=6b1119172f1b630001e07380",
@@ -912,7 +1020,7 @@ window.COLLECTION = {
     ]
   },
   "west-bund": {
-    "checked": "2026-12-12",
+    "checked": "2026-12-13",
     "items": [
       {
         "address": "徐汇区龙腾大道2600号",

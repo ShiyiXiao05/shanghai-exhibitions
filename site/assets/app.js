@@ -6,6 +6,10 @@
       /[&<>"']/g,
       (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
     );
+  const icon = (name) => '<svg aria-hidden="true" class="icon"><use href="#i-' + name + '"/></svg>';
+  document.querySelectorAll("[data-icon]").forEach((node) => {
+    node.innerHTML = icon(node.dataset.icon);
+  });
   const currentDay = () =>
     new Intl.DateTimeFormat("sv-SE", {
       timeZone: "Asia/Shanghai",
@@ -38,7 +42,18 @@
         )
       ),
   );
-  const frontPage = ["E00004238", "moon", "long-decade"];
+  const frontPage = [
+    "E00004238",
+    "moon",
+    "foto-candida-hoefer",
+    "foto-prixpictet",
+    "E00004253",
+    "long-decade",
+    "1615-event-computer-worlds",
+    "E00004245",
+    "hirst",
+    "hong-kong",
+  ];
   const rank = (e) => (frontPage.includes(e.id) ? frontPage.indexOf(e.id) : frontPage.length);
   const venueRank = (e) => venuePositions.get(e.venue);
   events.sort(
@@ -90,15 +105,50 @@
   const art = (e) => "assets/" + (plates.has(e.art) ? e.art : "studio") + ".webp";
   // Record failures for this page so rebuilding cards does not retry a broken remote image.
   const failedImages = new Set();
+  // Exhibition objects and installation shots selected for the wide previews.
+  const artworks = {
+    E00004238: { file: "maya0", credit: "豹面玉胸饰 · 上海博物馆" },
+    E00004253: { file: "met6", credit: "辛贝蒂宽领项圈 · 上海博物馆" },
+    E00004245: { file: "vase5", credit: "景德镇窑墨彩山水图笔筒 · 上海博物馆" },
+    moon: {
+      file: "moon22",
+      credit: "展览现场 · 澎湃新闻 黄松",
+      source: "https://www.thepaper.cn/newsDetail_forward_34460754",
+    },
+  };
+  const cached = new Set([
+    "hong-kong",
+    "foto-candida-hoefer",
+    "foto-prixpictet",
+    "1615-event-computer-worlds",
+    "hirst",
+    "ram-bankaoke",
+    "RI00004035",
+    "square-42204",
+    "grand-22869",
+    "grand-22454",
+    "square-42032",
+    "shoac-9724700",
+  ]);
+  const previewUrl = (file) => "assets/highlights/" + file + ".webp";
   function choicesFor(e) {
     const images = [];
-    if (!isStage(e)) {
-      if (e.image && safeSource(e.image.url) !== "#")
-        images.push({ ...e.image, kind: "exhibition", source: e.image.source || e.source });
-      const photo = window.VENUE_PHOTOS?.[e.venue];
-      if (photo && /^assets\/venues\/[a-z0-9-]+\.webp$/.test(photo.url))
-        images.push({ ...photo, kind: "venue" });
+    const piece = artworks[e.id];
+    if (piece)
+      images.push({
+        kind: "exhibition",
+        url: previewUrl(piece.file),
+        credit: piece.credit,
+        source: piece.source || e.source,
+      });
+    if (e.image && safeSource(e.image.url) !== "#") {
+      const official = { ...e.image, kind: "exhibition", source: e.image.source || e.source };
+      if (cached.has(e.id)) images.push({ ...official, url: previewUrl(e.id) });
+      images.push(official);
     }
+    const photo = window.VENUE_PHOTOS?.[e.venue];
+    if (photo && /^assets\/venues\/[a-z0-9-]+\.webp$/.test(photo.url))
+      images.push({ ...photo, kind: "venue" });
     images.push({ url: art(e), kind: "default" });
     return images;
   }
@@ -108,11 +158,10 @@
   }
   function imageDescription(e, image) {
     if (image.kind === "venue") return e.venue + "场馆照片";
-    if (image.kind === "exhibition") return e.title + "展览配图";
+    if (image.kind === "exhibition") return e.title + (isStage(e) ? "演出配图" : "展览配图");
     return "本站绘制的主题图形";
   }
-  function activityImage(e, location) {
-    const image = availableImage(e);
+  function activityImage(e, location, image = availableImage(e)) {
     return (
       '<img class="' +
       (location === "detail" ? "detail-img" : "activity-img") +
@@ -121,7 +170,7 @@
       '" data-image-kind="' +
       image.kind +
       '" ' +
-      (location === "card" || image.kind === "exhibition" ? 'loading="lazy" ' : "") +
+      (location === "card" ? 'loading="lazy" ' : 'fetchpriority="high" ') +
       'decoding="async" src="' +
       esc(image.url) +
       '" alt="' +
@@ -133,7 +182,9 @@
     return image.kind === "venue"
       ? e.venue + " · 场馆照片"
       : image.kind === "exhibition"
-        ? "展览配图"
+        ? isStage(e)
+          ? "演出配图"
+          : "展览配图"
         : "主题图形";
   }
   function imageCredit(e, image) {
@@ -173,6 +224,10 @@
     if (img.hasAttribute("alt") && img.alt) img.alt = imageDescription(e, replacement);
     const frame = img.closest(".feature-art");
     if (frame) frame.querySelector("figcaption").textContent = imageLabel(e, replacement);
+    img.classList.remove("poster");
+    img.parentElement.style.removeProperty("--poster-image");
+    if (img.closest(".detail-media"))
+      img.closest(".detail-media").querySelector(".change-image")?.remove();
     const detail = img.closest("#detail-body");
     if (detail) {
       const credit = detail.querySelector(".image-credit");
@@ -181,14 +236,24 @@
     img.src = replacement.url;
   }
   document.addEventListener("error", (event) => replaceFailedImage(event.target), true);
-  document.addEventListener("load", (event) => {
-    const img = event.target;
-    if (!(img instanceof HTMLImageElement) || img.dataset.imageKind !== "exhibition") return;
-    if (img.naturalHeight > img.naturalWidth && img.classList.contains("activity-img")) {
-      img.classList.add("poster");
-      img.parentElement.style.setProperty("--poster-image", "url(" + JSON.stringify(img.src) + ")");
-    }
-  }, true);
+  document.addEventListener(
+    "load",
+    (event) => {
+      const img = event.target;
+      if (!(img instanceof HTMLImageElement) || img.dataset.imageKind !== "exhibition") return;
+      if (
+        (img.naturalHeight > img.naturalWidth || img.naturalWidth > 2.2 * img.naturalHeight) &&
+        img.closest(".thumb")
+      ) {
+        img.classList.add("poster");
+        img.parentElement.style.setProperty(
+          "--poster-image",
+          "url(" + JSON.stringify(img.src) + ")",
+        );
+      }
+    },
+    true,
+  );
 
   const imageObservers = new WeakMap();
   function watchRemoteImages(container) {
@@ -219,14 +284,30 @@
   function dates(e) {
     if (e.permanent) return "常设陈列";
     if (e.start === e.end && e.start) return displayDate(e.start);
-    return e.start ? displayDate(e.start) + " — " + displayDate(e.end) : "展至 " + displayDate(e.end);
+    return e.start
+      ? displayDate(e.start) + " — " + displayDate(e.end)
+      : "展至 " + displayDate(e.end);
   }
   function covers(e, day) {
     if (isStage(e)) return (e.sessions || []).some((t) => t.slice(0, 10) === day);
     return e.permanent || ((e.start || e.knownFrom) <= day && day <= e.end);
   }
   const venue = (e) => e.venue + (e.hall && !e.hall.includes(e.venue) ? " · " + e.hall : "");
+  function daysLeft(e) {
+    return Math.round((Date.parse(e.end) - Date.parse(today)) / 86400000);
+  }
+  function closing(e) {
+    return !isStage(e) && state(e) === "live" && daysLeft(e) <= 30;
+  }
   function tag(e) {
+    if (closing(e)) {
+      const days = daysLeft(e);
+      return (
+        '<span class="tag closing">' +
+        (days === 0 ? "今日闭展" : "距闭展 " + days + " 天") +
+        "</span>"
+      );
+    }
     const s = state(e);
     const stageStatus = {
       live: covers(e, today) ? "今日演出" : "演期中",
@@ -272,21 +353,22 @@
     );
   }
   function featureList() {
-    if (view === "stage") {
-      const picks = events.filter((e) => isStage(e) && state(e) !== "past");
-      const spotlight = [
-        picks.find((e) => e.title.includes("剧院魅影")),
-        picks.find((e) => e.category === "话剧" && e.sessions.length),
-        picks.find((e) => e.category === "歌剧"),
-      ].filter(Boolean);
-      return spotlight.length ? spotlight : picks.slice(0, 3);
-    }
-    const preferred = ["1615-event-computer-worlds", "E00004238", "moon"]
-      .map((id) => byId.get(id))
-      .filter((e) => e && state(e) === "live");
-    return preferred.length
-      ? preferred
-      : events.filter((e) => !isStage(e) && ["live", "permanent"].includes(state(e))).slice(0, 3);
+    const stage = view === "stage";
+    const ids = stage
+      ? ["square-42204", "grand-22454", "grand-22869", "square-42201"]
+      : ["hong-kong", "E00004238", "moon", "foto-prixpictet"];
+    const available = events.filter((e) => isStage(e) === stage && state(e) !== "past");
+    const preferred = ids.map((id) => byId.get(id)).filter((e) => available.includes(e));
+    return [...new Set([...preferred, ...available.filter((e) => e.image), ...available])].slice(
+      0,
+      4,
+    );
+  }
+  function featureTitle(e) {
+    if (isStage(e)) return [playTitle(e), e.category];
+    if (e.id === "foto-prixpictet") return ["风暴", "百达摄影奖主题展览"];
+    const [first, ...rest] = e.title.split(/[：:]/);
+    return [first, rest.join("：")];
   }
   function drawFeature() {
     const picks = featureList();
@@ -294,107 +376,222 @@
     if (!picks.length) return;
     slide = (slide + picks.length) % picks.length;
     const e = picks[slide];
-    const stage = isStage(e);
-    $("feature").innerHTML =
-      (stage
-        ? '<div class="feature-copy"><div class="feature-kicker"><b>剧场精选</b> ON STAGE</div>'
-        : '<div class="feature-copy"><div class="feature-kicker"><b>精选展览</b> FIELD NOTES</div>') +
-      '<h2 class="feature-title">' +
-      esc(stage ? playTitle(e) : e.title.split(/[：:]/)[0]) +
-      '</h2><p class="feature-venue">' +
-      esc(venue(e)) +
-      '</p><div class="feature-date">' +
-      dates(e) +
-      "</div>" +
-      (e.summary ? '<p class="feature-desc">' + esc(e.summary) + "</p>" : "") +
-      '<a class="dark-button" href="#exhibit/' +
-      encodeURIComponent(e.id) +
-      '">' +
-      (stage ? "查看演出" : "查看展览") +
-      ' <span aria-hidden="true">↗</span></a></div>' +
-      '<figure class="feature-art">' +
-      activityImage(e, "feature") +
-      '<figcaption class="plate-caption">' +
-      esc(imageLabel(e, availableImage(e))) +
-      "</figcaption>" +
-      (picks.length > 1
-        ? '<div class="feature-controls"><button data-step="-1" aria-label="上一项精选活动">‹</button><span>' +
-          String(slide + 1).padStart(2, "0") +
-          " / " +
-          String(picks.length).padStart(2, "0") +
-          '</span><button data-step="1" aria-label="下一项精选活动">›</button></div>'
-        : "") +
-      "</figure>";
+    const [title, subtitle] = featureTitle(e);
+    const label = isStage(e) ? "精选演出" : "精选展览";
+    const padded = (n) => String(n).padStart(2, "0");
+    const pageLinks = picks
+      .map(
+        (entry, index) =>
+          '<button class="slide-line" data-slide="' +
+          index +
+          '" aria-label="' +
+          esc(entry.title) +
+          '" aria-pressed="' +
+          (index === slide) +
+          '"></button>',
+      )
+      .join("");
+    $("feature").setAttribute("aria-label", label);
+    $("feature").dataset.event = e.id;
+    $("feature").innerHTML = `
+      <figure class="feature-art">
+        ${activityImage(e, "feature")}
+        <figcaption class="plate-caption">${esc(imageLabel(e, availableImage(e)))}</figcaption>
+      </figure>
+      <div class="wrap feature-inner">
+        <div class="feature-copy" aria-live="polite" aria-atomic="true">
+          <div class="feature-kicker">${label}<span></span>${esc(e.category)}</div>
+          <h2 class="feature-title ${title.length > 9 ? "long-title" : ""}">${esc(title)}</h2>
+          ${!isStage(e) && subtitle ? '<p class="feature-subtitle">' + esc(subtitle) + "</p>" : ""}
+          <div class="feature-info">
+            <p>${icon("map-pin")}${esc(e.venue)}</p>
+            <p>${icon("calendar-days")}${dates(e)}</p>
+          </div>
+          <a class="feature-action" href="#exhibit/${encodeURIComponent(e.id)}">
+            ${isStage(e) ? "查看演出" : "查看展览"}${icon("arrow-up-right")}
+          </a>
+        </div>
+        ${
+          picks.length > 1
+            ? `<div class="feature-controls">
+          <div class="progress"><span>${padded(slide + 1)}</span><div>${pageLinks}</div><span>${padded(picks.length)}</span></div>
+          <button data-step="-1" aria-label="上一项精选活动">${icon("arrow-left")}</button>
+          <button data-step="1" aria-label="下一项精选活动">${icon("arrow-right")}</button>
+        </div>`
+            : ""
+        }
+      </div>`;
     watchRemoteImages($("feature"));
   }
-  function card(e) {
-    return (
-      '<article class="card"><a class="card-link" href="#exhibit/' +
-      encodeURIComponent(e.id) +
-      '">' +
-      '<div class="thumb">' +
-      activityImage(e, "card") +
-      (isStage(e) ? "" : '<span class="venue-caption">场馆照片</span>') +
-      '</div><div class="card-meta">' +
-      tag(e) +
-      "<span>" +
-      esc(e.category) +
-      "</span></div>" +
-      "<h2>" +
-      esc(e.title) +
-      "</h2><p>" +
-      esc(e.venue) +
-      " · " +
-      esc(e.district) +
-      '</p><p class="card-date">' +
-      (isStage(e) && view === "calendar" ? esc(sessionLabel(e, selectedDay)) : dates(e)) +
-      "</p></a>" +
-      '<button class="save-card" aria-pressed="' +
-      saved.has(e.id) +
-      '" aria-label="' +
-      (saved.has(e.id) ? "取消收藏" : "收藏") +
-      "《" +
-      esc(e.title) +
-      '》" data-save="' +
-      esc(e.id) +
-      '"><span class="bookmark" aria-hidden="true"></span></button></article>'
-    );
+  const shanghaiTime = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Shanghai",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+  const localMinute = () => today + " " + shanghaiTime.format(new Date());
+  let minute = localMinute();
+  function nextSession(e) {
+    return (e.sessions || []).find((t) => t.length > 10 && t >= minute);
   }
-  function filterItems() {
+  function cardDate(e) {
+    if (!isStage(e)) return dates(e);
+    if (view === "calendar") return sessionLabel(e, selectedDay);
+    const session = nextSession(e);
+    return session
+      ? "下一场 " + displayDate(session.slice(0, 10)) + " " + session.slice(11)
+      : dates(e);
+  }
+  function card(e) {
+    const savedHere = saved.has(e.id);
+    return `<article class="card">
+      <a class="card-link" href="#exhibit/${encodeURIComponent(e.id)}">
+        <div class="thumb">
+          ${activityImage(e, "card")}
+          <span class="venue-caption">场馆照片</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">${tag(e)}<span>${esc(e.category)}</span></div>
+          <h2>${esc(e.title)}</h2>
+          <p class="card-venue">${icon("map-pin")}${esc(e.venue)} <span>${esc(e.district)}</span></p>
+          <p class="card-date">${icon(isStage(e) ? "clock-3" : "calendar-days")}${esc(cardDate(e))}</p>
+        </div>
+      </a>
+      <button class="save-card" aria-pressed="${savedHere}" title="${savedHere ? "取消收藏" : "收藏"}"
+        aria-label="${savedHere ? "取消收藏" : "收藏"}《${esc(e.title)}》" data-save="${esc(e.id)}">${icon("bookmark")}</button>
+    </article>`;
+  }
+  function matchesStatus(e, status) {
+    if (status === "all" || view === "calendar") return true;
+    if (status === "available") return state(e) !== "past";
+    if (status === "closing") return closing(e);
+    if (status === "today") return isStage(e) && covers(e, today);
+    return state(e) === status;
+  }
+  function matchesFilters(e) {
     const term = $("query").value.trim().toLocaleLowerCase();
     const category = $("category").value,
       district = $("district").value,
       status = $("status").value;
-    const filtered = events.filter((e) => {
-      if (!inSection(e) || ($("venue-filter").value && $("venue-filter").value !== e.venue))
-        return false;
-      if (view === "saved" && !saved.has(e.id)) return false;
-      if (view === "calendar" && !covers(e, selectedDay)) return false;
-      if (
-        view !== "calendar" &&
-        status !== "all" &&
-        (status === "available" ? state(e) === "past" : state(e) !== status)
-      )
-        return false;
-      if ((category && e.category !== category) || (district && e.district !== district)) return false;
-      return (
-        !term ||
-        [e.title, e.venue, e.address, e.district, e.category, e.hall, ...(e.aliases || [])]
-          .filter(Boolean)
-          .join(" ")
-          .toLocaleLowerCase()
-          .includes(term)
-      );
-    });
+    if (!inSection(e) || ($("venue-filter").value && $("venue-filter").value !== e.venue))
+      return false;
+    if (view === "saved" && !saved.has(e.id)) return false;
+    if (!matchesStatus(e, status)) return false;
+    if ((category && e.category !== category) || (district && e.district !== district))
+      return false;
+    return (
+      !term ||
+      [e.title, e.venue, e.address, e.district, e.category, e.hall, ...(e.aliases || [])]
+        .filter(Boolean)
+        .join(" ")
+        .toLocaleLowerCase()
+        .includes(term)
+    );
+  }
+  function filterItems() {
+    const status = $("status").value;
+    const filtered = events.filter(
+      (e) => matchesFilters(e) && (view !== "calendar" || covers(e, selectedDay)),
+    );
+    if (status === "closing") return filtered.sort((a, b) => a.end.localeCompare(b.end));
+    if (status === "soon") return filtered.sort((a, b) => a.start.localeCompare(b.start));
     if (view === "stage") {
-      const nextDate = (e) =>
-        (e.sessions || []).find((t) => t.slice(0, 10) >= today) || (e.start < today ? today : e.start);
+      const nextDate = (e) => nextSession(e) || (e.start < today ? today + " 23:59" : e.start);
       return filtered.sort(
         (a, b) => nextDate(a).localeCompare(nextDate(b)) || a.title.localeCompare(b.title, "zh-CN"),
       );
     }
-    if (view === "calendar") return filtered.sort((a, b) => Number(isStage(b)) - Number(isStage(a)));
+    if (view === "calendar")
+      return filtered.sort((a, b) => Number(isStage(b)) - Number(isStage(a)));
     return filtered;
+  }
+  const quickGroups = {
+    index: [
+      ["available", "全部"],
+      ["live", "正在展出"],
+      ["soon", "即将开幕"],
+      ["closing", "即将闭展"],
+      ["permanent", "常设展"],
+    ],
+    stage: [
+      ["available", "全部"],
+      ["today", "今日演出"],
+      ["live", "演期中"],
+      ["soon", "即将上演"],
+    ],
+    saved: [
+      ["", "全部"],
+      ["exhibition", "展览"],
+      ["stage", "戏剧演出"],
+    ],
+    calendar: [
+      ["", "全部"],
+      ["exhibition", "展览"],
+      ["stage", "戏剧演出"],
+    ],
+    venues: [
+      ["", "全部"],
+      ...[...new Set(window.VENUES.map((v) => v.type))].map((type) => [type, type]),
+    ],
+  };
+  function quickTarget() {
+    if (view === "venues") return $("venue-type");
+    return view === "index" || view === "stage" ? $("status") : $("kind");
+  }
+  function renderTabs() {
+    const active = quickTarget().value;
+    $("quick").innerHTML = quickGroups[view]
+      .map(
+        ([value, label]) =>
+          '<button data-quick="' +
+          esc(value) +
+          '" aria-pressed="' +
+          (value === active) +
+          '">' +
+          esc(label) +
+          "</button>",
+      )
+      .join("");
+  }
+  function showSearch(open, focus = false) {
+    $("search-bar").hidden = !open;
+    $("search-open").setAttribute("aria-expanded", open);
+    if (open && focus) {
+      $("directory").scrollIntoView();
+      $("query").focus({ preventScroll: true });
+    }
+  }
+  function showFilters(open) {
+    $("filter-panel").hidden = !open;
+    $("filters-open").setAttribute("aria-expanded", open);
+  }
+  function setLayout(layout) {
+    $("cards").classList.toggle("list", layout === "list");
+    for (const button of document.querySelectorAll("[data-layout]"))
+      button.setAttribute("aria-pressed", button.dataset.layout === layout);
+  }
+  function describeFilters() {
+    const controls = ["kind", "category", "district", "venue-filter", "status"].map($);
+    const selected = controls.filter((control) => {
+      if (control === quickTarget() && quickGroups[view].some(([key]) => key === control.value))
+        return false;
+      if (control === $("status"))
+        return view !== "calendar" && control.value !== (view === "saved" ? "all" : "available");
+      return Boolean(control.value);
+    });
+    $("filter-count").textContent = selected.length || "";
+    const chips = selected.map(
+      (control) =>
+        '<button data-clear="' +
+        control.id +
+        '">' +
+        esc(control.selectedOptions[0].textContent) +
+        icon("x") +
+        "</button>",
+    );
+    if ($("status").value === "closing")
+      chips.push("<span>未来 30 天内闭展，按闭展日期排序</span>");
+    $("selection").innerHTML = chips.join("");
+    $("selection").hidden = !chips.length;
   }
   function resetFilters() {
     $("query").value = "";
@@ -408,10 +605,13 @@
   }
   function drawCards() {
     const list = filterItems();
+    if (view === "calendar") drawCalendar();
+    renderTabs();
+    describeFilters();
     $("saved-count").textContent = [...saved].filter((id) => byId.has(id)).length || "";
     $("result-count").innerHTML =
       (view === "calendar" ? esc(selectedDay.slice(5).replace("-", "/")) + " · " : "") +
-      "共 <b>" +
+      "<b>" +
       list.length +
       "</b> " +
       (view === "stage" ? "部剧目" : view === "index" ? "项展览" : "项活动");
@@ -425,7 +625,7 @@
     $("reset").hidden = !filtered;
     const emptyMessage =
       view === "saved" && !filtered
-        ? "点击卡片右上角的书签，保存想去的活动。"
+        ? "收藏的展览和演出会保存在当前浏览器。"
         : "试试其他区域、日期或关键词。";
     $("cards").innerHTML = list.length
       ? list.slice(0, limit).map(card).join("")
@@ -446,6 +646,7 @@
       /* Memory-only storage remains available. */
     }
     drawCards();
+    $("feedback").textContent = (saved.has(id) ? "已收藏" : "已取消收藏") + byId.get(id).title;
     const current = $("detail-body").querySelector("[data-save]");
     if (current?.dataset.save === id) {
       current.textContent = saved.has(id) ? "已收藏 · 取消" : "收藏活动";
@@ -456,15 +657,16 @@
   function drawCalendar() {
     const y = visibleMonth.getUTCFullYear(),
       m = visibleMonth.getUTCMonth();
+    const calendarEvents = events.filter(matchesFilters);
     const monthStart = new Date(Date.UTC(y, m, 1)),
       last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
     $("month-title").textContent = y + " 年 " + (m + 1) + " 月";
     let cells = '<span aria-hidden="true"></span>'.repeat((monthStart.getUTCDay() + 6) % 7);
     for (let day = 1; day <= last; day++) {
       const d = dayString(new Date(Date.UTC(y, m, day)));
-      const starts = events.filter((e) => !isStage(e) && e.start === d).length,
-        ends = events.filter((e) => !isStage(e) && e.end === d).length;
-      const performances = events.filter((e) => isStage(e) && covers(e, d)).length;
+      const starts = calendarEvents.filter((e) => !isStage(e) && e.start === d).length,
+        ends = calendarEvents.filter((e) => !isStage(e) && e.end === d).length;
+      const performances = calendarEvents.filter((e) => isStage(e) && covers(e, d)).length;
       cells +=
         '<button class="month-day ' +
         (d === today ? "is-today" : "") +
@@ -490,11 +692,13 @@
   function shiftMonth(delta) {
     const y = visibleMonth.getUTCFullYear(),
       m = visibleMonth.getUTCMonth() + delta;
-    const day = Math.min(Number(selectedDay.slice(8)), new Date(Date.UTC(y, m + 1, 0)).getUTCDate());
+    const day = Math.min(
+      Number(selectedDay.slice(8)),
+      new Date(Date.UTC(y, m + 1, 0)).getUTCDate(),
+    );
     visibleMonth = new Date(Date.UTC(y, m, day));
     selectedDay = dayString(visibleMonth);
     limit = 9;
-    drawCalendar();
     drawCards();
   }
   const activityCounts = new Map();
@@ -503,6 +707,7 @@
   }
   addOptions("venue-type", new Set(window.VENUES.map((venue) => venue.type)));
   function drawVenues() {
+    renderTabs();
     const selectedType = $("venue-type").value;
     const query = $("query").value.trim().toLowerCase();
     const matches = window.VENUES.filter(
@@ -538,13 +743,18 @@
   }
   function setView(next, scroll) {
     if (view !== next) {
+      showSearch(false);
+      showFilters(false);
       view = next;
       slide = 0;
       resetFilters();
     }
     const directory = view === "venues";
     $("venue-directory").hidden = !directory;
-    document.querySelector(".filters").hidden = directory;
+    $("result-count").hidden = directory;
+    $("venue-total").hidden = !directory;
+    document.querySelector(".view-tools").hidden = directory;
+    if (directory) $("selection").hidden = true;
     $("cards").hidden = directory;
     document.querySelector(".more-wrap").hidden = directory;
     $("home").hidden = view !== "index" && view !== "stage";
@@ -558,6 +768,8 @@
     }))
       $("status").querySelector('[value="' + value + '"]').textContent = label;
     $("status").querySelector('[value="permanent"]').hidden = stage;
+    $("status").querySelector('[value="closing"]').hidden = stage;
+    $("status").querySelector('[value="today"]').hidden = view === "index";
     $("query").placeholder = stage
       ? "搜索剧名、场馆或地址"
       : view === "index"
@@ -570,24 +782,23 @@
     $("month-panel").hidden = view !== "calendar";
     $("status-wrap").hidden = view === "calendar";
     const labels = {
-      index: ["展览索引", "EXHIBITION INDEX"],
-      stage: ["戏剧演出", "THEATRE PROGRAMME"],
-      venues: ["场馆名录", "VENUE DIRECTORY"],
-      calendar: ["活动日历", "ARTS CALENDAR"],
-      saved: ["我的收藏", "SAVED EVENTS"],
+      index: "展览索引",
+      stage: "戏剧演出",
+      venues: "场馆名录",
+      calendar: "活动日历",
+      saved: "我的收藏",
     };
-    $("section-title").textContent = labels[view][0];
-    $("section-kicker").textContent = labels[view][1];
+    $("section-title").textContent = labels[view];
+    document.title = labels[view] + " · 沪上看展";
     document.querySelectorAll("[data-view]").forEach((a) => {
       if (a.dataset.view === view) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
-    if (view === "calendar") drawCalendar();
     if (directory) drawVenues();
     else drawCards();
     if (scroll)
       requestAnimationFrame(() =>
-        view === "index" ? $("directory").scrollIntoView() : window.scrollTo(0, 0),
+        location.hash === "#directory" ? $("directory").scrollIntoView() : window.scrollTo(0, 0),
       );
   }
   function sessionLabel(e, day) {
@@ -612,11 +823,32 @@
       "</ul></details>"
     );
   }
+  function detailMedia(e, poster = false) {
+    const available = choicesFor(e).filter((image) => !failedImages.has(image.url));
+    const official = available.find((image) => image.url === e.image?.url);
+    const hasPoster = Boolean(artworks[e.id] && official && available[0] !== official);
+    const chosen = poster && hasPoster ? official : availableImage(e);
+    return (
+      '<div class="detail-media">' +
+      activityImage(e, "detail", chosen) +
+      (hasPoster
+        ? '<button class="change-image" data-poster="' +
+          esc(e.id) +
+          '" aria-pressed="' +
+          poster +
+          '">' +
+          (poster ? "查看配图" : "查看海报") +
+          "</button>"
+        : "") +
+      '</div><div class="image-credit">' +
+      imageCredit(e, chosen) +
+      "</div>"
+    );
+  }
   function showDetails(e) {
     $("detail-body").innerHTML =
-      activityImage(e, "detail") +
-      '<div class="image-credit">' +
-      imageCredit(e, availableImage(e)) +
+      '<div class="detail-art">' +
+      detailMedia(e) +
       '</div><div class="detail-text"><div class="card-meta">' +
       tag(e) +
       " " +
@@ -632,7 +864,9 @@
       "</dd><dt>场馆</dt><dd>" +
       esc(e.venue) +
       "</dd>" +
-      (e.hall ? "<dt>" + (isStage(e) ? "演出厅" : "展厅") + "</dt><dd>" + esc(e.hall) + "</dd>" : "") +
+      (e.hall
+        ? "<dt>" + (isStage(e) ? "演出厅" : "展厅") + "</dt><dd>" + esc(e.hall) + "</dd>"
+        : "") +
       "<dt>地址</dt><dd>" +
       esc(e.address) +
       "</dd><dt>来源</dt><dd>" +
@@ -643,14 +877,17 @@
       safeSource(e.source) +
       '" target="_blank" rel="noopener noreferrer">' +
       (isStage(e) ? "查看演出信息" : "查看原始展讯") +
-      " ↗</a>" +
+      icon("arrow-up-right") +
+      "</a>" +
       '<button class="outline" data-save="' +
       esc(e.id) +
       '" aria-pressed="' +
       saved.has(e.id) +
       '">' +
       (saved.has(e.id) ? "已收藏 · 取消" : "收藏活动") +
-      "</button></div></div>";
+      '</button><button id="share" class="outline" title="复制活动链接" aria-label="复制活动链接">' +
+      icon("share-2") +
+      '</button></div><p id="share-message" role="status"></p></div>';
     $("detail").setAttribute("aria-labelledby", "dialog-title");
     if (!$("detail").open) $("detail").showModal();
     watchRemoteImages($("detail-body"));
@@ -677,7 +914,11 @@
       ],
       ["oriental-arts", "上海东方艺术中心 · 演出日历", "https://www.shoac.com.cn/"],
       ["smg-stage", "演际 · 上海文广演艺剧目", "https://smg.culture.cn/"],
-      ["fotografiska", "Fotografiska 上海 · 展览目录", "https://shanghai.fotografiska.com/zh/current"],
+      [
+        "fotografiska",
+        "Fotografiska 上海 · 展览目录",
+        "https://shanghai.fotografiska.com/zh/current",
+      ],
     ];
     $("detail-body").innerHTML =
       '<div class="detail-text source-info"><p class="eyebrow">SOURCES</p><h2 id="dialog-title">数据来源与更新</h2><h3>馆方目录</h3><p>网站每天尝试同步下列公开目录。各来源最近一次成功同步的日期如下。</p><ul>' +
@@ -730,7 +971,9 @@
       }
     }
     if ($("detail").open) $("detail").close();
+    const returningToList = detailOpenedHere && hash === returnHash;
     detailOpenedHere = false;
+    if (returningToList) return;
     const leavingVenue = returnHash.startsWith("#venue/") && !hash.startsWith("#venue/");
     returnHash = hash.startsWith("#exhibit/") ? "" : hash;
     if (hash.startsWith("#venue/")) {
@@ -751,8 +994,9 @@
       }
     }
     const listing =
-      { "#stage": "stage", "#venues": "venues", "#saved": "saved", "#calendar": "calendar" }[hash] ||
-      "index";
+      { "#stage": "stage", "#venues": "venues", "#saved": "saved", "#calendar": "calendar" }[
+        hash
+      ] || "index";
     if (leavingVenue && view === listing) resetFilters();
     setView(listing, scroll);
   }
@@ -762,14 +1006,26 @@
       const id = saver.dataset.save;
       toggleSaved(id);
       if (!saver.isConnected) {
-        const next = [...$("cards").querySelectorAll("[data-save]")].find((b) => b.dataset.save === id);
-        (next || $("query")).focus({ preventScroll: true });
+        const next = [...$("cards").querySelectorAll("[data-save]")].find(
+          (b) => b.dataset.save === id,
+        );
+        (next || $("filters-open")).focus({ preventScroll: true });
       }
       return;
     }
     if (ev.target.closest('a[href^="#exhibit/"]')) {
       returnHash = location.hash;
       detailOpenedHere = true;
+    }
+    const poster = ev.target.closest("[data-poster]");
+    if (poster) {
+      const e = byId.get(poster.dataset.poster);
+      $("detail-body").querySelector(".detail-art").innerHTML = detailMedia(
+        e,
+        poster.getAttribute("aria-pressed") !== "true",
+      );
+      watchRemoteImages($("detail-body"));
+      $("detail-body").querySelector(".change-image")?.focus({ preventScroll: true });
     }
     const step = ev.target.closest("[data-step]");
     if (step) {
@@ -779,16 +1035,114 @@
         .querySelector('[data-step="' + step.dataset.step + '"]')
         .focus({ preventScroll: true });
     }
+    const jump = ev.target.closest("[data-slide]");
+    if (jump) {
+      slide = Number(jump.dataset.slide);
+      drawFeature();
+      $("feature")
+        .querySelector('[data-slide="' + slide + '"]')
+        .focus({ preventScroll: true });
+    }
+    const tab = ev.target.closest("[data-quick]");
+    if (tab) {
+      const target = quickTarget();
+      target.value = tab.dataset.quick;
+      target.dispatchEvent(new Event("change"));
+      $("quick").querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+    }
+    const chip = ev.target.closest("[data-clear]");
+    if (chip) {
+      const target = $(chip.dataset.clear);
+      target.value = target === $("status") ? (view === "saved" ? "all" : "available") : "";
+      target.dispatchEvent(new Event("change"));
+    }
     const day = ev.target.closest("[data-day]");
     if (day) {
       selectedDay = day.dataset.day;
       limit = 9;
-      drawCalendar();
       drawCards();
       $("month-grid")
         .querySelector('[data-day="' + selectedDay + '"]')
         .focus({ preventScroll: true });
     }
+  });
+  $("detail").addEventListener("click", async (ev) => {
+    const button = ev.target.closest("#share");
+    if (!button) return;
+    const message = $("share-message");
+    const link =
+      location.protocol === "file:"
+        ? "https://shiyixiao05.github.io/shanghai-exhibitions/" + location.hash
+        : location.href;
+    try {
+      await navigator.clipboard.writeText(link);
+      button.innerHTML = icon("check");
+      message.textContent = "活动链接已复制";
+    } catch {
+      const input = document.createElement("input");
+      input.readOnly = true;
+      input.value = link;
+      input.setAttribute("aria-label", "活动链接");
+      message.replaceChildren(input);
+      input.select();
+    }
+  });
+  $("filters-open").onclick = () => showFilters($("filter-panel").hidden);
+  $("search-open").onclick = () => showSearch(true, true);
+  let swipeStart = null;
+  $("feature").addEventListener(
+    "touchstart",
+    (e) => {
+      swipeStart = e.touches.length === 1 ? e.touches[0] : null;
+    },
+    { passive: true },
+  );
+  $("feature").addEventListener(
+    "touchend",
+    (e) => {
+      if (!swipeStart) return;
+      const dx = e.changedTouches[0].clientX - swipeStart.clientX;
+      const dy = e.changedTouches[0].clientY - swipeStart.clientY;
+      swipeStart = null;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        slide += dx < 0 ? 1 : -1;
+        drawFeature();
+      }
+    },
+    { passive: true },
+  );
+  $("search-close").onclick = () => {
+    $("query").value = "";
+    $("query").dispatchEvent(new Event("input"));
+    showSearch(false);
+    $("search-open").focus({ preventScroll: true });
+  };
+  $("query").addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape") {
+      ev.preventDefault();
+      $("search-close").click();
+    }
+  });
+  const layoutKey = "shanghai-exhibition-index:layout";
+  try {
+    setLayout(localStorage.getItem(layoutKey) === "list" ? "list" : "grid");
+  } catch {
+    setLayout("grid");
+  }
+  $("layout-switch").onclick = (ev) => {
+    const button = ev.target.closest("[data-layout]");
+    if (!button) return;
+    setLayout(button.dataset.layout);
+    try {
+      localStorage.setItem(layoutKey, button.dataset.layout);
+    } catch {
+      /* Use this page's choice. */
+    }
+  };
+  document.querySelector(".skip").addEventListener("click", (ev) => {
+    ev.preventDefault();
+    $("directory").scrollIntoView();
+    $("quick").querySelector("button")?.focus({ preventScroll: true });
   });
   $("venue-type").onchange = drawVenues;
   $("query").addEventListener("input", () => {
@@ -822,7 +1176,6 @@
     selectedDay = today;
     visibleMonth = new Date(today + "T12:00:00Z");
     limit = 9;
-    drawCalendar();
     drawCards();
   };
   $("sources").onclick = showSources;
@@ -840,20 +1193,35 @@
   window.addEventListener("storage", (ev) => {
     if (ev.key === storageKey) {
       saved = readSaved();
-      drawCards();
+      if (view !== "venues") drawCards();
+      $("saved-count").textContent = [...saved].filter((id) => byId.has(id)).length || "";
       if (location.hash.startsWith("#exhibit/")) route();
     }
   });
   function refreshDate() {
     const now = currentDay();
-    if (today !== now) {
-      today = now;
-      drawFeature();
+    const newDay = today !== now;
+    const followToday = selectedDay === today;
+    const previousMinute = minute;
+    today = now;
+    minute = localMinute();
+    if (newDay) {
+      if (followToday) {
+        selectedDay = today;
+        visibleMonth = new Date(today + "T12:00:00Z");
+      }
+      if (!$("home").hidden) drawFeature();
+      if (view !== "venues") drawCards();
+      if ($("detail").open && location.hash.startsWith("#exhibit/")) route();
+    } else if (
+      (view === "stage" || view === "saved") &&
+      events.some((e) => isStage(e) && e.sessions.some((t) => t >= previousMinute && t < minute))
+    ) {
       drawCards();
-      if (view === "calendar") drawCalendar();
     }
-    $("today").textContent = "上海 / " + displayDate(today);
+    $("today").textContent = "上海 · " + displayDate(today);
   }
+  window.setInterval(refreshDate, 30000);
   window.addEventListener("focus", refreshDate);
   refreshDate();
   $("saved-count").textContent = [...saved].filter((id) => byId.has(id)).length || "";

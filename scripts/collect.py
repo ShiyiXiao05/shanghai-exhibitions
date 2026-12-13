@@ -17,7 +17,8 @@ from stage import culture_square, oriental_arts, presenter_list, grand_theatre
 
 SHM = 'https://www.shanghaimuseum.net/mu/'
 WBM = 'https://wbmshanghai.com'
-TODAY = datetime.now(ZoneInfo('Asia/Shanghai')).date()
+NOW = datetime.now(ZoneInfo('Asia/Shanghai'))
+TODAY = NOW.date()
 EAST = ('上海博物馆东馆', '浦东新区', '浦东新区世纪大道1952号')
 WEST = ('上海博物馆人民广场馆', '黄浦区', '黄浦区人民大道201号')
 PIECES = {
@@ -173,7 +174,10 @@ def main():
                             (row['venue'],row['title']) == (prior.get('venue'),prior.get('title'))):
                         row['image'] = prior['image']
                     if row.get('kind') == 'stage' and row['id'] in previous:
-                        archived = [t for t in previous[row['id']].get('sessions', []) if t[:10] < TODAY.isoformat()]
+                        # Ticketing feeds can hide today's matinee as soon as it starts.
+                        archived = [t for t in prior.get('sessions', [])
+                                    if t[:10] < TODAY.isoformat() or
+                                    (len(t) == 16 and t < NOW.strftime('%Y-%m-%d %H:%M'))]
                         row['sessions'] = sorted(set(row.get('sessions', []) + archived))
                 ids = {r['id'] for r in rows}
                 past = [r for r in old.get(key, {}).get('items', [])

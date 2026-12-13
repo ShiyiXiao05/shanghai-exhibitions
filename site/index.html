@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#f7f6ee" />
+    <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
       content="上海展览与戏剧演出指南。按场馆、日期和类型查询博物馆与美术馆展览、话剧、音乐剧和歌剧，收藏想去的活动。"
@@ -18,41 +18,192 @@
     <script defer src="assets/app.js"></script>
   </head>
   <body>
-    <a class="skip" href="#directory">跳到展览索引</a>
+    <!-- Lucide Icons, ISC license in assets/lucide-LICENSE.txt -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="icons" aria-hidden="true">
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </symbol>
+      <symbol id="i-bookmark" viewBox="0 0 24 24">
+        <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+      </symbol>
+      <symbol id="i-sliders-horizontal" viewBox="0 0 24 24">
+        <line x1="21" x2="14" y1="4" y2="4" />
+        <line x1="10" x2="3" y1="4" y2="4" />
+        <line x1="21" x2="12" y1="12" y2="12" />
+        <line x1="8" x2="3" y1="12" y2="12" />
+        <line x1="21" x2="16" y1="20" y2="20" />
+        <line x1="12" x2="3" y1="20" y2="20" />
+        <line x1="14" x2="14" y1="2" y2="6" />
+        <line x1="8" x2="8" y1="10" y2="14" />
+        <line x1="16" x2="16" y1="18" y2="22" />
+      </symbol>
+      <symbol id="i-layout-grid" viewBox="0 0 24 24">
+        <rect width="7" height="7" x="3" y="3" rx="1" />
+        <rect width="7" height="7" x="14" y="3" rx="1" />
+        <rect width="7" height="7" x="14" y="14" rx="1" />
+        <rect width="7" height="7" x="3" y="14" rx="1" />
+      </symbol>
+      <symbol id="i-list" viewBox="0 0 24 24">
+        <path d="M3 12h.01" />
+        <path d="M3 18h.01" />
+        <path d="M3 6h.01" />
+        <path d="M8 12h13" />
+        <path d="M8 18h13" />
+        <path d="M8 6h13" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+        <path d="m12 5 7 7-7 7" />
+      </symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24">
+        <path d="m12 19-7-7 7-7" />
+        <path d="M19 12H5" />
+      </symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
+        <path d="M7 7h10v10" />
+        <path d="M7 17 17 7" />
+      </symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24">
+        <path d="M12 5v14" />
+        <path d="m19 12-7 7-7-7" />
+      </symbol>
+      <symbol id="i-map-pin" viewBox="0 0 24 24">
+        <path
+          d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+        />
+        <circle cx="12" cy="10" r="3" />
+      </symbol>
+      <symbol id="i-calendar-days" viewBox="0 0 24 24">
+        <path d="M8 2v4" />
+        <path d="M16 2v4" />
+        <rect width="18" height="18" x="3" y="4" rx="2" />
+        <path d="M3 10h18" />
+        <path d="M8 14h.01" />
+        <path d="M12 14h.01" />
+        <path d="M16 14h.01" />
+        <path d="M8 18h.01" />
+        <path d="M12 18h.01" />
+        <path d="M16 18h.01" />
+      </symbol>
+      <symbol id="i-clock-3" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <polyline points="12 6 12 12 16.5 12" />
+      </symbol>
+      <symbol id="i-share-2" viewBox="0 0 24 24">
+        <circle cx="18" cy="5" r="3" />
+        <circle cx="6" cy="12" r="3" />
+        <circle cx="18" cy="19" r="3" />
+        <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" />
+        <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+      <symbol id="i-building-2" viewBox="0 0 24 24">
+        <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+        <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+        <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+        <path d="M10 6h4" />
+        <path d="M10 10h4" />
+        <path d="M10 14h4" />
+        <path d="M10 18h4" />
+      </symbol>
+    </svg>
+    <a class="skip" href="#directory">跳到活动列表</a>
     <header class="mast">
       <div class="wrap mast-inner">
-        <a class="brand" href="./" aria-label="沪上看展首页"
-          ><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span
-          ><span><b>沪上看展</b><small>SHANGHAI ARTS INDEX</small></span></a
-        >
+        <a class="brand" href="./" aria-label="沪上看展首页">
+          <img src="assets/icon.png" width="40" height="40" alt="" />
+          <span><b>沪上看展</b><small>SHANGHAI ARTS INDEX</small></span>
+        </a>
         <nav aria-label="主导航">
-          <a href="#directory" data-view="index">展览索引</a
-          ><a href="#stage" data-view="stage">戏剧演出</a
-          ><a href="#calendar" data-view="calendar">活动日历</a
-          ><a href="#venues" data-view="venues">场馆名录</a
-          ><a href="#saved" data-view="saved">我的收藏<span id="saved-count"></span></a>
+          <a href="#index" data-view="index">展览索引</a>
+          <a href="#stage" data-view="stage">戏剧演出</a>
+          <a href="#calendar" data-view="calendar">活动日历</a>
+          <a href="#venues" data-view="venues">场馆名录</a>
         </nav>
-        <div id="today" class="mast-date"></div>
+        <div class="mast-actions">
+          <button
+            class="icon-button"
+            id="search-open"
+            aria-controls="search-bar"
+            aria-expanded="false"
+            aria-label="搜索"
+            title="搜索"
+            data-icon="search"
+          ></button>
+          <a
+            class="saved-link"
+            href="#saved"
+            data-view="saved"
+            aria-label="我的收藏"
+            title="我的收藏"
+          >
+            <i data-icon="bookmark"></i><span class="saved-label">我的收藏</span
+            ><span id="saved-count"></span>
+          </a>
+        </div>
       </div>
     </header>
     <main>
-      <div class="wrap" id="home">
-        <section id="feature" aria-label="精选展览"></section>
+      <div id="home">
+        <section id="feature" aria-label="精选展览" aria-roledescription="轮播"></section>
       </div>
       <section id="directory" class="wrap directory">
         <div class="section-head">
-          <div>
-            <p class="eyebrow" id="section-kicker">EXHIBITION INDEX</p>
+          <div class="section-name">
             <h1 id="section-title">展览索引</h1>
+            <p id="result-count" class="count" aria-live="polite"></p>
+            <span id="venue-total" class="count" aria-live="polite" hidden></span>
           </div>
-          <label class="search"
-            ><span class="search-icon" aria-hidden="true"></span
-            ><input
-              id="query"
-              type="search"
-              placeholder="搜索展览、场馆或地址"
-              aria-label="搜索展览、场馆或地址"
-          /></label>
+          <div id="quick" role="group" aria-label="快速筛选"></div>
+          <div class="view-tools">
+            <button
+              id="filters-open"
+              class="tool"
+              aria-expanded="false"
+              aria-controls="filter-panel"
+            >
+              <i data-icon="sliders-horizontal"></i>筛选<span id="filter-count"></span>
+            </button>
+            <div id="layout-switch" role="group" aria-label="切换视图">
+              <button
+                data-layout="grid"
+                title="图文视图"
+                aria-label="图文视图"
+                aria-pressed="true"
+                data-icon="layout-grid"
+              ></button>
+              <button
+                data-layout="list"
+                title="列表视图"
+                aria-label="列表视图"
+                aria-pressed="false"
+                data-icon="list"
+              ></button>
+            </div>
+          </div>
+        </div>
+        <div id="search-bar" hidden>
+          <i data-icon="search"></i>
+          <input
+            id="query"
+            type="search"
+            placeholder="搜索展览、场馆或地址"
+            aria-label="搜索展览、场馆或地址"
+          />
+          <button
+            id="search-close"
+            class="icon-button"
+            aria-label="关闭搜索"
+            title="关闭搜索"
+            data-icon="x"
+          ></button>
         </div>
         <section id="venue-directory" hidden aria-label="场馆名录">
           <p class="venue-intro">
@@ -64,7 +215,7 @@
               ><select id="venue-type">
                 <option value="">全部场馆类型</option>
               </select></label
-            ><span id="venue-total" aria-live="polite"></span>
+            >
           </div>
           <div id="venue-list" class="venue-entries"></div>
         </section>
@@ -72,23 +223,23 @@
           <div class="month-bar">
             <h2 id="month-title"></h2>
             <div class="month-controls">
-              <button id="month-prev" aria-label="上个月">‹</button
+              <button id="month-prev" aria-label="上个月" data-icon="chevron-left"></button
               ><button id="month-today">今天</button
-              ><button id="month-next" aria-label="下个月">›</button>
+              ><button id="month-next" aria-label="下个月" data-icon="chevron-right"></button>
             </div>
           </div>
           <div id="weekdays" aria-hidden="true">
-            <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span
-            ><span>日</span>
+            <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span
+            ><span>六</span><span>日</span>
           </div>
           <div id="month-grid"></div>
           <div class="legend">
             <span><i></i>开展</span><span><i></i>闭展</span
             ><span><i class="performance-dot"></i>演出</span
-            ><span>展览按展期展示；演出仅显示当天已公布的场次。</span>
+            ><span>展览按展期展示，休馆日请查阅场馆公告。演出按已公布场次展示。</span>
           </div>
         </section>
-        <div class="filters">
+        <div class="filters" id="filter-panel" hidden>
           <div class="selects">
             <label id="kind-wrap" hidden
               ><span class="sr">活动栏目</span
@@ -121,6 +272,8 @@
                 <option value="available">在展与预告</option>
                 <option value="live">正在展出</option>
                 <option value="soon">即将开幕</option>
+                <option value="closing">即将闭展</option>
+                <option value="today">今日演出</option>
                 <option value="permanent">常设展览</option>
                 <option value="past">已结束</option>
                 <option value="all">所有展期</option>
@@ -128,11 +281,12 @@
             >
             <button id="reset" class="text-button" hidden>清除筛选</button>
           </div>
-          <p id="result-count" class="count" aria-live="polite"></p>
         </div>
+        <div id="selection" hidden></div>
+        <div class="sr" role="status" id="feedback"></div>
         <div id="cards" class="cards"></div>
         <div class="more-wrap">
-          <button id="more" class="outline" hidden>查看更多 <span>↓</span></button>
+          <button id="more" class="outline" hidden>查看更多 <i data-icon="arrow-down"></i></button>
         </div>
         <noscript>请启用 JavaScript 来查看和筛选活动。</noscript>
       </section>
@@ -140,7 +294,7 @@
     <footer>
       <div class="wrap foot">
         <div>
-          <strong>沪上看展</strong>
+          <strong>沪上看展</strong> <span id="today"></span>
           <p>上海展览、话剧、音乐剧与歌剧指南</p>
         </div>
         <div>
@@ -154,7 +308,7 @@
     </footer>
     <dialog id="detail">
       <div class="dialog-inner">
-        <button class="close" aria-label="关闭详情" autofocus>×</button>
+        <button class="close" aria-label="关闭详情" data-icon="x" autofocus></button>
         <div id="detail-body"></div>
       </div>
     </dialog>

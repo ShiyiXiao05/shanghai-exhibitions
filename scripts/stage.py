@@ -3,7 +3,7 @@
 import re
 import json
 from datetime import date, datetime
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 from zoneinfo import ZoneInfo
 
 import requests
@@ -29,6 +29,24 @@ def get(session, url, **kwargs):
     return response
 
 
+def stage_image(source_name, *candidates, base=""):
+    for candidate in candidates:
+        if not isinstance(candidate, str) or not candidate.strip():
+            continue
+        try:
+            url = urljoin(base, candidate.strip())
+            parts = urlsplit(url)
+            if parts.scheme == "https" and parts.hostname:
+                return {"image": {"url": url, "credit": source_name}}
+        except ValueError:
+            continue
+    return {}
+
+
+def first_still(images, separator):
+    return images.split(separator, 1)[0] if isinstance(images, str) else None
+
+
 def stage_item(
     item_id,
     title,
@@ -41,6 +59,8 @@ def stage_item(
     end,
     sessions,
     hall="",
+    *pictures,
+    picture_base="",
 ):
     return dict(
         id=item_id,
@@ -57,6 +77,7 @@ def stage_item(
         start=start,
         end=end,
         sessions=sorted(set(sessions)),
+        **stage_image(source_name, *pictures, base=picture_base),
     )
 
 
@@ -131,6 +152,9 @@ def culture_square():
                 end,
                 sessions,
                 data.get("VC_VENUE_IDNAME") or "",
+                first_still(data.get("SCS_PC_LUNBO_YCJS_PIC"), ";"),
+                data.get("SCS_PC_YMXQ_PIC"),
+                picture_base="https://pic.shcstheatre.com/",
             )
         )
     return items
@@ -179,6 +203,8 @@ def oriental_arts():
                     day(show["productEndTime"]),
                     [],
                     place,
+                    show.get("productImg"),
+                    show.get("verticalPictureUrl"),
                 )
     # The public monthly calendar supplies actual curtain times, separately from the run dates.
     today = datetime.now(TZ).date()
@@ -308,6 +334,7 @@ def presenter_list(previous):
             end,
             [start] if start == end else [],
             hall,
+            data.get("posterUrl"),
         )
         if "剧院魅影" in title:
             item.update(
@@ -372,6 +399,10 @@ def grand_theatre():
             detail["endTime"][:10],
             sessions,
             detail.get("venueName") or "",
+            first_still(detail.get("posters1"), ","),
+            detail.get("horizontalPoster"),
+            detail.get("verticalPoster"),
+            detail.get("otherPoster"),
         )
         if "剧院魅影" in e["title"]:
             e.update(
