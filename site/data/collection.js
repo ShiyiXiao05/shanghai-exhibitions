@@ -1,6 +1,6 @@
 window.COLLECTION = {
   "culture-square": {
-    "checked": "2026-12-13",
+    "checked": "2026-12-14",
     "items": [
       {
         "address": "黄浦区复兴中路597号",
@@ -153,7 +153,7 @@ window.COLLECTION = {
     ]
   },
   "fotografiska": {
-    "checked": "2026-12-13",
+    "checked": "2026-12-14",
     "items": [
       {
         "address": "静安区光复路127号",
@@ -248,7 +248,7 @@ window.COLLECTION = {
     ]
   },
   "grand-stage": {
-    "checked": "2026-12-13",
+    "checked": "2026-12-14",
     "items": [
       {
         "address": "黄浦区人民大道300号",
@@ -345,7 +345,7 @@ window.COLLECTION = {
     ]
   },
   "oriental-arts": {
-    "checked": "2026-12-13",
+    "checked": "2026-12-14",
     "items": [
       {
         "address": "浦东新区丁香路425号",
@@ -368,6 +368,29 @@ window.COLLECTION = {
         "sourceName": "上海东方艺术中心",
         "start": "2026-12-19",
         "title": "濮存昕领衔主演 易卜生经典话剧《建筑大师》 首演二十周年纪念版",
+        "venue": "上海东方艺术中心"
+      },
+      {
+        "address": "浦东新区丁香路425号",
+        "art": "musical",
+        "category": "音乐剧",
+        "district": "浦东新区",
+        "end": "2027-02-20",
+        "hall": "上海东方艺术中心",
+        "id": "shoac-10135600",
+        "image": {
+          "credit": "上海东方艺术中心",
+          "url": "https://cdn.polyt.cn/jpg/2026-12-09/ed1f99e8addfad101f3b231db6c0ffac.jpg"
+        },
+        "kind": "stage",
+        "sessions": [
+          "2027-02-19 19:15",
+          "2027-02-20 19:15"
+        ],
+        "source": "https://www.shoac.com.cn/#/detail?projectId=1326553543274835968",
+        "sourceName": "上海东方艺术中心",
+        "start": "2027-02-19",
+        "title": "英国国家青年音乐剧团NYMT正式授权 中国青少年演绎 中文版音乐剧《我和我》",
         "venue": "上海东方艺术中心"
       },
       {
@@ -395,7 +418,7 @@ window.COLLECTION = {
     ]
   },
   "shanghai-east": {
-    "checked": "2026-12-13",
+    "checked": "2026-12-14",
     "items": [
       {
         "address": "浦东新区世纪大道1952号",
@@ -604,7 +627,7 @@ window.COLLECTION = {
     ]
   },
   "shanghai-specials": {
-    "checked": "2026-12-13",
+    "checked": "2026-12-14",
     "items": [
       {
         "address": "浦东新区世纪大道1952号",
@@ -666,7 +689,7 @@ window.COLLECTION = {
     ]
   },
   "smg-stage": {
-    "checked": "2026-12-13",
+    "checked": "2026-12-14",
     "items": [
       {
         "address": "上海市浦东新区高青西路777号",
@@ -708,7 +731,7 @@ window.COLLECTION = {
         "sessions": [],
         "source": "https://smg.culture.cn/content/69fd4fda8aa69e0001dd3328?showId=69fd4fda8aa69e0001dd3328",
         "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-13",
+        "start": "2026-12-15",
         "summary": "安德鲁·劳埃德·韦伯的音乐剧在上海大剧院上演。故事发生在巴黎歌剧院，年轻歌者克里斯汀与藏身剧院的魅影相遇。",
         "title": "原版音乐剧《剧院魅影》四十周年上海告别季",
         "venue": "上海大剧院"
@@ -876,28 +899,6 @@ window.COLLECTION = {
         "venue": "茉莉花剧场"
       },
       {
-        "address": "上海市静安区江宁路66号",
-        "art": "drama",
-        "category": "话剧",
-        "district": "静安区",
-        "end": "2026-12-13",
-        "hall": "",
-        "id": "smg-6af6d02fd69ddf00010e1747",
-        "image": {
-          "credit": "演际 · 上海文广演艺",
-          "url": "https://cdn.ticketmars.com/prod/external/img/20261113/6af6cf4d3699b7000161b130.jpg"
-        },
-        "kind": "stage",
-        "sessions": [
-          "2026-12-13"
-        ],
-        "source": "https://smg.culture.cn/content/6af6d02fd69ddf00010e1747?showId=6af6d02fd69ddf00010e1747",
-        "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-13",
-        "title": "话剧《吴越长歌》",
-        "venue": "美琪大戏院"
-      },
-      {
         "address": "上海市徐汇区安福路288号",
         "art": "drama",
         "category": "话剧",
@@ -1016,11 +1017,33 @@ window.COLLECTION = {
         "start": "2027-01-29",
         "title": "音乐话剧《倩女离魂·聂小倩》",
         "venue": "美琪大戏院"
+      },
+      {
+        "address": "上海市静安区江宁路66号",
+        "art": "drama",
+        "category": "话剧",
+        "district": "静安区",
+        "end": "2026-12-13",
+        "hall": "",
+        "id": "smg-6af6d02fd69ddf00010e1747",
+        "image": {
+          "credit": "演际 · 上海文广演艺",
+          "url": "https://cdn.ticketmars.com/prod/external/img/20261113/6af6cf4d3699b7000161b130.jpg"
+        },
+        "kind": "stage",
+        "sessions": [
+          "2026-12-13"
+        ],
+        "source": "https://smg.culture.cn/content/6af6d02fd69ddf00010e1747?showId=6af6d02fd69ddf00010e1747",
+        "sourceName": "演际 · 上海文广演艺",
+        "start": "2026-12-13",
+        "title": "话剧《吴越长歌》",
+        "venue": "美琪大戏院"
       }
     ]
   },
   "west-bund": {
-    "checked": "2026-12-13",
+    "checked": "2026-12-14",
     "items": [
       {
         "address": "徐汇区龙腾大道2600号",
@@ -1039,6 +1062,25 @@ window.COLLECTION = {
         "start": "2026-09-24",
         "summary": "从早期算法绘图到数字装置，近180件作品与档案串起艺术家和计算机共同创作的历史。",
         "title": "计算万千世界",
+        "venue": "西岸美术馆"
+      },
+      {
+        "address": "徐汇区龙腾大道2600号",
+        "art": "studio",
+        "category": "当代艺术",
+        "district": "徐汇区",
+        "end": "2028-05-14",
+        "hall": "展厅1&2",
+        "id": "1852-event-imagine-reality",
+        "image": {
+          "credit": "西岸美术馆",
+          "url": "https://westbundmuseum-storage.event-lightning.com/OFFICIAL-WEBSITE/2026-12/%E4%B8%BB%E8%A7%86%E8%A7%89%E4%BD%9C%E5%93%81%E5%9B%BE-rEkiP6-weGeP7.jpg?x-oss-process=image/resize,m_fill,limit_0,w_600,h_400/quality,q_95&itok=iXqrz3VM"
+        },
+        "source": "https://wbmshanghai.com/zh-hans/exhibition/1852-event-imagine-reality",
+        "sourceName": "西岸美术馆",
+        "start": "2026-12-18",
+        "summary": "",
+        "title": "想象现实",
         "venue": "西岸美术馆"
       }
     ]
