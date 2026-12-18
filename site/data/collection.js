@@ -1,6 +1,6 @@
 window.COLLECTION = {
   "culture-square": {
-    "checked": "2026-12-17",
+    "checked": "2026-12-18",
     "items": [
       {
         "address": "黄浦区复兴中路597号",
@@ -153,7 +153,7 @@ window.COLLECTION = {
     ]
   },
   "fotografiska": {
-    "checked": "2026-12-17",
+    "checked": "2026-12-18",
     "items": [
       {
         "address": "静安区光复路127号",
@@ -248,7 +248,7 @@ window.COLLECTION = {
     ]
   },
   "grand-stage": {
-    "checked": "2026-12-17",
+    "checked": "2026-12-18",
     "items": [
       {
         "address": "黄浦区人民大道300号",
@@ -345,7 +345,7 @@ window.COLLECTION = {
     ]
   },
   "oriental-arts": {
-    "checked": "2026-12-17",
+    "checked": "2026-12-18",
     "items": [
       {
         "address": "浦东新区丁香路425号",
@@ -418,7 +418,7 @@ window.COLLECTION = {
     ]
   },
   "shanghai-east": {
-    "checked": "2026-12-17",
+    "checked": "2026-12-18",
     "items": [
       {
         "address": "浦东新区世纪大道1952号",
@@ -627,7 +627,7 @@ window.COLLECTION = {
     ]
   },
   "shanghai-specials": {
-    "checked": "2026-12-17",
+    "checked": "2026-12-18",
     "items": [
       {
         "address": "浦东新区世纪大道1952号",
@@ -689,7 +689,7 @@ window.COLLECTION = {
     ]
   },
   "smg-stage": {
-    "checked": "2026-12-17",
+    "checked": "2026-12-18",
     "items": [
       {
         "address": "上海市浦东新区高青西路777号",
@@ -707,7 +707,7 @@ window.COLLECTION = {
         "sessions": [],
         "source": "https://smg.culture.cn/content/69eb3248ef262200014ec9c4?showId=69eb3248ef262200014ec9c4",
         "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-17",
+        "start": "2026-12-18",
         "title": "音乐剧《梦断花都》（根据电影《红磨坊》改编） Moulin Rouge! The Musical",
         "venue": "前滩31演艺中心"
       },
@@ -731,7 +731,7 @@ window.COLLECTION = {
         "sessions": [],
         "source": "https://smg.culture.cn/content/69fd4fda8aa69e0001dd3328?showId=69fd4fda8aa69e0001dd3328",
         "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-17",
+        "start": "2026-12-18",
         "summary": "安德鲁·劳埃德·韦伯的音乐剧在上海大剧院上演。故事发生在巴黎歌剧院，年轻歌者克里斯汀与藏身剧院的魅影相遇。",
         "title": "原版音乐剧《剧院魅影》四十周年上海告别季",
         "venue": "上海大剧院"
@@ -772,7 +772,7 @@ window.COLLECTION = {
         "sessions": [],
         "source": "https://smg.culture.cn/content/6ac9d2ff4cc0c8000196ba67?showId=6ac9d2ff4cc0c8000196ba67",
         "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-17",
+        "start": "2026-12-18",
         "title": "英文原版话剧《肖申克的救赎》",
         "venue": "美琪大戏院"
       },
@@ -792,7 +792,7 @@ window.COLLECTION = {
         "sessions": [],
         "source": "https://smg.culture.cn/content/6acdd7e807f8d20001cdebe5?showId=6acdd7e807f8d20001cdebe5",
         "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-17",
+        "start": "2026-12-18",
         "title": "李霖霏X黎梦鸽双女主主演悬疑暗黑爆笑喜剧《杀手桂香》",
         "venue": "上海话剧艺术中心"
       },
@@ -1019,6 +1019,26 @@ window.COLLECTION = {
         "venue": "美琪大戏院"
       },
       {
+        "address": "上海市黄浦区北海路247号",
+        "art": "musical",
+        "category": "音乐剧",
+        "district": "黄浦区",
+        "end": "2027-02-28",
+        "hall": "",
+        "id": "smg-6b237db47dbc9400015f8983",
+        "image": {
+          "credit": "演际 · 上海文广演艺",
+          "url": "https://static.caiyicloud.com/prod/external/img/20261217/6b237dc07bc6d90001402eeb.jpg"
+        },
+        "kind": "stage",
+        "sessions": [],
+        "source": "https://smg.culture.cn/content/6b237db47dbc9400015f8983?showId=6b237db47dbc9400015f8983",
+        "sourceName": "演际 · 上海文广演艺",
+        "start": "2027-02-20",
+        "title": "音乐剧《堕落天使》",
+        "venue": "茉莉花剧场"
+      },
+      {
         "address": "上海市静安区江宁路66号",
         "art": "drama",
         "category": "话剧",
@@ -1043,7 +1063,7 @@ window.COLLECTION = {
     ]
   },
   "west-bund": {
-    "checked": "2026-12-17",
+    "checked": "2026-12-18",
     "items": [
       {
         "address": "徐汇区龙腾大道2600号",
