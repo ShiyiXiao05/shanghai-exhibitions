@@ -1,6 +1,6 @@
 window.COLLECTION = {
   "culture-square": {
-    "checked": "2026-12-18",
+    "checked": "2026-12-19",
     "items": [
       {
         "address": "黄浦区复兴中路597号",
@@ -153,7 +153,7 @@ window.COLLECTION = {
     ]
   },
   "fotografiska": {
-    "checked": "2026-12-18",
+    "checked": "2026-12-19",
     "items": [
       {
         "address": "静安区光复路127号",
@@ -248,7 +248,7 @@ window.COLLECTION = {
     ]
   },
   "grand-stage": {
-    "checked": "2026-12-18",
+    "checked": "2026-12-19",
     "items": [
       {
         "address": "黄浦区人民大道300号",
@@ -345,7 +345,7 @@ window.COLLECTION = {
     ]
   },
   "oriental-arts": {
-    "checked": "2026-12-18",
+    "checked": "2026-12-19",
     "items": [
       {
         "address": "浦东新区丁香路425号",
@@ -418,7 +418,7 @@ window.COLLECTION = {
     ]
   },
   "shanghai-east": {
-    "checked": "2026-12-18",
+    "checked": "2026-12-19",
     "items": [
       {
         "address": "浦东新区世纪大道1952号",
@@ -452,40 +452,6 @@ window.COLLECTION = {
         "sourceName": "上海博物馆",
         "summary": "",
         "title": "中国古代雕塑馆",
-        "venue": "上海博物馆东馆"
-      },
-      {
-        "address": "浦东新区世纪大道1952号",
-        "art": "ink",
-        "category": "绘画书法",
-        "district": "浦东新区",
-        "id": "RI00004030",
-        "image": {
-          "credit": "上海博物馆",
-          "url": "https://www.shanghaimuseum.net/mu/upload/202312/d3b8ffa3-2685-453f-a671-53d70f41fe34.jpg"
-        },
-        "permanent": true,
-        "source": "https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/RI00004030",
-        "sourceName": "上海博物馆",
-        "summary": "",
-        "title": "中国历代书法馆",
-        "venue": "上海博物馆东馆"
-      },
-      {
-        "address": "浦东新区世纪大道1952号",
-        "art": "ink",
-        "category": "绘画书法",
-        "district": "浦东新区",
-        "id": "RI00004035",
-        "image": {
-          "credit": "上海博物馆",
-          "url": "https://www.shanghaimuseum.net/mu/upload/202311/3cbc2c0b-1dd0-4988-861d-1beba57a8e4a.jpg"
-        },
-        "permanent": true,
-        "source": "https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/RI00004035",
-        "sourceName": "上海博物馆",
-        "summary": "",
-        "title": "中国历代绘画馆",
         "venue": "上海博物馆东馆"
       },
       {
@@ -627,8 +593,27 @@ window.COLLECTION = {
     ]
   },
   "shanghai-specials": {
-    "checked": "2026-12-18",
+    "checked": "2026-12-19",
     "items": [
+      {
+        "address": "浦东新区世纪大道1952号",
+        "art": "archaeology",
+        "category": "文物考古",
+        "district": "浦东新区",
+        "end": "2027-03-22",
+        "hall": "上海博物馆东馆二楼中国历代书画馆",
+        "id": "E00004255",
+        "image": {
+          "credit": "上海博物馆",
+          "url": "https://www.shanghaimuseum.net/mu/upload/202612/ec204a82-d701-408f-b29f-a9d9e6f34247.jpg"
+        },
+        "source": "https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/E00004255",
+        "sourceName": "上海博物馆",
+        "start": "2026-12-19",
+        "summary": "",
+        "title": "大音希声——八大山人诞辰四百周年书画艺术大展",
+        "venue": "上海博物馆东馆"
+      },
       {
         "address": "浦东新区世纪大道1952号",
         "art": "jewel",
@@ -689,7 +674,7 @@ window.COLLECTION = {
     ]
   },
   "smg-stage": {
-    "checked": "2026-12-18",
+    "checked": "2026-12-19",
     "items": [
       {
         "address": "上海市浦东新区高青西路777号",
@@ -707,7 +692,7 @@ window.COLLECTION = {
         "sessions": [],
         "source": "https://smg.culture.cn/content/69eb3248ef262200014ec9c4?showId=69eb3248ef262200014ec9c4",
         "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-18",
+        "start": "2026-12-19",
         "title": "音乐剧《梦断花都》（根据电影《红磨坊》改编） Moulin Rouge! The Musical",
         "venue": "前滩31演艺中心"
       },
@@ -731,7 +716,7 @@ window.COLLECTION = {
         "sessions": [],
         "source": "https://smg.culture.cn/content/69fd4fda8aa69e0001dd3328?showId=69fd4fda8aa69e0001dd3328",
         "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-18",
+        "start": "2026-12-19",
         "summary": "安德鲁·劳埃德·韦伯的音乐剧在上海大剧院上演。故事发生在巴黎歌剧院，年轻歌者克里斯汀与藏身剧院的魅影相遇。",
         "title": "原版音乐剧《剧院魅影》四十周年上海告别季",
         "venue": "上海大剧院"
@@ -772,7 +757,7 @@ window.COLLECTION = {
         "sessions": [],
         "source": "https://smg.culture.cn/content/6ac9d2ff4cc0c8000196ba67?showId=6ac9d2ff4cc0c8000196ba67",
         "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-18",
+        "start": "2026-12-19",
         "title": "英文原版话剧《肖申克的救赎》",
         "venue": "美琪大戏院"
       },
@@ -792,7 +777,7 @@ window.COLLECTION = {
         "sessions": [],
         "source": "https://smg.culture.cn/content/6acdd7e807f8d20001cdebe5?showId=6acdd7e807f8d20001cdebe5",
         "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-18",
+        "start": "2026-12-19",
         "title": "李霖霏X黎梦鸽双女主主演悬疑暗黑爆笑喜剧《杀手桂香》",
         "venue": "上海话剧艺术中心"
       },
@@ -948,7 +933,7 @@ window.COLLECTION = {
         "id": "smg-6b06a69046ac4700017fa292",
         "image": {
           "credit": "演际 · 上海文广演艺",
-          "url": "https://cdn.ticketmars.com/prod/external/img/20261125/6b06a4c84b5258000199b51e.jpg"
+          "url": "https://static.caiyicloud.com/image/PROD/dZL7AjlSxl18/20261218_11/17975869505365332.jpeg"
         },
         "kind": "stage",
         "sessions": [],
@@ -1063,7 +1048,7 @@ window.COLLECTION = {
     ]
   },
   "west-bund": {
-    "checked": "2026-12-18",
+    "checked": "2026-12-19",
     "items": [
       {
         "address": "徐汇区龙腾大道2600号",
