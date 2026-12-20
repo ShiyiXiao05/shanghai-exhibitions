@@ -1,6 +1,6 @@
 window.COLLECTION = {
   "culture-square": {
-    "checked": "2026-12-19",
+    "checked": "2026-12-20",
     "items": [
       {
         "address": "黄浦区复兴中路597号",
@@ -153,7 +153,7 @@ window.COLLECTION = {
     ]
   },
   "fotografiska": {
-    "checked": "2026-12-19",
+    "checked": "2026-12-20",
     "items": [
       {
         "address": "静安区光复路127号",
@@ -248,7 +248,7 @@ window.COLLECTION = {
     ]
   },
   "grand-stage": {
-    "checked": "2026-12-19",
+    "checked": "2026-12-20",
     "items": [
       {
         "address": "黄浦区人民大道300号",
@@ -345,7 +345,7 @@ window.COLLECTION = {
     ]
   },
   "oriental-arts": {
-    "checked": "2026-12-19",
+    "checked": "2026-12-20",
     "items": [
       {
         "address": "浦东新区丁香路425号",
@@ -418,7 +418,7 @@ window.COLLECTION = {
     ]
   },
   "shanghai-east": {
-    "checked": "2026-12-19",
+    "checked": "2026-12-20",
     "items": [
       {
         "address": "浦东新区世纪大道1952号",
@@ -452,6 +452,40 @@ window.COLLECTION = {
         "sourceName": "上海博物馆",
         "summary": "",
         "title": "中国古代雕塑馆",
+        "venue": "上海博物馆东馆"
+      },
+      {
+        "address": "浦东新区世纪大道1952号",
+        "art": "ink",
+        "category": "绘画书法",
+        "district": "浦东新区",
+        "id": "RI00004030",
+        "image": {
+          "credit": "上海博物馆",
+          "url": "https://www.shanghaimuseum.net/mu/upload/202312/d3b8ffa3-2685-453f-a671-53d70f41fe34.jpg"
+        },
+        "permanent": true,
+        "source": "https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/RI00004030",
+        "sourceName": "上海博物馆",
+        "summary": "",
+        "title": "中国历代书法馆",
+        "venue": "上海博物馆东馆"
+      },
+      {
+        "address": "浦东新区世纪大道1952号",
+        "art": "ink",
+        "category": "绘画书法",
+        "district": "浦东新区",
+        "id": "RI00004035",
+        "image": {
+          "credit": "上海博物馆",
+          "url": "https://www.shanghaimuseum.net/mu/upload/202311/3cbc2c0b-1dd0-4988-861d-1beba57a8e4a.jpg"
+        },
+        "permanent": true,
+        "source": "https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/RI00004035",
+        "sourceName": "上海博物馆",
+        "summary": "",
+        "title": "中国历代绘画馆",
         "venue": "上海博物馆东馆"
       },
       {
@@ -593,7 +627,7 @@ window.COLLECTION = {
     ]
   },
   "shanghai-specials": {
-    "checked": "2026-12-19",
+    "checked": "2026-12-20",
     "items": [
       {
         "address": "浦东新区世纪大道1952号",
@@ -1048,7 +1082,7 @@ window.COLLECTION = {
     ]
   },
   "west-bund": {
-    "checked": "2026-12-19",
+    "checked": "2026-12-20",
     "items": [
       {
         "address": "徐汇区龙腾大道2600号",
