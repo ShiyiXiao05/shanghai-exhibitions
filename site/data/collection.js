@@ -1,36 +1,7 @@
 window.COLLECTION = {
   "culture-square": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-21",
     "items": [
-      {
-        "address": "黄浦区复兴中路597号",
-        "art": "musical",
-        "category": "音乐剧",
-        "district": "黄浦区",
-        "end": "2026-12-20",
-        "hall": "主剧场",
-        "id": "square-42032",
-        "image": {
-          "credit": "上海文化广场",
-          "url": "https://pic.shcstheatre.com/upload/program/1920x696/134297098718770897_70.jpg"
-        },
-        "kind": "stage",
-        "sessions": [
-          "2026-12-12 19:30",
-          "2026-12-13 19:30",
-          "2026-12-15 19:30",
-          "2026-12-16 19:30",
-          "2026-12-17 19:30",
-          "2026-12-18 19:30",
-          "2026-12-19 19:30",
-          "2026-12-20 14:00"
-        ],
-        "source": "https://www.shcstheatre.com/Program/ProgramDetails.aspx?headtype=YanChu&ARTICLE_ID=42032&id=42032",
-        "sourceName": "上海文化广场",
-        "start": "2026-12-12",
-        "title": "德语原版音乐剧《爱因斯坦：时间相对论》",
-        "venue": "上海文化广场"
-      },
       {
         "address": "黄浦区复兴中路597号",
         "art": "musical",
@@ -149,11 +120,40 @@ window.COLLECTION = {
         "start": "2027-01-16",
         "title": "俄语原版音乐剧《最后的试炼》",
         "venue": "上海文化广场"
+      },
+      {
+        "address": "黄浦区复兴中路597号",
+        "art": "musical",
+        "category": "音乐剧",
+        "district": "黄浦区",
+        "end": "2026-12-20",
+        "hall": "主剧场",
+        "id": "square-42032",
+        "image": {
+          "credit": "上海文化广场",
+          "url": "https://pic.shcstheatre.com/upload/program/1920x696/134297098718770897_70.jpg"
+        },
+        "kind": "stage",
+        "sessions": [
+          "2026-12-12 19:30",
+          "2026-12-13 19:30",
+          "2026-12-15 19:30",
+          "2026-12-16 19:30",
+          "2026-12-17 19:30",
+          "2026-12-18 19:30",
+          "2026-12-19 19:30",
+          "2026-12-20 14:00"
+        ],
+        "source": "https://www.shcstheatre.com/Program/ProgramDetails.aspx?headtype=YanChu&ARTICLE_ID=42032&id=42032",
+        "sourceName": "上海文化广场",
+        "start": "2026-12-12",
+        "title": "德语原版音乐剧《爱因斯坦：时间相对论》",
+        "venue": "上海文化广场"
       }
     ]
   },
   "fotografiska": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-21",
     "items": [
       {
         "address": "静安区光复路127号",
@@ -248,7 +248,7 @@ window.COLLECTION = {
     ]
   },
   "grand-stage": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-21",
     "items": [
       {
         "address": "黄浦区人民大道300号",
@@ -345,31 +345,8 @@ window.COLLECTION = {
     ]
   },
   "oriental-arts": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-21",
     "items": [
-      {
-        "address": "浦东新区丁香路425号",
-        "art": "drama",
-        "category": "话剧",
-        "district": "浦东新区",
-        "end": "2026-12-20",
-        "hall": "上海东方艺术中心",
-        "id": "shoac-10125700",
-        "image": {
-          "credit": "上海东方艺术中心",
-          "url": "https://cdn.polyt.cn/jpg/2026-11-17/64f66d6a2b8da75b58f5ad37a6e0811f.jpg"
-        },
-        "kind": "stage",
-        "sessions": [
-          "2026-12-19 19:15",
-          "2026-12-20 14:00"
-        ],
-        "source": "https://www.shoac.com.cn/#/detail?projectId=1325110868272799744",
-        "sourceName": "上海东方艺术中心",
-        "start": "2026-12-19",
-        "title": "濮存昕领衔主演 易卜生经典话剧《建筑大师》 首演二十周年纪念版",
-        "venue": "上海东方艺术中心"
-      },
       {
         "address": "浦东新区丁香路425号",
         "art": "musical",
@@ -398,6 +375,29 @@ window.COLLECTION = {
         "art": "drama",
         "category": "话剧",
         "district": "浦东新区",
+        "end": "2026-12-20",
+        "hall": "上海东方艺术中心",
+        "id": "shoac-10125700",
+        "image": {
+          "credit": "上海东方艺术中心",
+          "url": "https://cdn.polyt.cn/jpg/2026-11-17/64f66d6a2b8da75b58f5ad37a6e0811f.jpg"
+        },
+        "kind": "stage",
+        "sessions": [
+          "2026-12-19 19:15",
+          "2026-12-20 14:00"
+        ],
+        "source": "https://www.shoac.com.cn/#/detail?projectId=1325110868272799744",
+        "sourceName": "上海东方艺术中心",
+        "start": "2026-12-19",
+        "title": "濮存昕领衔主演 易卜生经典话剧《建筑大师》 首演二十周年纪念版",
+        "venue": "上海东方艺术中心"
+      },
+      {
+        "address": "浦东新区丁香路425号",
+        "art": "drama",
+        "category": "话剧",
+        "district": "浦东新区",
         "end": "2026-12-13",
         "hall": "上海东方艺术中心",
         "id": "shoac-9724700",
@@ -418,7 +418,7 @@ window.COLLECTION = {
     ]
   },
   "shanghai-east": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-21",
     "items": [
       {
         "address": "浦东新区世纪大道1952号",
@@ -627,7 +627,7 @@ window.COLLECTION = {
     ]
   },
   "shanghai-specials": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-21",
     "items": [
       {
         "address": "浦东新区世纪大道1952号",
@@ -708,7 +708,7 @@ window.COLLECTION = {
     ]
   },
   "smg-stage": {
-    "checked": "2026-12-19",
+    "checked": "2026-12-21",
     "items": [
       {
         "address": "上海市浦东新区高青西路777号",
@@ -726,7 +726,7 @@ window.COLLECTION = {
         "sessions": [],
         "source": "https://smg.culture.cn/content/69eb3248ef262200014ec9c4?showId=69eb3248ef262200014ec9c4",
         "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-19",
+        "start": "2026-12-22",
         "title": "音乐剧《梦断花都》（根据电影《红磨坊》改编） Moulin Rouge! The Musical",
         "venue": "前滩31演艺中心"
       },
@@ -750,7 +750,7 @@ window.COLLECTION = {
         "sessions": [],
         "source": "https://smg.culture.cn/content/69fd4fda8aa69e0001dd3328?showId=69fd4fda8aa69e0001dd3328",
         "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-19",
+        "start": "2026-12-22",
         "summary": "安德鲁·劳埃德·韦伯的音乐剧在上海大剧院上演。故事发生在巴黎歌剧院，年轻歌者克里斯汀与藏身剧院的魅影相遇。",
         "title": "原版音乐剧《剧院魅影》四十周年上海告别季",
         "venue": "上海大剧院"
@@ -774,46 +774,6 @@ window.COLLECTION = {
         "start": "2026-12-30",
         "title": "法语原版音乐剧《莫里哀》",
         "venue": "上海文化广场"
-      },
-      {
-        "address": "上海市静安区江宁路66号",
-        "art": "drama",
-        "category": "话剧",
-        "district": "静安区",
-        "end": "2026-12-20",
-        "hall": "含乐池",
-        "id": "smg-6ac9d2ff4cc0c8000196ba67",
-        "image": {
-          "credit": "演际 · 上海文广演艺",
-          "url": "https://cdn.ticketmars.com/prod/external/img/20261010/6ac9cb31cab4fc000151f859.jpg"
-        },
-        "kind": "stage",
-        "sessions": [],
-        "source": "https://smg.culture.cn/content/6ac9d2ff4cc0c8000196ba67?showId=6ac9d2ff4cc0c8000196ba67",
-        "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-19",
-        "title": "英文原版话剧《肖申克的救赎》",
-        "venue": "美琪大戏院"
-      },
-      {
-        "address": "上海市徐汇区安福路288号",
-        "art": "drama",
-        "category": "话剧",
-        "district": "徐汇区",
-        "end": "2026-12-20",
-        "hall": "D6空间",
-        "id": "smg-6acdd7e807f8d20001cdebe5",
-        "image": {
-          "credit": "演际 · 上海文广演艺",
-          "url": "https://cdn.ticketmars.com/prod/external/img/20261013/6acdd773d44702000136bdd4.jpg"
-        },
-        "kind": "stage",
-        "sessions": [],
-        "source": "https://smg.culture.cn/content/6acdd7e807f8d20001cdebe5?showId=6acdd7e807f8d20001cdebe5",
-        "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-19",
-        "title": "李霖霏X黎梦鸽双女主主演悬疑暗黑爆笑喜剧《杀手桂香》",
-        "venue": "上海话剧艺术中心"
       },
       {
         "address": "上海市静安区江宁路66号",
@@ -1062,6 +1022,46 @@ window.COLLECTION = {
         "art": "drama",
         "category": "话剧",
         "district": "静安区",
+        "end": "2026-12-20",
+        "hall": "含乐池",
+        "id": "smg-6ac9d2ff4cc0c8000196ba67",
+        "image": {
+          "credit": "演际 · 上海文广演艺",
+          "url": "https://cdn.ticketmars.com/prod/external/img/20261010/6ac9cb31cab4fc000151f859.jpg"
+        },
+        "kind": "stage",
+        "sessions": [],
+        "source": "https://smg.culture.cn/content/6ac9d2ff4cc0c8000196ba67?showId=6ac9d2ff4cc0c8000196ba67",
+        "sourceName": "演际 · 上海文广演艺",
+        "start": "2026-12-19",
+        "title": "英文原版话剧《肖申克的救赎》",
+        "venue": "美琪大戏院"
+      },
+      {
+        "address": "上海市徐汇区安福路288号",
+        "art": "drama",
+        "category": "话剧",
+        "district": "徐汇区",
+        "end": "2026-12-20",
+        "hall": "D6空间",
+        "id": "smg-6acdd7e807f8d20001cdebe5",
+        "image": {
+          "credit": "演际 · 上海文广演艺",
+          "url": "https://cdn.ticketmars.com/prod/external/img/20261013/6acdd773d44702000136bdd4.jpg"
+        },
+        "kind": "stage",
+        "sessions": [],
+        "source": "https://smg.culture.cn/content/6acdd7e807f8d20001cdebe5?showId=6acdd7e807f8d20001cdebe5",
+        "sourceName": "演际 · 上海文广演艺",
+        "start": "2026-12-19",
+        "title": "李霖霏X黎梦鸽双女主主演悬疑暗黑爆笑喜剧《杀手桂香》",
+        "venue": "上海话剧艺术中心"
+      },
+      {
+        "address": "上海市静安区江宁路66号",
+        "art": "drama",
+        "category": "话剧",
+        "district": "静安区",
         "end": "2026-12-13",
         "hall": "",
         "id": "smg-6af6d02fd69ddf00010e1747",
@@ -1082,7 +1082,7 @@ window.COLLECTION = {
     ]
   },
   "west-bund": {
-    "checked": "2026-12-20",
+    "checked": "2026-12-21",
     "items": [
       {
         "address": "徐汇区龙腾大道2600号",
