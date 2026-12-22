@@ -1,6 +1,6 @@
 window.COLLECTION = {
   "culture-square": {
-    "checked": "2026-12-21",
+    "checked": "2026-12-22",
     "items": [
       {
         "address": "黄浦区复兴中路597号",
@@ -153,7 +153,7 @@ window.COLLECTION = {
     ]
   },
   "fotografiska": {
-    "checked": "2026-12-21",
+    "checked": "2026-12-22",
     "items": [
       {
         "address": "静安区光复路127号",
@@ -248,7 +248,7 @@ window.COLLECTION = {
     ]
   },
   "grand-stage": {
-    "checked": "2026-12-21",
+    "checked": "2026-12-22",
     "items": [
       {
         "address": "黄浦区人民大道300号",
@@ -345,7 +345,7 @@ window.COLLECTION = {
     ]
   },
   "oriental-arts": {
-    "checked": "2026-12-21",
+    "checked": "2026-12-22",
     "items": [
       {
         "address": "浦东新区丁香路425号",
@@ -418,7 +418,7 @@ window.COLLECTION = {
     ]
   },
   "shanghai-east": {
-    "checked": "2026-12-21",
+    "checked": "2026-12-22",
     "items": [
       {
         "address": "浦东新区世纪大道1952号",
@@ -592,23 +592,6 @@ window.COLLECTION = {
       },
       {
         "address": "浦东新区世纪大道1952号",
-        "art": "ink",
-        "category": "绘画书法",
-        "district": "浦东新区",
-        "id": "RI00004039",
-        "image": {
-          "credit": "上海博物馆",
-          "url": "https://www.shanghaimuseum.net/mu/upload/202312/c5ebc5de-8b8e-4bf5-80c2-fdcfdba92317.jpg"
-        },
-        "permanent": true,
-        "source": "https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/RI00004039",
-        "sourceName": "上海博物馆",
-        "summary": "",
-        "title": "赵朴初书法艺术馆",
-        "venue": "上海博物馆东馆"
-      },
-      {
-        "address": "浦东新区世纪大道1952号",
         "art": "archaeology",
         "category": "文物考古",
         "district": "浦东新区",
@@ -627,7 +610,7 @@ window.COLLECTION = {
     ]
   },
   "shanghai-specials": {
-    "checked": "2026-12-21",
+    "checked": "2026-12-22",
     "items": [
       {
         "address": "浦东新区世纪大道1952号",
@@ -708,7 +691,7 @@ window.COLLECTION = {
     ]
   },
   "smg-stage": {
-    "checked": "2026-12-21",
+    "checked": "2026-12-22",
     "items": [
       {
         "address": "上海市浦东新区高青西路777号",
@@ -833,7 +816,7 @@ window.COLLECTION = {
         "sessions": [],
         "source": "https://smg.culture.cn/content/6ad835080ba9dd0001cd3974?showId=6ad835080ba9dd0001cd3974",
         "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-21",
+        "start": "2026-12-22",
         "title": "《假凤虚凰》The Barber Takes a Wife",
         "venue": "上海话剧艺术中心"
       },
@@ -1082,7 +1065,7 @@ window.COLLECTION = {
     ]
   },
   "west-bund": {
-    "checked": "2026-12-21",
+    "checked": "2026-12-22",
     "items": [
       {
         "address": "徐汇区龙腾大道2600号",
