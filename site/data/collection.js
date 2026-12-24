@@ -1,6 +1,6 @@
 window.COLLECTION = {
   "culture-square": {
-    "checked": "2026-12-23",
+    "checked": "2026-12-24",
     "items": [
       {
         "address": "黄浦区复兴中路597号",
@@ -126,6 +126,33 @@ window.COLLECTION = {
         "art": "musical",
         "category": "音乐剧",
         "district": "黄浦区",
+        "end": "2027-03-04",
+        "hall": "主剧场",
+        "id": "square-42383",
+        "image": {
+          "credit": "上海文化广场",
+          "url": "https://pic.shcstheatre.com/upload/program/1920x696/134423152547747596_70.jpg"
+        },
+        "kind": "stage",
+        "sessions": [
+          "2027-03-04 19:30",
+          "2027-03-05 19:30",
+          "2027-03-06 14:00",
+          "2027-03-06 19:30",
+          "2027-03-07 14:00",
+          "2027-03-07 19:30"
+        ],
+        "source": "https://www.shcstheatre.com/Program/ProgramDetails.aspx?headtype=YanChu&ARTICLE_ID=42383&id=42383",
+        "sourceName": "上海文化广场",
+        "start": "2027-03-04",
+        "title": "音乐剧《粉丝来信》中文版",
+        "venue": "上海文化广场"
+      },
+      {
+        "address": "黄浦区复兴中路597号",
+        "art": "musical",
+        "category": "音乐剧",
+        "district": "黄浦区",
         "end": "2026-12-20",
         "hall": "主剧场",
         "id": "square-42032",
@@ -153,7 +180,7 @@ window.COLLECTION = {
     ]
   },
   "fotografiska": {
-    "checked": "2026-12-23",
+    "checked": "2026-12-24",
     "items": [
       {
         "address": "静安区光复路127号",
@@ -248,7 +275,7 @@ window.COLLECTION = {
     ]
   },
   "grand-stage": {
-    "checked": "2026-12-23",
+    "checked": "2026-12-24",
     "items": [
       {
         "address": "黄浦区人民大道300号",
@@ -345,7 +372,7 @@ window.COLLECTION = {
     ]
   },
   "oriental-arts": {
-    "checked": "2026-12-23",
+    "checked": "2026-12-24",
     "items": [
       {
         "address": "浦东新区丁香路425号",
@@ -418,7 +445,7 @@ window.COLLECTION = {
     ]
   },
   "shanghai-east": {
-    "checked": "2026-12-23",
+    "checked": "2026-12-24",
     "items": [
       {
         "address": "浦东新区世纪大道1952号",
@@ -612,6 +639,23 @@ window.COLLECTION = {
         "art": "archaeology",
         "category": "文物考古",
         "district": "浦东新区",
+        "id": "RI00004037",
+        "image": {
+          "credit": "上海博物馆",
+          "url": "https://www.shanghaimuseum.net/mu/upload/202312/6905c33a-023c-4021-8966-0db788e1b2ac.jpg"
+        },
+        "permanent": true,
+        "source": "https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/RI00004037",
+        "sourceName": "上海博物馆",
+        "summary": "",
+        "title": "诗心造物——江南工艺的世界",
+        "venue": "上海博物馆东馆"
+      },
+      {
+        "address": "浦东新区世纪大道1952号",
+        "art": "archaeology",
+        "category": "文物考古",
+        "district": "浦东新区",
         "id": "RI00004038",
         "image": {
           "credit": "上海博物馆",
@@ -627,7 +671,7 @@ window.COLLECTION = {
     ]
   },
   "shanghai-specials": {
-    "checked": "2026-12-23",
+    "checked": "2026-12-24",
     "items": [
       {
         "address": "浦东新区世纪大道1952号",
@@ -727,7 +771,7 @@ window.COLLECTION = {
     ]
   },
   "smg-stage": {
-    "checked": "2026-12-23",
+    "checked": "2026-12-24",
     "items": [
       {
         "address": "上海市浦东新区高青西路777号",
@@ -745,7 +789,7 @@ window.COLLECTION = {
         "sessions": [],
         "source": "https://smg.culture.cn/content/69eb3248ef262200014ec9c4?showId=69eb3248ef262200014ec9c4",
         "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-23",
+        "start": "2026-12-24",
         "title": "音乐剧《梦断花都》（根据电影《红磨坊》改编） Moulin Rouge! The Musical",
         "venue": "前滩31演艺中心"
       },
@@ -769,7 +813,7 @@ window.COLLECTION = {
         "sessions": [],
         "source": "https://smg.culture.cn/content/69fd4fda8aa69e0001dd3328?showId=69fd4fda8aa69e0001dd3328",
         "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-23",
+        "start": "2026-12-24",
         "summary": "安德鲁·劳埃德·韦伯的音乐剧在上海大剧院上演。故事发生在巴黎歌剧院，年轻歌者克里斯汀与藏身剧院的魅影相遇。",
         "title": "原版音乐剧《剧院魅影》四十周年上海告别季",
         "venue": "上海大剧院"
@@ -793,28 +837,6 @@ window.COLLECTION = {
         "start": "2026-12-30",
         "title": "法语原版音乐剧《莫里哀》",
         "venue": "上海文化广场"
-      },
-      {
-        "address": "上海市静安区江宁路66号",
-        "art": "drama",
-        "category": "话剧",
-        "district": "静安区",
-        "end": "2026-12-23",
-        "hall": "",
-        "id": "smg-6acf0f9f4d9b110001d90d7d",
-        "image": {
-          "credit": "演际 · 上海文广演艺",
-          "url": "https://cdn.ticketmars.com/prod/external/img/20261014/6acefc0f3d34000001e54b5c.jpg"
-        },
-        "kind": "stage",
-        "sessions": [
-          "2026-12-23"
-        ],
-        "source": "https://smg.culture.cn/content/6acf0f9f4d9b110001d90d7d?showId=6acf0f9f4d9b110001d90d7d",
-        "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-23",
-        "title": "原创话剧《金剑啸》",
-        "venue": "美琪大戏院"
       },
       {
         "address": "上海市黄浦区复兴中路597号",
@@ -852,7 +874,7 @@ window.COLLECTION = {
         "sessions": [],
         "source": "https://smg.culture.cn/content/6ad835080ba9dd0001cd3974?showId=6ad835080ba9dd0001cd3974",
         "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-23",
+        "start": "2026-12-24",
         "title": "《假凤虚凰》The Barber Takes a Wife",
         "venue": "上海话剧艺术中心"
       },
@@ -1037,6 +1059,48 @@ window.COLLECTION = {
         "venue": "茉莉花剧场"
       },
       {
+        "address": "上海市黄浦区复兴中路597号",
+        "art": "musical",
+        "category": "音乐剧",
+        "district": "黄浦区",
+        "end": "2027-03-07",
+        "hall": "",
+        "id": "smg-6b24a1d1e3c9c10001de58dc",
+        "image": {
+          "credit": "演际 · 上海文广演艺",
+          "url": "https://static.caiyicloud.com/image/PROD/srb2L9SDtL2/20261222_91/17979163563082085.jpeg"
+        },
+        "kind": "stage",
+        "sessions": [],
+        "source": "https://smg.culture.cn/content/6b24a1d1e3c9c10001de58dc?showId=6b24a1d1e3c9c10001de58dc",
+        "sourceName": "演际 · 上海文广演艺",
+        "start": "2027-03-04",
+        "title": "音乐剧《粉丝来信》",
+        "venue": "上海文化广场"
+      },
+      {
+        "address": "上海市静安区江宁路66号",
+        "art": "drama",
+        "category": "话剧",
+        "district": "静安区",
+        "end": "2026-12-23",
+        "hall": "",
+        "id": "smg-6acf0f9f4d9b110001d90d7d",
+        "image": {
+          "credit": "演际 · 上海文广演艺",
+          "url": "https://cdn.ticketmars.com/prod/external/img/20261014/6acefc0f3d34000001e54b5c.jpg"
+        },
+        "kind": "stage",
+        "sessions": [
+          "2026-12-23"
+        ],
+        "source": "https://smg.culture.cn/content/6acf0f9f4d9b110001d90d7d?showId=6acf0f9f4d9b110001d90d7d",
+        "sourceName": "演际 · 上海文广演艺",
+        "start": "2026-12-23",
+        "title": "原创话剧《金剑啸》",
+        "venue": "美琪大戏院"
+      },
+      {
         "address": "上海市静安区江宁路66号",
         "art": "drama",
         "category": "话剧",
@@ -1101,7 +1165,7 @@ window.COLLECTION = {
     ]
   },
   "west-bund": {
-    "checked": "2026-12-23",
+    "checked": "2026-12-24",
     "items": [
       {
         "address": "徐汇区龙腾大道2600号",
