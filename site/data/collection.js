@@ -1,6 +1,6 @@
 window.COLLECTION = {
   "culture-square": {
-    "checked": "2026-12-24",
+    "checked": "2026-12-25",
     "items": [
       {
         "address": "黄浦区复兴中路597号",
@@ -180,7 +180,7 @@ window.COLLECTION = {
     ]
   },
   "fotografiska": {
-    "checked": "2026-12-24",
+    "checked": "2026-12-25",
     "items": [
       {
         "address": "静安区光复路127号",
@@ -275,7 +275,7 @@ window.COLLECTION = {
     ]
   },
   "grand-stage": {
-    "checked": "2026-12-24",
+    "checked": "2026-12-25",
     "items": [
       {
         "address": "黄浦区人民大道300号",
@@ -372,7 +372,7 @@ window.COLLECTION = {
     ]
   },
   "oriental-arts": {
-    "checked": "2026-12-24",
+    "checked": "2026-12-25",
     "items": [
       {
         "address": "浦东新区丁香路425号",
@@ -445,7 +445,7 @@ window.COLLECTION = {
     ]
   },
   "shanghai-east": {
-    "checked": "2026-12-24",
+    "checked": "2026-12-25",
     "items": [
       {
         "address": "浦东新区世纪大道1952号",
@@ -671,7 +671,7 @@ window.COLLECTION = {
     ]
   },
   "shanghai-specials": {
-    "checked": "2026-12-24",
+    "checked": "2026-12-25",
     "items": [
       {
         "address": "浦东新区世纪大道1952号",
@@ -771,7 +771,7 @@ window.COLLECTION = {
     ]
   },
   "smg-stage": {
-    "checked": "2026-12-24",
+    "checked": "2026-12-25",
     "items": [
       {
         "address": "上海市浦东新区高青西路777号",
@@ -789,7 +789,7 @@ window.COLLECTION = {
         "sessions": [],
         "source": "https://smg.culture.cn/content/69eb3248ef262200014ec9c4?showId=69eb3248ef262200014ec9c4",
         "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-24",
+        "start": "2026-12-25",
         "title": "音乐剧《梦断花都》（根据电影《红磨坊》改编） Moulin Rouge! The Musical",
         "venue": "前滩31演艺中心"
       },
@@ -813,7 +813,7 @@ window.COLLECTION = {
         "sessions": [],
         "source": "https://smg.culture.cn/content/69fd4fda8aa69e0001dd3328?showId=69fd4fda8aa69e0001dd3328",
         "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-24",
+        "start": "2026-12-25",
         "summary": "安德鲁·劳埃德·韦伯的音乐剧在上海大剧院上演。故事发生在巴黎歌剧院，年轻歌者克里斯汀与藏身剧院的魅影相遇。",
         "title": "原版音乐剧《剧院魅影》四十周年上海告别季",
         "venue": "上海大剧院"
@@ -874,7 +874,7 @@ window.COLLECTION = {
         "sessions": [],
         "source": "https://smg.culture.cn/content/6ad835080ba9dd0001cd3974?showId=6ad835080ba9dd0001cd3974",
         "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-24",
+        "start": "2026-12-25",
         "title": "《假凤虚凰》The Barber Takes a Wife",
         "venue": "上海话剧艺术中心"
       },
@@ -894,7 +894,7 @@ window.COLLECTION = {
         "sessions": [],
         "source": "https://smg.culture.cn/content/6ad858921a0a87000144af90?showId=6ad858921a0a87000144af90",
         "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-24",
+        "start": "2026-12-25",
         "title": "法语音乐剧《茶花女》",
         "venue": "上海文化广场"
       },
@@ -1165,7 +1165,7 @@ window.COLLECTION = {
     ]
   },
   "west-bund": {
-    "checked": "2026-12-24",
+    "checked": "2026-12-25",
     "items": [
       {
         "address": "徐汇区龙腾大道2600号",
