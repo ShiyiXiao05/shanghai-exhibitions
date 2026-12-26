@@ -1,6 +1,6 @@
 window.COLLECTION = {
   "culture-square": {
-    "checked": "2026-12-25",
+    "checked": "2026-12-26",
     "items": [
       {
         "address": "黄浦区复兴中路597号",
@@ -180,7 +180,7 @@ window.COLLECTION = {
     ]
   },
   "fotografiska": {
-    "checked": "2026-12-25",
+    "checked": "2026-12-26",
     "items": [
       {
         "address": "静安区光复路127号",
@@ -275,7 +275,7 @@ window.COLLECTION = {
     ]
   },
   "grand-stage": {
-    "checked": "2026-12-25",
+    "checked": "2026-12-26",
     "items": [
       {
         "address": "黄浦区人民大道300号",
@@ -372,7 +372,7 @@ window.COLLECTION = {
     ]
   },
   "oriental-arts": {
-    "checked": "2026-12-25",
+    "checked": "2026-12-26",
     "items": [
       {
         "address": "浦东新区丁香路425号",
@@ -445,7 +445,7 @@ window.COLLECTION = {
     ]
   },
   "shanghai-east": {
-    "checked": "2026-12-25",
+    "checked": "2026-12-26",
     "items": [
       {
         "address": "浦东新区世纪大道1952号",
@@ -671,7 +671,7 @@ window.COLLECTION = {
     ]
   },
   "shanghai-specials": {
-    "checked": "2026-12-25",
+    "checked": "2026-12-26",
     "items": [
       {
         "address": "浦东新区世纪大道1952号",
@@ -1165,7 +1165,7 @@ window.COLLECTION = {
     ]
   },
   "west-bund": {
-    "checked": "2026-12-25",
+    "checked": "2026-12-26",
     "items": [
       {
         "address": "徐汇区龙腾大道2600号",
