@@ -1,6 +1,6 @@
 window.COLLECTION = {
   "culture-square": {
-    "checked": "2026-12-26",
+    "checked": "2026-12-27",
     "items": [
       {
         "address": "黄浦区复兴中路597号",
@@ -77,31 +77,6 @@ window.COLLECTION = {
         "art": "musical",
         "category": "音乐剧",
         "district": "黄浦区",
-        "end": "2026-12-26",
-        "hall": "主剧场",
-        "id": "square-42201",
-        "image": {
-          "credit": "上海文化广场",
-          "url": "https://pic.shcstheatre.com/upload/program/762x442/134370225846455412_70.jpg"
-        },
-        "kind": "stage",
-        "sessions": [
-          "2026-12-24 19:30",
-          "2026-12-25 19:30",
-          "2026-12-26 14:00",
-          "2026-12-26 19:30"
-        ],
-        "source": "https://www.shcstheatre.com/Program/ProgramDetails.aspx?headtype=YanChu&ARTICLE_ID=42201&id=42201",
-        "sourceName": "上海文化广场",
-        "start": "2026-12-24",
-        "title": "法语原创音乐剧《茶花女》",
-        "venue": "上海文化广场"
-      },
-      {
-        "address": "黄浦区复兴中路597号",
-        "art": "musical",
-        "category": "音乐剧",
-        "district": "黄浦区",
         "end": "2027-01-17",
         "hall": "主剧场",
         "id": "square-42204",
@@ -153,6 +128,31 @@ window.COLLECTION = {
         "art": "musical",
         "category": "音乐剧",
         "district": "黄浦区",
+        "end": "2026-12-26",
+        "hall": "主剧场",
+        "id": "square-42201",
+        "image": {
+          "credit": "上海文化广场",
+          "url": "https://pic.shcstheatre.com/upload/program/762x442/134370225846455412_70.jpg"
+        },
+        "kind": "stage",
+        "sessions": [
+          "2026-12-24 19:30",
+          "2026-12-25 19:30",
+          "2026-12-26 14:00",
+          "2026-12-26 19:30"
+        ],
+        "source": "https://www.shcstheatre.com/Program/ProgramDetails.aspx?headtype=YanChu&ARTICLE_ID=42201&id=42201",
+        "sourceName": "上海文化广场",
+        "start": "2026-12-24",
+        "title": "法语原创音乐剧《茶花女》",
+        "venue": "上海文化广场"
+      },
+      {
+        "address": "黄浦区复兴中路597号",
+        "art": "musical",
+        "category": "音乐剧",
+        "district": "黄浦区",
         "end": "2026-12-20",
         "hall": "主剧场",
         "id": "square-42032",
@@ -180,7 +180,7 @@ window.COLLECTION = {
     ]
   },
   "fotografiska": {
-    "checked": "2026-12-26",
+    "checked": "2026-12-27",
     "items": [
       {
         "address": "静安区光复路127号",
@@ -275,7 +275,7 @@ window.COLLECTION = {
     ]
   },
   "grand-stage": {
-    "checked": "2026-12-26",
+    "checked": "2026-12-27",
     "items": [
       {
         "address": "黄浦区人民大道300号",
@@ -372,7 +372,7 @@ window.COLLECTION = {
     ]
   },
   "oriental-arts": {
-    "checked": "2026-12-26",
+    "checked": "2026-12-27",
     "items": [
       {
         "address": "浦东新区丁香路425号",
@@ -445,7 +445,7 @@ window.COLLECTION = {
     ]
   },
   "shanghai-east": {
-    "checked": "2026-12-26",
+    "checked": "2026-12-27",
     "items": [
       {
         "address": "浦东新区世纪大道1952号",
@@ -671,7 +671,7 @@ window.COLLECTION = {
     ]
   },
   "shanghai-specials": {
-    "checked": "2026-12-26",
+    "checked": "2026-12-27",
     "items": [
       {
         "address": "浦东新区世纪大道1952号",
@@ -1165,7 +1165,7 @@ window.COLLECTION = {
     ]
   },
   "west-bund": {
-    "checked": "2026-12-26",
+    "checked": "2026-12-27",
     "items": [
       {
         "address": "徐汇区龙腾大道2600号",
