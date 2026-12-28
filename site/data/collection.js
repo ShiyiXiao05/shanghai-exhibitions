@@ -180,7 +180,7 @@ window.COLLECTION = {
     ]
   },
   "fotografiska": {
-    "checked": "2026-12-27",
+    "checked": "2026-12-28",
     "items": [
       {
         "address": "静安区光复路127号",
@@ -275,53 +275,8 @@ window.COLLECTION = {
     ]
   },
   "grand-stage": {
-    "checked": "2026-12-27",
+    "checked": "2026-12-28",
     "items": [
-      {
-        "address": "黄浦区人民大道300号",
-        "aliases": [
-          "歌剧魅影",
-          "The Phantom of the Opera"
-        ],
-        "art": "musical",
-        "category": "音乐剧",
-        "district": "黄浦区",
-        "end": "2026-12-27",
-        "hall": "大剧场",
-        "id": "grand-22454",
-        "image": {
-          "credit": "上海大剧院",
-          "url": "https://img.shgtheatre.cn/pic/theatre/e02818db355af62e.jpg"
-        },
-        "kind": "stage",
-        "sessions": [
-          "2026-12-10 19:30",
-          "2026-12-13 14:00",
-          "2026-12-13 19:30",
-          "2026-12-15 19:30",
-          "2026-12-16 19:30",
-          "2026-12-17 19:30",
-          "2026-12-18 19:30",
-          "2026-12-19 14:00",
-          "2026-12-19 19:30",
-          "2026-12-20 14:00",
-          "2026-12-20 19:30",
-          "2026-12-22 19:30",
-          "2026-12-23 19:30",
-          "2026-12-24 19:30",
-          "2026-12-25 19:30",
-          "2026-12-26 14:00",
-          "2026-12-26 19:30",
-          "2026-12-27 14:00",
-          "2026-12-27 19:30"
-        ],
-        "source": "https://www.shgtheatre.com/shtheatre/index.html#/ticket/detail/22454",
-        "sourceName": "上海大剧院",
-        "start": "2026-09-29",
-        "summary": "安德鲁·劳埃德·韦伯的音乐剧在上海大剧院上演。故事发生在巴黎歌剧院，年轻歌者克里斯汀与藏身剧院的魅影相遇。",
-        "title": "原版音乐剧《剧院魅影》四十周年上海告别季",
-        "venue": "上海大剧院"
-      },
       {
         "address": "黄浦区人民大道300号",
         "art": "opera",
@@ -368,11 +323,56 @@ window.COLLECTION = {
         "start": "2027-03-05",
         "title": "中文原创音乐剧《灵魂摆渡之永生》",
         "venue": "上海大剧院"
+      },
+      {
+        "address": "黄浦区人民大道300号",
+        "aliases": [
+          "歌剧魅影",
+          "The Phantom of the Opera"
+        ],
+        "art": "musical",
+        "category": "音乐剧",
+        "district": "黄浦区",
+        "end": "2026-12-27",
+        "hall": "大剧场",
+        "id": "grand-22454",
+        "image": {
+          "credit": "上海大剧院",
+          "url": "https://img.shgtheatre.cn/pic/theatre/e02818db355af62e.jpg"
+        },
+        "kind": "stage",
+        "sessions": [
+          "2026-12-10 19:30",
+          "2026-12-13 14:00",
+          "2026-12-13 19:30",
+          "2026-12-15 19:30",
+          "2026-12-16 19:30",
+          "2026-12-17 19:30",
+          "2026-12-18 19:30",
+          "2026-12-19 14:00",
+          "2026-12-19 19:30",
+          "2026-12-20 14:00",
+          "2026-12-20 19:30",
+          "2026-12-22 19:30",
+          "2026-12-23 19:30",
+          "2026-12-24 19:30",
+          "2026-12-25 19:30",
+          "2026-12-26 14:00",
+          "2026-12-26 19:30",
+          "2026-12-27 14:00",
+          "2026-12-27 19:30"
+        ],
+        "source": "https://www.shgtheatre.com/shtheatre/index.html#/ticket/detail/22454",
+        "sourceName": "上海大剧院",
+        "start": "2026-09-29",
+        "summary": "安德鲁·劳埃德·韦伯的音乐剧在上海大剧院上演。故事发生在巴黎歌剧院，年轻歌者克里斯汀与藏身剧院的魅影相遇。",
+        "title": "原版音乐剧《剧院魅影》四十周年上海告别季",
+        "venue": "上海大剧院"
       }
     ]
   },
   "oriental-arts": {
-    "checked": "2026-12-27",
+    "checked": "2026-12-28",
     "items": [
       {
         "address": "浦东新区丁香路425号",
@@ -445,7 +445,7 @@ window.COLLECTION = {
     ]
   },
   "shanghai-east": {
-    "checked": "2026-12-27",
+    "checked": "2026-12-28",
     "items": [
       {
         "address": "浦东新区世纪大道1952号",
@@ -671,7 +671,7 @@ window.COLLECTION = {
     ]
   },
   "shanghai-specials": {
-    "checked": "2026-12-27",
+    "checked": "2026-12-28",
     "items": [
       {
         "address": "浦东新区世纪大道1952号",
@@ -771,7 +771,7 @@ window.COLLECTION = {
     ]
   },
   "smg-stage": {
-    "checked": "2026-12-25",
+    "checked": "2026-12-28",
     "items": [
       {
         "address": "上海市浦东新区高青西路777号",
@@ -789,34 +789,9 @@ window.COLLECTION = {
         "sessions": [],
         "source": "https://smg.culture.cn/content/69eb3248ef262200014ec9c4?showId=69eb3248ef262200014ec9c4",
         "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-25",
+        "start": "2026-12-29",
         "title": "音乐剧《梦断花都》（根据电影《红磨坊》改编） Moulin Rouge! The Musical",
         "venue": "前滩31演艺中心"
-      },
-      {
-        "address": "上海市黄浦区人民大道300号",
-        "aliases": [
-          "歌剧魅影",
-          "The Phantom of the Opera"
-        ],
-        "art": "musical",
-        "category": "音乐剧",
-        "district": "黄浦区",
-        "end": "2026-12-27",
-        "hall": "大剧场",
-        "id": "smg-69fd4fda8aa69e0001dd3328",
-        "image": {
-          "credit": "演际 · 上海文广演艺",
-          "url": "https://static.caiyicloud.com/image/PROD/wKsblyINVm71/20260821_84/17873001575682550.jpeg"
-        },
-        "kind": "stage",
-        "sessions": [],
-        "source": "https://smg.culture.cn/content/69fd4fda8aa69e0001dd3328?showId=69fd4fda8aa69e0001dd3328",
-        "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-25",
-        "summary": "安德鲁·劳埃德·韦伯的音乐剧在上海大剧院上演。故事发生在巴黎歌剧院，年轻歌者克里斯汀与藏身剧院的魅影相遇。",
-        "title": "原版音乐剧《剧院魅影》四十周年上海告别季",
-        "venue": "上海大剧院"
       },
       {
         "address": "上海市黄浦区复兴中路597号",
@@ -874,29 +849,9 @@ window.COLLECTION = {
         "sessions": [],
         "source": "https://smg.culture.cn/content/6ad835080ba9dd0001cd3974?showId=6ad835080ba9dd0001cd3974",
         "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-25",
+        "start": "2026-12-29",
         "title": "《假凤虚凰》The Barber Takes a Wife",
         "venue": "上海话剧艺术中心"
-      },
-      {
-        "address": "上海市黄浦区复兴中路597号",
-        "art": "musical",
-        "category": "音乐剧",
-        "district": "黄浦区",
-        "end": "2026-12-26",
-        "hall": "",
-        "id": "smg-6ad858921a0a87000144af90",
-        "image": {
-          "credit": "演际 · 上海文广演艺",
-          "url": "https://static.caiyicloud.com/image/PROD/x7naElKGor24/20261021_41/17925819986729766.png"
-        },
-        "kind": "stage",
-        "sessions": [],
-        "source": "https://smg.culture.cn/content/6ad858921a0a87000144af90?showId=6ad858921a0a87000144af90",
-        "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-25",
-        "title": "法语音乐剧《茶花女》",
-        "venue": "上海文化广场"
       },
       {
         "address": "上海市黄浦区北海路247号",
@@ -1079,6 +1034,51 @@ window.COLLECTION = {
         "venue": "上海文化广场"
       },
       {
+        "address": "上海市黄浦区人民大道300号",
+        "aliases": [
+          "歌剧魅影",
+          "The Phantom of the Opera"
+        ],
+        "art": "musical",
+        "category": "音乐剧",
+        "district": "黄浦区",
+        "end": "2026-12-27",
+        "hall": "大剧场",
+        "id": "smg-69fd4fda8aa69e0001dd3328",
+        "image": {
+          "credit": "演际 · 上海文广演艺",
+          "url": "https://static.caiyicloud.com/image/PROD/wKsblyINVm71/20260821_84/17873001575682550.jpeg"
+        },
+        "kind": "stage",
+        "sessions": [],
+        "source": "https://smg.culture.cn/content/69fd4fda8aa69e0001dd3328?showId=69fd4fda8aa69e0001dd3328",
+        "sourceName": "演际 · 上海文广演艺",
+        "start": "2026-12-25",
+        "summary": "安德鲁·劳埃德·韦伯的音乐剧在上海大剧院上演。故事发生在巴黎歌剧院，年轻歌者克里斯汀与藏身剧院的魅影相遇。",
+        "title": "原版音乐剧《剧院魅影》四十周年上海告别季",
+        "venue": "上海大剧院"
+      },
+      {
+        "address": "上海市黄浦区复兴中路597号",
+        "art": "musical",
+        "category": "音乐剧",
+        "district": "黄浦区",
+        "end": "2026-12-26",
+        "hall": "",
+        "id": "smg-6ad858921a0a87000144af90",
+        "image": {
+          "credit": "演际 · 上海文广演艺",
+          "url": "https://static.caiyicloud.com/image/PROD/x7naElKGor24/20261021_41/17925819986729766.png"
+        },
+        "kind": "stage",
+        "sessions": [],
+        "source": "https://smg.culture.cn/content/6ad858921a0a87000144af90?showId=6ad858921a0a87000144af90",
+        "sourceName": "演际 · 上海文广演艺",
+        "start": "2026-12-25",
+        "title": "法语音乐剧《茶花女》",
+        "venue": "上海文化广场"
+      },
+      {
         "address": "上海市静安区江宁路66号",
         "art": "drama",
         "category": "话剧",
@@ -1165,7 +1165,7 @@ window.COLLECTION = {
     ]
   },
   "west-bund": {
-    "checked": "2026-12-27",
+    "checked": "2026-12-28",
     "items": [
       {
         "address": "徐汇区龙腾大道2600号",
