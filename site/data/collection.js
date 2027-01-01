@@ -1,6 +1,6 @@
 window.COLLECTION = {
   "culture-square": {
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "items": [
       {
         "address": "黄浦区复兴中路597号",
@@ -180,7 +180,7 @@ window.COLLECTION = {
     ]
   },
   "fotografiska": {
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "items": [
       {
         "address": "静安区光复路127号",
@@ -275,7 +275,7 @@ window.COLLECTION = {
     ]
   },
   "grand-stage": {
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "items": [
       {
         "address": "黄浦区人民大道300号",
@@ -372,7 +372,7 @@ window.COLLECTION = {
     ]
   },
   "oriental-arts": {
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "items": [
       {
         "address": "浦东新区丁香路425号",
@@ -445,7 +445,7 @@ window.COLLECTION = {
     ]
   },
   "shanghai-east": {
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "items": [
       {
         "address": "浦东新区世纪大道1952号",
@@ -671,7 +671,7 @@ window.COLLECTION = {
     ]
   },
   "shanghai-specials": {
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "items": [
       {
         "address": "浦东新区世纪大道1952号",
@@ -771,7 +771,7 @@ window.COLLECTION = {
     ]
   },
   "smg-stage": {
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "items": [
       {
         "address": "上海市浦东新区高青西路777号",
@@ -789,7 +789,7 @@ window.COLLECTION = {
         "sessions": [],
         "source": "https://smg.culture.cn/content/69eb3248ef262200014ec9c4?showId=69eb3248ef262200014ec9c4",
         "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-31",
+        "start": "2027-01-01",
         "title": "音乐剧《梦断花都》（根据电影《红磨坊》改编） Moulin Rouge! The Musical",
         "venue": "前滩31演艺中心"
       },
@@ -809,7 +809,7 @@ window.COLLECTION = {
         "sessions": [],
         "source": "https://smg.culture.cn/content/6a8414abb0f9960001c4b528?showId=6a8414abb0f9960001c4b528",
         "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-31",
+        "start": "2027-01-01",
         "title": "法语原版音乐剧《莫里哀》",
         "venue": "上海文化广场"
       },
@@ -849,7 +849,7 @@ window.COLLECTION = {
         "sessions": [],
         "source": "https://smg.culture.cn/content/6ad835080ba9dd0001cd3974?showId=6ad835080ba9dd0001cd3974",
         "sourceName": "演际 · 上海文广演艺",
-        "start": "2026-12-31",
+        "start": "2027-01-01",
         "title": "《假凤虚凰》The Barber Takes a Wife",
         "venue": "上海话剧艺术中心"
       },
@@ -1034,6 +1034,26 @@ window.COLLECTION = {
         "venue": "上海文化广场"
       },
       {
+        "address": "上海市徐汇区安福路288号",
+        "art": "musical",
+        "category": "音乐剧",
+        "district": "徐汇区",
+        "end": "2027-01-17",
+        "hall": "艺术剧院",
+        "id": "smg-6b3493202c05ec0001205424",
+        "image": {
+          "credit": "演际 · 上海文广演艺",
+          "url": "https://cdn.ticketmars.com/prod/external/img/20261230/6b3492b0cfe2ed0001730c31.jpg"
+        },
+        "kind": "stage",
+        "sessions": [],
+        "source": "https://smg.culture.cn/content/6b3493202c05ec0001205424?showId=6b3493202c05ec0001205424",
+        "sourceName": "演际 · 上海文广演艺",
+        "start": "2027-01-15",
+        "title": "原创音乐剧《楸树花开》",
+        "venue": "上海话剧艺术中心"
+      },
+      {
         "address": "上海市黄浦区人民大道300号",
         "aliases": [
           "歌剧魅影",
@@ -1165,7 +1185,7 @@ window.COLLECTION = {
     ]
   },
   "west-bund": {
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "items": [
       {
         "address": "徐汇区龙腾大道2600号",
